@@ -1,0 +1,40 @@
+# Internal HTTP contracts · proposal
+
+Same-origin Next.js Route Handlers under /api. Supabase Auth handles sign-in, password changes and sign-out. Public registration is disabled. All project operations require an authenticated owner. Use JSON except binary download responses. Shapes refer to [Blueprint v1](DATA.md). Reject unknown fields. Limit JSON requests to 256 KiB. Dates are ISO UTC strings.
+
+ProjectSummary = {id, name, revision, updatedAt}. Snapshot = {project: ProjectSummary, blueprint, blockers: [{code, path, message}], exports: [{item, digest, freshness, exportedAt}]}. Include all eight items, with nullable exportedAt. Item is an exact [document filename](REQUIREMENTS.md) or ZIP. Freshness is never, current or outdated.
+
+## Routes
+
+| Method and path | Request | Success |
+|---|---|---|
+| GET /projects | None | 200 {projects: ProjectSummary[]} newest first |
+| POST /projects | {name, idea} | 201 Snapshot |
+| GET /projects/{id} | None | 200 Snapshot |
+| PATCH /projects/{id} | {revision, action, payload} per table below | 200 Snapshot |
+| POST /projects/{id}/generate | {revision, expectedProvider: disclosed provider ID, stage: questions / requirements / architecture / tasks} | 200 Snapshot with saved proposals |
+| GET /projects/{id}/preview?item=filename | One file | 200 {revision, item, text, digest, incomplete, blockers} |
+| POST /projects/{id}/download | {revision, item, digest} from preview or exports list | 200 attachment text/markdown UTF-8 or application/zip named DevBlueprint.zip |
+| POST /projects/{id}/confirm-export | {revision, item, digest} from the completed download | 200 {exports: Snapshot exports} |
+
+POST and PATCH require origin checks. Include the configured provider ID and availability in Snapshot. Before counting tokens or sending content, reject a stale disclosure (409) or unavailable provider (503). expectedProvider confirms the displayed recipient and cannot select a different provider. Defer [selection endpoints](CONNECTIONS.md) to P1. Only the server selects credentials and model. Never fall back automatically. Validate the [generation inputs](ARCHITECTURE.md) from saved state. Do not accept model names, prompts, owner IDs or computed flags from clients. GET preview is read-only. Download returns its validated item, revision and digest in response headers. Confirmation is a user report, not proof of download. Recompute the requested digest and check ownership, readiness and revision under a project row lock before updating the receipt map. Never accept arbitrary hashes into storage. Repeating a confirmation at the same revision and digest is safe.
+
+## PATCH actions
+
+| Action | Payload and semantics |
+|---|---|
+| brief | Any nonempty subset of {name, idea, goal, confirmGoal}. Confirm the goal explicitly in the same save as any goal change. Reject unconfirmed replacements. |
+| answer | {id, state: answered / deferred, answer: string or null} |
+| draft | {kind: requirement / architecture / task, id: UUID or null, value: Behavior / Architecture / Work}. Null creates a requirement or task or targets singleton architecture. |
+| discard | {kind, id}. Remove only the corresponding draft. Null ID for architecture. |
+| acceptRequirement | {id}. Promote one draft. |
+| retire | {kind: requirement / task, id}. Check incoming links and require subsequent review. |
+| approveArchitecture | {useDraft: boolean}. Promote the draft or reconfirm the existing approval. |
+| approveTasks | Empty object. Approve all pending task changes as one valid list or reconfirm unchanged list. |
+| status | {id, status: todo / in_progress / done}. Manual and reversible. |
+
+## Failures
+
+Return {error: {code, message, requestId, issues: [{path, message}]}} without raw exception details. Use 400 malformed request, 401 no session, 403 origin rejected, 404 unavailable project, 409 revision or digest conflict, 413 oversized input, 422 validation, missing reviews or model refusal, 429 daily quota with Retry-After until UTC midnight or PILOT_LIMIT without automatic retry, 502 invalid provider response, 503 provider or database unavailable, 504 timeout and 500 unexpected failure.
+
+Use stable codes such as STALE_REVISION, REVIEW_REQUIRED, INVALID_GRAPH and MODEL_REFUSAL to distinguish recovery paths. Show actionable text, preserve local input and offer sign-in, correction, reload or manual retry as appropriate. On ambiguous network failure fetch the snapshot before repeating a mutation. Never silently repeat a paid request.
