@@ -16,3 +16,5 @@ next-env.d.ts
 playwright-report/
 test-results/
 codex-session-*.md
+
+/src/generated/prisma/

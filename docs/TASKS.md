@@ -1,6 +1,6 @@
 # Engineering backlog · Phase 3
 
-T01 verified locally in [S013](../evidence/SESSION_LOG.md#s013). T02 and later tasks are unstarted. The 19 P0 rows include a contingency block. Original task IDs remain stable. Follow the [plan](PLAN.md) in order. Dependencies are minimum prerequisites. Each estimate includes its focused tests and evidence. Use [requirements](REQUIREMENTS.md) for behavior, [technical tests](TESTING.md) for failure cases and [validation](VALIDATION.md) for pilot and demo scenarios.
+T01 verified locally in [S013](../evidence/SESSION_LOG.md#s013). T02 verified in [S014](../evidence/SESSION_LOG.md#s014). T03 and later tasks are unstarted. The 19 P0 rows include a contingency block. Original task IDs remain stable. Follow the [plan](PLAN.md) in order. Dependencies are minimum prerequisites. Each estimate includes its focused tests and evidence. Use [requirements](REQUIREMENTS.md) for behavior, [technical tests](TESTING.md) for failure cases and [validation](VALIDATION.md) for pilot and demo scenarios.
 
 | ID | Days | Needs | Work and observable acceptance |
 |---|---:|---|---|

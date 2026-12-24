@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase — IMPLEMENT (Phase 4).** T01 verified. T02 next.
+**Current phase — IMPLEMENT (Phase 4).** T01 verified. T02 verified. T03 next.
 
 ## Completed
 - Published five documentation commits through e7083fe and confirmed a clean tree. T01 passed clean installation, type checking, lint, one landing-page test and a production build. See [S013](../evidence/SESSION_LOG.md#s013).
@@ -40,4 +40,4 @@ Verified the revised dependency order, 20 development days plus five reserve and
 
 The official deadline, focused days remaining and judge access requirements remain unverified after an organizer-domain search. Hosting and Gemini eligibility, account quotas and access are unconfirmed. Target spend is $0. No paid use, hosting setup or invitations approved. These gaps do not block local T02 persistence work. Resolve service eligibility before live use and judge requirements before deployment.
 
-Next task is T02, versioned persistence and disposable PostgreSQL migration checks. T01 remains uncommitted locally.
+T01 committed locally as 7099f40. T02 passed migration and persistence checks on disposable PostgreSQL 17, four unit tests, three integration tests, lint, type checking and production build. See [S014](../evidence/SESSION_LOG.md#s014). Next is T03, authenticated project access. Hosted provisioning still requires authorization.

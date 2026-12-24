@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Project {
+  id        String   @id @default(uuid()) @db.Uuid
+  ownerId   String
+  name      String
+  revision  Int      @default(1)
+  blueprint Json     @db.JsonB
+  receipts  Json     @default("{}") @db.JsonB
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([ownerId, updatedAt])
+}
+
+model GenerationUsage {
+  scope  String
+  period String
+  calls  Int    @default(0)
+
+  @@id([scope, period])
+}

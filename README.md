@@ -26,3 +26,9 @@ The primary audience is solo developers using coding agents, including students 
 Use Node.js 24 and npm. Run `npm ci` and `npm run dev`, then open `http://localhost:3000`. No database or provider credentials are required for T01. Keep local overrides in .env.local and secrets out of source control.
 
 Run `npm run check` for route types, strict TypeScript, ESLint, Vitest and a production build. After a successful build, `npm start` serves the production app.
+
+## Persistence checks
+
+Install development dependencies with `npm ci` to generate the Prisma client. After schema edits run `npm run db:generate`. The normal test suite runs without a database and skips integration cases.
+
+Run `npm run test:db` with Bash and Docker for the integration suite. It starts a fresh PostgreSQL 17 container on a random loopback port, overrides DATABASE_URL for that process, applies the migration, checks migration status and runs the persistence cases. The container is removed on exit. No Supabase account is required.

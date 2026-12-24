@@ -1,4 +1,4 @@
-# Persistence and blueprint rules · proposal
+# Persistence and blueprint rules · T02 storage implemented, workflow rules planned
 
 Use PostgreSQL through Prisma. A small project is read and reviewed as a unit. A [JSON field](https://www.prisma.io/docs/orm/prisma-client/special-fields-and-types/working-with-json-fields) keeps one atomic snapshot. Relational task tables would improve cross-project reporting and foreign key enforcement at the cost of more complex draft and approval writes. Revisit if collaborative editing or large projects become necessary.
 

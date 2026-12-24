@@ -63,3 +63,7 @@ Copy per session. Verify settings against available session metadata. Never infe
 ## S013
 
 2026-12-24 · IMPLEMENT. Documentation publication and T01 foundation. Astra with Low effort remains the user preference for efficiency. No verified runtime selector or effort setting was available. Actual selection and rationale pending.
+
+## S014
+
+2026-12-24 · IMPLEMENT, T02. Storage validation and migration testing. User preference remains Astra with Low effort for efficiency. Actual model, reasoning effort and selection rationale pending verified session metadata.
