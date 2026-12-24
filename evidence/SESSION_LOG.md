@@ -177,6 +177,15 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Model and effort — Pending. See [record](MODEL_SELECTION.md#s015).
 - Capabilities — Git, npm, TypeScript, Next.js, Vitest, Docker PostgreSQL and Chromium with Playwright.
 - Files — T02 commit 64eba3b. T03 and T04 changed app routes, forms, styles, server session and HTTP helpers, project persistence, brief logic, dependencies, test harness, local configuration example, README, API, progress, tasks and evidence.
-- Human review — T02 local commit authorized. No push requested. T03 and T04 review and commits pending.
+- Human review — T02 local commit authorized. No push requested. T03 and T04 committed locally as aeac625 in S016.
 - Corrections — Standard Chromium lacked system libraries. Used a temporary standalone Chromium binary via CHROMIUM_PATH. Corrected multi-tab test context creation and ensured browser failures exit nonzero.
 - Verification — npm run check passed type checking, lint, six unit tests and production build. npm run test:db passed three integration cases separately. npm run test:browser passed on a production build with disposable PostgreSQL 17 and a local Auth test double. Checked unauthenticated access, invalid origins, blank ideas, forged ownership, cross-account isolation, sign-out, stale input preservation and reopening answers with deferred items excluded from disclosure. No hosted Supabase or live AI verification.
+
+## S016
+
+- Date and stage — 2026-12-24 · IMPLEMENT
+- Objective and authorization — [Commit T03 and T04 and update evidence](prompts/016-commit.md).
+- Actual model and effort — Pending. See [selection record](MODEL_SELECTION.md#s016).
+- Capabilities and files — Git inspection and local commit aeac625 of the 30 workspace, documentation and test files described in S015. Updated progress, prompt 016, model record, session log and evidence index.
+- Verification — Staged whitespace and targeted credential-pattern checks passed. Working tree was clean after the feature commit. Application tests were last run in S015. Hosted authentication remains unverified.
+- Corrections — Replaced the pending commit status with the verified local reference. No push requested.

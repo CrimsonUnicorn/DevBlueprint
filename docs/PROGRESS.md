@@ -45,3 +45,5 @@ T01 committed locally as 7099f40. T02 passed migration and persistence checks on
 ## T03 and T04 · local verification
 
 [S015](../evidence/SESSION_LOG.md#s015) verified private project lists, create and reopen, explicit saves, stale edit recovery, goal confirmation, sample questions, deferred responses and the input preview. Browser testing used two simulated identities with real PostgreSQL. Hosted Supabase session refresh and access checks remain pilot prerequisites. No live AI requests. Next is T05, requirement draft review.
+
+T03 and T04 committed locally as `aeac625` in [S016](../evidence/SESSION_LOG.md#s016).

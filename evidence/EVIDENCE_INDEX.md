@@ -70,3 +70,7 @@
 
 - [Request](prompts/015-workspace.md), [session](SESSION_LOG.md#s015), [model record](MODEL_SELECTION.md#s015)
 - [T03 and T04](../docs/TASKS.md), [API](../docs/API.md), [browser checks](../tests/workspace.mjs), [brief tests](../tests/brief.test.ts)
+
+## S016 · IMPLEMENT · 2026-12-24
+
+[Request](prompts/016-commit.md), [session](SESSION_LOG.md#s016), [model record](MODEL_SELECTION.md#s016) and [T03–T04 verification](SESSION_LOG.md#s015) for local commit aeac625.
