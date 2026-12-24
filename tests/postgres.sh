@@ -16,4 +16,8 @@ done
 docker exec "$container" pg_isready -h 127.0.0.1 -U postgres
 prisma migrate deploy
 prisma migrate status
+if [[ ${1:-} == browser ]]; then
+  node tests/workspace.mjs
+  exit 0
+fi
 DEVBLUEPRINT_TEST_DB="$DATABASE_URL" vitest run tests/persistence.test.ts

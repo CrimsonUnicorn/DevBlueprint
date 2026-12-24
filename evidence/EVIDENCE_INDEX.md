@@ -65,3 +65,8 @@
 
 - [Request](prompts/014-persistence.md), [session](SESSION_LOG.md#s014), [model record](MODEL_SELECTION.md#s014)
 - [T02](../docs/TASKS.md), [storage model](../prisma/schema.prisma), [migration](../prisma/migrations/202612240001_initial/migration.sql), [database tests](../tests/persistence.test.ts)
+
+## S015 · IMPLEMENT · 2026-12-24
+
+- [Request](prompts/015-workspace.md), [session](SESSION_LOG.md#s015), [model record](MODEL_SELECTION.md#s015)
+- [T03 and T04](../docs/TASKS.md), [API](../docs/API.md), [browser checks](../tests/workspace.mjs), [brief tests](../tests/brief.test.ts)

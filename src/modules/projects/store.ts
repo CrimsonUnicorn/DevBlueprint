@@ -14,6 +14,14 @@ export function projectStore(db: PrismaClient, ownerId: string) {
   if (!ownerId.trim()) throw new Error("Owner required");
 
   return {
+    list() {
+      return db.project.findMany({
+        where: { ownerId },
+        select: { id: true, name: true, revision: true, updatedAt: true },
+        orderBy: [{ updatedAt: "desc" }, { id: "asc" }],
+      });
+    },
+
     async create(name: string, idea: string) {
       if (!name.trim()) throw new Error("Project name required");
       return decode(await db.project.create({
@@ -27,7 +35,7 @@ export function projectStore(db: PrismaClient, ownerId: string) {
     },
 
     // Only call with a snapshot produced by server-side workflow rules.
-    async save(id: string, revision: number, snapshot: unknown) {
+    async save(id: string, revision: number, snapshot: unknown, name?: string) {
       const blueprint = blueprintSchema.parse(snapshot);
       return db.$transaction(async tx => {
         const where = { id, ownerId, revision };
@@ -37,7 +45,7 @@ export function projectStore(db: PrismaClient, ownerId: string) {
         decode(current);
         const result = await tx.project.updateManyAndReturn({
           where,
-          data: { blueprint, revision: { increment: 1 } },
+          data: { name, blueprint, revision: { increment: 1 } },
         });
         return result.length ? decode(result[0]) : null;
       });

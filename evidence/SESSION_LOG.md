@@ -165,7 +165,18 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Objective — [Commit T01 and proceed to T02](prompts/014-persistence.md).
 - Actual model and reasoning effort — Pending. See [record](MODEL_SELECTION.md#s014).
 - Capabilities — Git, npm, TypeScript, Prisma and disposable PostgreSQL testing.
-- Human review — T01 commit authorized. Local commit 7099f40 passed staged whitespace checks and left the working tree clean. No push requested. T02 commit pending.
+- Human review — T01 commit authorized. Local commit 7099f40 passed staged whitespace checks and left the working tree clean. No push requested. T02 committed locally as 64eba3b in S015.
 - Files — Prisma schema, configuration and migration, blueprint validation, project store, database factory, tests, package files, lint and ignore settings, README, task and progress records and evidence.
 - Corrections — npm audit flagged four high-severity findings. Prisma 8 had no matching adapter-pg 8.0.1 release in the registry. Retained matching Prisma 7.10.1 packages with scoped effect 3.22.6 and mysql2 3.27.0 overrides. npm audit then reported zero vulnerabilities. Revisit pins when updating Prisma.
 - Verification — Prisma validate passed. npm run test:db deployed the initial migration to an empty PostgreSQL 17 container, confirmed current migration status and passed three tests for round-trip, scope, stale writes, version rejection without data loss and quota constraints. npm run check passed type checking, lint, four unit tests and the production build. The three database cases skip in the default suite and ran separately above. No hosted database used.
+
+## S015
+
+- Date and stage — 2026-12-24 · IMPLEMENT
+- Objective — [Commit T02 and continue](prompts/015-workspace.md). Interpreted the repeated “next” as T03 and T04.
+- Model and effort — Pending. See [record](MODEL_SELECTION.md#s015).
+- Capabilities — Git, npm, TypeScript, Next.js, Vitest, Docker PostgreSQL and Chromium with Playwright.
+- Files — T02 commit 64eba3b. T03 and T04 changed app routes, forms, styles, server session and HTTP helpers, project persistence, brief logic, dependencies, test harness, local configuration example, README, API, progress, tasks and evidence.
+- Human review — T02 local commit authorized. No push requested. T03 and T04 review and commits pending.
+- Corrections — Standard Chromium lacked system libraries. Used a temporary standalone Chromium binary via CHROMIUM_PATH. Corrected multi-tab test context creation and ensured browser failures exit nonzero.
+- Verification — npm run check passed type checking, lint, six unit tests and production build. npm run test:db passed three integration cases separately. npm run test:browser passed on a production build with disposable PostgreSQL 17 and a local Auth test double. Checked unauthenticated access, invalid origins, blank ideas, forged ownership, cross-account isolation, sign-out, stale input preservation and reopening answers with deferred items excluded from disclosure. No hosted Supabase or live AI verification.

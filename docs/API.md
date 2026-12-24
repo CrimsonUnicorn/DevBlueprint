@@ -38,3 +38,9 @@ POST and PATCH require origin checks. Include the configured provider ID and ava
 Return {error: {code, message, requestId, issues: [{path, message}]}} without raw exception details. Use 400 malformed request, 401 no session, 403 origin rejected, 404 unavailable project, 409 revision or digest conflict, 413 oversized input, 422 validation, missing reviews or model refusal, 429 daily quota with Retry-After until UTC midnight or PILOT_LIMIT without automatic retry, 502 invalid provider response, 503 provider or database unavailable, 504 timeout and 500 unexpected failure.
 
 Use stable codes such as STALE_REVISION, REVIEW_REQUIRED, INVALID_GRAPH and MODEL_REFUSAL to distinguish recovery paths. Show actionable text, preserve local input and offer sign-in, correction, reload or manual retry as appropriate. On ambiguous network failure fetch the snapshot before repeating a mutation. Never silently repeat a paid request.
+
+## Implemented through T04
+
+POST /api/session accepts email and password. DELETE /api/session accepts an empty JSON object. Both require the configured origin and return only a signedIn boolean on success. Server-only Supabase cookies are HttpOnly. Private project data is fetched through uncached handlers that verify identity with getUser on every request. Page shells contain no private data.
+
+GET and POST /projects and GET and PATCH /projects/{id} support project, blueprint, brief and answer operations. The temporary sampleQuestions action accepts an empty payload after goal confirmation and only for an empty question list. It never calls a provider. The current snapshot contains project and blueprint only. Export and generation metadata and subsequent actions above remain planned.

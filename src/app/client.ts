@@ -1,0 +1,32 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+export async function request<T>(url: string, method = "GET", body?: unknown): Promise<T> {
+  const response = await fetch(url, {
+    method, cache: "no-store",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const data = await response.json();
+  if (!response.ok) {
+    if (response.status === 401 && method === "GET") location.replace("/sign-in");
+    throw new Error(data.error?.message ?? "Request failed.");
+  }
+  return data;
+}
+
+export function useResource<T>(url: string) {
+  const [data, setData] = useState<T>();
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let active = true;
+    request<T>(url).then(value => {
+      if (active) setData(value);
+    }).catch(err => {
+      if (active) setError(err.message);
+    });
+    return () => { active = false; };
+  }, [url]);
+  return { data, error };
+}

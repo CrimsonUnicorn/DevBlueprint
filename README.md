@@ -1,6 +1,6 @@
 # DevBlueprint
 
-**IMPLEMENT · Phase 4** — Next.js foundation. The landing page describes the project. Blueprint workflows are still planned.
+**IMPLEMENT · Phase 4** — Private projects and brief editing are available with configured services. Clarification uses sample questions. AI generation and exports are still planned.
 
 DevBlueprint aims to turn raw ideas and, eventually, existing codebases into engineering blueprints that developers can review and reuse across AI coding sessions.
 
@@ -23,7 +23,7 @@ The primary audience is solo developers using coding agents, including students 
 
 ## Local development
 
-Use Node.js 24 and npm. Run `npm ci` and `npm run dev`, then open `http://localhost:3000`. No database or provider credentials are required for T01. Keep local overrides in .env.local and secrets out of source control.
+Use Node.js 24 and npm. Run `npm ci` and `npm run dev`, then open `http://localhost:3000`. The landing page works without credentials. Keep local overrides in .env.local and secrets out of source control.
 
 Run `npm run check` for route types, strict TypeScript, ESLint, Vitest and a production build. After a successful build, `npm start` serves the production app.
 
@@ -32,3 +32,11 @@ Run `npm run check` for route types, strict TypeScript, ESLint, Vitest and a pro
 Install development dependencies with `npm ci` to generate the Prisma client. After schema edits run `npm run db:generate`. The normal test suite runs without a database and skips integration cases.
 
 Run `npm run test:db` with Bash and Docker for the integration suite. It starts a fresh PostgreSQL 17 container on a random loopback port, overrides DATABASE_URL for that process, applies the migration, checks migration status and runs the persistence cases. The container is removed on exit. No Supabase account is required.
+
+## Private workspace
+
+For an authorized development environment, copy .env.example to .env.local and set APP_ORIGIN, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and DATABASE_URL. Use an existing pilot account and disable public signups in Supabase. Apply the reviewed migration with `npx prisma migrate deploy` only on an approved database, with DATABASE_URL exported in the shell. Never commit credentials.
+
+Open /projects, sign in and create a project. Confirm its goal to add sample questions. Save answers individually or defer questions. Expand the input preview to inspect the saved information eligible for future generation. No AI service is contacted.
+
+For isolated browser checks, build first, install Playwright Chromium with `npx playwright install chromium --only-shell` and run `npm run test:browser` with Docker available. CHROMIUM_PATH can point to a compatible local executable. The test starts the built Next.js app with a local Supabase Auth test double and disposable PostgreSQL. A hosted authentication smoke test is still required before pilot use.

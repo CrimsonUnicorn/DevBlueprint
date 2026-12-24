@@ -67,3 +67,7 @@ Copy per session. Verify settings against available session metadata. Never infe
 ## S014
 
 2026-12-24 · IMPLEMENT, T02. Storage validation and migration testing. User preference remains Astra with Low effort for efficiency. Actual model, reasoning effort and selection rationale pending verified session metadata.
+
+## S015
+
+2026-12-24 · IMPLEMENT. Authenticated project access, simultaneous edits and fixture clarification. Astra with Low effort remains the preference. Actual model, effort and selection rationale pending session metadata.

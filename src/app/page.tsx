@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-4xl flex-col justify-center px-6 py-16">
@@ -15,6 +17,7 @@ export default function Home() {
         DevBlueprint is under development. The workspace will connect requirements,
         architecture decisions and tasks in one reviewable blueprint.
       </p>
+      <Link className="primary mt-8 self-start" href="/projects">Open workspace →</Link>
     </main>
   );
 }

@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase — IMPLEMENT (Phase 4).** T01 verified. T02 verified. T03 next.
+**Current phase — IMPLEMENT (Phase 4).** T01–T04 verified locally. T05 next.
 
 ## Completed
 - Published five documentation commits through e7083fe and confirmed a clean tree. T01 passed clean installation, type checking, lint, one landing-page test and a production build. See [S013](../evidence/SESSION_LOG.md#s013).
@@ -40,4 +40,8 @@ Verified the revised dependency order, 20 development days plus five reserve and
 
 The official deadline, focused days remaining and judge access requirements remain unverified after an organizer-domain search. Hosting and Gemini eligibility, account quotas and access are unconfirmed. Target spend is $0. No paid use, hosting setup or invitations approved. These gaps do not block local T02 persistence work. Resolve service eligibility before live use and judge requirements before deployment.
 
-T01 committed locally as 7099f40. T02 passed migration and persistence checks on disposable PostgreSQL 17, four unit tests, three integration tests, lint, type checking and production build. See [S014](../evidence/SESSION_LOG.md#s014). Next is T03, authenticated project access. Hosted provisioning still requires authorization.
+T01 committed locally as 7099f40. T02 passed migration and persistence checks on disposable PostgreSQL 17, four unit tests, three integration tests, lint, type checking and production build. See [S014](../evidence/SESSION_LOG.md#s014). T02 committed locally as 64eba3b. Hosted provisioning still requires authorization.
+
+## T03 and T04 · local verification
+
+[S015](../evidence/SESSION_LOG.md#s015) verified private project lists, create and reopen, explicit saves, stale edit recovery, goal confirmation, sample questions, deferred responses and the input preview. Browser testing used two simulated identities with real PostgreSQL. Hosted Supabase session refresh and access checks remain pilot prerequisites. No live AI requests. Next is T05, requirement draft review.

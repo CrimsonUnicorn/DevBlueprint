@@ -1,7 +1,19 @@
-@import "tailwindcss" source(".");
+@import "tailwindcss" source("..");
 
 body {
   background-color: #f6f8fc;
   background-image: radial-gradient(#d2dbea 0.8px, transparent 0.8px);
   background-size: 20px 20px;
+}
+
+@layer components {
+  .panel { @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm; }
+  .primary { @apply rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800; }
+  .secondary { @apply text-sm font-medium text-blue-800 hover:underline; }
+  .eyebrow { @apply font-mono text-xs tracking-widest text-blue-700 uppercase; }
+  .field { @apply mt-2 block w-full rounded-lg border border-slate-300 p-3 font-normal text-slate-950; }
+  .feedback { @apply text-sm font-medium text-slate-700; }
+  label { @apply block text-sm font-semibold text-slate-800; }
+  button { @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-50; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-blue-600; }
 }
