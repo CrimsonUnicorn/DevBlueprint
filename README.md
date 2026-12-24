@@ -1,6 +1,6 @@
 # DevBlueprint
 
-**PLAN · Phase 3** — Planning documents only. No application features have been built.
+**IMPLEMENT · Phase 4** — Next.js foundation. The landing page describes the project. Blueprint workflows are still planned.
 
 DevBlueprint aims to turn raw ideas and, eventually, existing codebases into engineering blueprints that developers can review and reuse across AI coding sessions.
 
@@ -18,5 +18,11 @@ The primary audience is solo developers using coding agents, including students 
 
 - [MVP requirements](docs/REQUIREMENTS.md) and [validation plan](docs/VALIDATION.md)
 - [Problem and personas](docs/PROBLEM.md) and [research](docs/RESEARCH.md)
-- [Proposed scope](docs/SCOPE.md), [decisions](docs/DECISIONS.md) and [progress](docs/PROGRESS.md)
+- [Approved scope](docs/SCOPE.md), [decisions](docs/DECISIONS.md) and [progress](docs/PROGRESS.md)
 - [Agent instructions](AGENTS.md) and [Codex evidence](evidence/README.md)
+
+## Local development
+
+Use Node.js 24 and npm. Run `npm ci` and `npm run dev`, then open `http://localhost:3000`. No database or provider credentials are required for T01. Keep local overrides in .env.local and secrets out of source control.
+
+Run `npm run check` for route types, strict TypeScript, ESLint, Vitest and a production build. After a successful build, `npm start` serves the production app.

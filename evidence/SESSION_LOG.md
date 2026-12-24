@@ -143,3 +143,18 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Corrections — Removed provider preferences and second integration from P0 dependencies.
 - Verification results — 186 local links, whitespace, nine P0 mappings, 19 scheduled rows, dependency order, 30-day totals and the 44-attempt baseline passed static checks. No runtime checks.
 - Git commit — Pending
+
+## S013
+
+- Date and stage — 2026-12-24 · PLAN handoff and IMPLEMENT
+- Objective — [Publish reviewed documentation and start T01](prompts/013-implementation.md).
+- Actual model and effort — Pending. See [selection record](MODEL_SELECTION.md#s013).
+- Capabilities — Git review and publication, public search, dependency inspection, shell and file editing.
+- Human review — Revised plan, five documentation commits, GitHub push and Phase 4 start authorized.
+- Git references — 371ffc9, 9f51d22, a69f010, 90ee96b and e7083fe. T01 commit pending.
+- Documentation verification — Reviewed 33 Markdown paths, checked credential patterns and staged whitespace. Flagged strings were file paths or links. GitHub main matched e7083feca01321daac2f0b9b01a853c5c5f256c3 and status was clean before T01.
+- Corrections — Used authorized access for protected Git writes and network requests after sandbox restrictions. Selected TypeScript 6.0 within the ESLint configuration peer range.
+- T01 files — package manifest and lockfile, Git ignores, example environment, Next.js, PostCSS, TypeScript and ESLint configuration, src/app, tests/home.test.tsx, README, decisions, progress, plan, tasks, prompt 013 and session, index and model records.
+- Build corrections — Replaced deprecated ESLint 9 and conflicting bundled plugin peers with ESLint 10 and direct plugins. Turbopack could not bind a CSS worker port even after retry. Webpack then encountered empty TypeScript CLI configuration output. Switched to the TypeScript 6 compiler API with checks enabled.
+- Verification — Node 24.22.2, npm 11.19.1. Clean npm ci reported zero known vulnerabilities. npm ls eslint typescript passed. With only HOME, PATH and telemetry opt-out, npm run check passed route generation, tsc, ESLint, one Vitest render test and production build. Verified static HTML and Tailwind utility output. No browser or live integration tests.
+- External checks — Public search did not establish the event deadline, provider permission or judge access. See progress for remaining gates.

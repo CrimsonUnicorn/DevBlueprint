@@ -55,3 +55,8 @@
 ## S012 · PLAN revision · 2026-12-24
 
 [Prompt](prompts/012-provider-scope.md), [session](SESSION_LOG.md#s012), [model record](MODEL_SELECTION.md#s012), [scope](../docs/SCOPE.md), [schedule](../docs/PLAN.md) and [tasks](../docs/TASKS.md)
+
+## S013 · IMPLEMENT · 2026-12-24
+
+- [Authorization](prompts/013-implementation.md), [verification](SESSION_LOG.md#s013), [model record](MODEL_SELECTION.md#s013)
+- [T01](../docs/TASKS.md), [progress](../docs/PROGRESS.md), [project setup](../README.md), [test](../tests/home.test.tsx)

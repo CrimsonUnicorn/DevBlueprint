@@ -1,6 +1,6 @@
 # Phase 3 · Solo delivery plan
 
-Build one complete journey from idea to a reviewed, reusable blueprint. [P0](SCOPE.md) requires one eligible hosted provider. The [task list](TASKS.md) sequences one developer's work. No implementation has started.
+Build one complete journey from idea to a reviewed, reusable blueprint. [P0](SCOPE.md) requires one eligible hosted provider. The [task list](TASKS.md) sequences one developer's work. Implementation progress is tracked in [progress](PROGRESS.md).
 
 ## Capacity and milestones
 

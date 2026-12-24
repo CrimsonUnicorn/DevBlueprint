@@ -91,3 +91,7 @@ Use one fixture-based review journey before live AI to isolate workflow defects 
 [User approval](../evidence/prompts/012-provider-scope.md) supersedes D027's dual-provider release requirement and D029's schedule. Require one hosted integration for all four stages. Prefer free-tier Gemini subject to event rules, data terms and usable quota. No official contest permission was verified. Seek approval for a replacement and any spending if blocked. D022 is only a historical OpenAI estimate.
 
 Move F12, Connections and the second provider to P1. Keep BYOK after the hackathon. Reserve all three recovered days for overruns, increasing contingency from two to five days. This reduces integration and release risk while accepting that a provider outage temporarily stops generation. Manual editing and export remain available.
+
+## D031 · 2026-12-24 · IMPLEMENT authorized
+
+[User approval](../evidence/prompts/013-implementation.md) covers the revised plan, five documentation commits and push, then Phase 4 starting with T01. Verified clean main at e7083fe before entering implementation. Later commits, spending, provisioning and external outreach require separate authorization.
