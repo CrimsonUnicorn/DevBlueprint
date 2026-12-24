@@ -1,0 +1,57 @@
+# Evidence index
+
+## S001 · UNDERSTAND · 2026-12-24
+
+- [Prompt](prompts/001-problem-discovery.md) and [session verification](SESSION_LOG.md#s001)
+- [Overview](../README.md) and [agent rules](../AGENTS.md)
+- [Problem](../docs/PROBLEM.md), [research](../docs/RESEARCH.md), [scope](../docs/SCOPE.md), [progress](../docs/PROGRESS.md) and [decisions](../docs/DECISIONS.md)
+- [Evidence guide](README.md), [model template](MODEL_SELECTION.md) and this index
+
+## S002 · DEFINE · 2026-12-24
+
+- [Authorization](prompts/002-define.md), [session checks](SESSION_LOG.md#s002) and [model record](MODEL_SELECTION.md#s002)
+- [Requirements](../docs/REQUIREMENTS.md), [validation](../docs/VALIDATION.md), [progress](../docs/PROGRESS.md) and [decision log](../docs/DECISIONS.md)
+
+## S003 · DEFINE revision · 2026-12-24
+
+- [Prompt](prompts/003-scope-review.md), [checks](SESSION_LOG.md#s003) and [model record](MODEL_SELECTION.md#s003)
+- [Scope](../docs/SCOPE.md), [requirements](../docs/REQUIREMENTS.md), [validation](../docs/VALIDATION.md), [decisions](../docs/DECISIONS.md) and [progress](../docs/PROGRESS.md)
+
+## S004 · DEFINE · 2026-12-24
+
+- [Prompt](prompts/004-model-preference.md), [session checks](SESSION_LOG.md#s004), [selection rationale](MODEL_SELECTION.md#s004) and [agent instructions](../AGENTS.md)
+
+## S005 · DESIGN · 2026-12-24
+
+- [Authorization and prompt](prompts/005-design.md), [model record](MODEL_SELECTION.md#s005) and [verification](SESSION_LOG.md#s005)
+- [Architecture](../docs/ARCHITECTURE.md), [data](../docs/DATA.md), [API](../docs/API.md), [tests](../docs/TESTING.md), [decisions](../docs/DECISIONS.md) and [progress](../docs/PROGRESS.md)
+
+## S006 · DESIGN review · 2026-12-24
+
+- [Prompt](prompts/006-pilot-design.md), [session checks](SESSION_LOG.md#s006) and [model record](MODEL_SELECTION.md#s006)
+- [Pilot](../docs/PILOT.md), [design](../docs/ARCHITECTURE.md), [decisions](../docs/DECISIONS.md) and [progress](../docs/PROGRESS.md)
+
+## S007 · DESIGN · 2026-12-24
+
+- [Prompt](prompts/007-connections.md), [session](SESSION_LOG.md#s007), [model record](MODEL_SELECTION.md#s007) and [proposal](../docs/CONNECTIONS.md)
+
+## S008 · DESIGN · 2026-12-24
+
+- [Prompt](prompts/008-provider-choice.md), [session](SESSION_LOG.md#s008), [model record](MODEL_SELECTION.md#s008) and [account preference](../docs/CONNECTIONS.md)
+
+## S009 · DESIGN · 2026-12-24
+
+[Prompt](prompts/009-byok.md), [session](SESSION_LOG.md#s009), [model](MODEL_SELECTION.md#s009), [BYOK boundary](../docs/CONNECTIONS.md)
+
+## S010 · DESIGN · 2026-12-24
+
+[Approval](prompts/010-hosted-ai.md), [session](SESSION_LOG.md#s010), [model](MODEL_SELECTION.md#s010), [connections](../docs/CONNECTIONS.md) and [decision](../docs/DECISIONS.md)
+
+## S011 · PLAN · 2026-12-24
+
+- [Instructions](prompts/011-plan.md), [session checks](SESSION_LOG.md#s011), [model record](MODEL_SELECTION.md#s011)
+- [Delivery plan](../docs/PLAN.md), [tasks](../docs/TASKS.md), [decisions](../docs/DECISIONS.md) and [progress](../docs/PROGRESS.md)
+
+## S012 · PLAN revision · 2026-12-24
+
+[Prompt](prompts/012-provider-scope.md), [session](SESSION_LOG.md#s012), [model record](MODEL_SELECTION.md#s012), [scope](../docs/SCOPE.md), [schedule](../docs/PLAN.md) and [tasks](../docs/TASKS.md)

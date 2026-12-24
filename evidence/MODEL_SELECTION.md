@@ -1,0 +1,61 @@
+# Model selection record
+
+Copy per session. Verify settings against available session metadata. Never infer a model or effort level from task difficulty.
+
+| Field | Value |
+|---|---|
+| Session ID and date | Pending |
+| Objective and task complexity | Pending |
+| Actual model used | Pending |
+| Actual reasoning effort | Pending |
+| Selection rationale and alternatives | Pending |
+| Metadata source | Pending |
+| Observed limitations or changes | Pending |
+
+## S002
+
+2026-12-24 · DEFINE. Moderate complexity assessment based on reconciling user journeys, acceptance criteria and scope. Actual model, effort, metadata source and selection rationale pending.
+
+## S003
+
+2026-12-24 · DEFINE revision. Cross-document scope and feasibility review. Actual model, reasoning effort, selection rationale and metadata source pending.
+
+## S004
+
+2026-12-24 · DEFINE. Routine documentation update.
+
+- [User preference](prompts/004-model-preference.md) — Astra with Low reasoning effort to maintain development efficiency. This preference applies going forward.
+- Actual model selection and reasoning effort — Pending. No session-specific confirmation of the selected model and effort is available.
+- Actual selection rationale — Pending. The stated rationale applies to the preferred default.
+
+## S005
+
+2026-12-24 · DESIGN. Cross-cutting review, concurrency and freshness decisions warranted explaining the potential benefit of higher effort before design. The project preference remains Astra with Low effort. Actual session model, reasoning setting, change status and selection rationale are unconfirmed. No inference from task difficulty.
+
+## S006
+
+2026-12-24 · DESIGN review. Provider research, cost comparison and simplification. Astra with Low effort remains the user preference for efficiency. Actual model, effort and selection rationale pending session-specific evidence.
+
+## S007
+
+2026-12-24 · DESIGN. Provider selection UX review. Actual model, effort and selection rationale pending.
+
+## S008
+
+2026-12-24 · DESIGN clarification. Actual model, reasoning effort and selection rationale pending.
+
+## S009
+
+2026-12-24 · DESIGN security review. Actual model, effort and rationale pending.
+
+## S010
+
+2026-12-24 · Hosted design revision. Actual model, effort and rationale pending.
+
+## S011
+
+2026-12-24 · PLAN. Sequencing and capacity review across two integrations. The preference remains Astra with Low effort for efficiency. Actual model, reasoning effort, selection rationale and session metadata pending.
+
+## S012
+
+2026-12-24 · PLAN revision. Scope and schedule reconciliation. Actual model, reasoning effort and selection rationale pending.
