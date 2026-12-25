@@ -198,3 +198,13 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Capabilities and files — Delegated T05 to a subagent. Saved requirement draft editing, acceptance and rejection, stable IDs, the accepted-only architecture input, browser and unit test changes, and supporting documentation.
 - Verification — The production build passed for the requirements route and the three existing PostgreSQL tests passed before the pause. Results for the new requirement unit tests and browser workflow are still pending.
 - Checkpoint — The subagent stopped at its usage limit. User authorized a local checkpoint and paused development. T05 remains open and T06 has not started.
+
+## S018
+
+- Date and stage — 2026-12-25 · IMPLEMENT, T05
+- Objective — [Complete T05, update evidence and commit](prompts/018-complete-t05.md).
+- Model and effort — See [selection record](MODEL_SELECTION.md#s018).
+- Starting point — Local checkpoint 8f771df. T06 remains unstarted.
+- Correction — The first browser run timed out finding the Behavior label. Associated the Behavior and Reason labels explicitly with their fields and rebuilt.
+- Verification — npm run check passed type checking, lint, nine unit tests and the production build after the correction. npm run test:db passed all three PostgreSQL tests. npm run test:browser passed against the rebuilt app with disposable PostgreSQL, temporary Chromium and simulated Supabase Auth. It verified stable requirement IDs, accepting and rejecting drafts, retaining approved content when rejecting a replacement, reopening a project, and showing only approved inputs for architecture.
+- Commit authorization — User requested a local commit after this evidence update.

@@ -77,14 +77,16 @@ function Editor({ initial, url }: { initial: Snapshot; url: string }) {
 
     return (
       <fieldset disabled={busy} className="space-y-4">
-        <label>{item ? "Behavior" : "New behavior"}
-          <textarea rows={2} className="field" value={values.text}
+        <div>
+          <label htmlFor={`behavior-${key}`}>{item ? "Behavior" : "New behavior"}</label>
+          <textarea id={`behavior-${key}`} rows={2} className="field" value={values.text}
             onChange={e => update({ ...values, text: e.target.value })} />
-        </label>
-        <label>{item ? "Reason (optional)" : "New reason (optional)"}
-          <input className="field" value={values.reason}
+        </div>
+        <div>
+          <label htmlFor={`reason-${key}`}>{item ? "Reason (optional)" : "New reason (optional)"}</label>
+          <input id={`reason-${key}`} className="field" value={values.reason}
             onChange={e => update({ ...values, reason: e.target.value })} />
-        </label>
+        </div>
         <div className="flex flex-wrap items-center gap-5">
           <button className="primary" disabled={!changed || !values.text.trim()}
             onClick={() => save({ revision, action: "draft", payload: {

@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase — IMPLEMENT (Phase 4).** T01–T04 verified locally. T05 paused pending verification.
+**Current phase — IMPLEMENT (Phase 4).** T01–T05 verified locally. T06 next.
 
 ## Completed
 - Published five documentation commits through e7083fe and confirmed a clean tree. T01 passed clean installation, type checking, lint, one landing-page test and a production build. See [S013](../evidence/SESSION_LOG.md#s013).
@@ -48,6 +48,6 @@ T01 committed locally as 7099f40. T02 passed migration and persistence checks on
 
 T03 and T04 committed locally as `aeac625` in [S016](../evidence/SESSION_LOG.md#s016).
 
-## T05 · paused
+## T05 · verified locally
 
-The requirement draft screen and API changes are ready for a local checkpoint. The subagent stopped at its usage limit. Earlier checks passed for the production build and the existing PostgreSQL suite. The new requirement tests and browser workflow still need verification. T05 remains open. T06 has not started. See [S017](../evidence/SESSION_LOG.md#s017).
+The requirement review workflow passed unit and browser checks, including stable IDs, acceptance and rejection, persistence after reopening, and exclusion of unapproved replacements from architecture inputs. Browser verification used disposable PostgreSQL and simulated Supabase Auth. T06 is next. See [S018](../evidence/SESSION_LOG.md#s018).

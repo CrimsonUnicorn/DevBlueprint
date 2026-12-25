@@ -79,3 +79,8 @@
 
 - [Request](prompts/017-requirements.md), [session](SESSION_LOG.md#s017), [model record](MODEL_SELECTION.md#s017)
 - [T05](../docs/TASKS.md), [browser checks](../tests/workspace.mjs)
+
+## S018 · T05 verification
+
+- [Request](prompts/018-complete-t05.md), [session](SESSION_LOG.md#s018), [model record](MODEL_SELECTION.md#s018)
+- [Requirement tests](../tests/requirements.test.ts), [browser workflow](../tests/workspace.mjs), [progress](../docs/PROGRESS.md)
