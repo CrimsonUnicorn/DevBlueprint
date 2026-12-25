@@ -1,7 +1,10 @@
 import { z } from "zod";
 import type { projectStore } from "../modules/projects/store";
 import { changeSchema, applyChange, newProject } from "../modules/blueprint/brief";
+import { applyRequirementChange, requirementChange } from "../modules/blueprint/requirements";
 import { json, failure } from "./http";
+
+const projectChange = z.union([changeSchema, requirementChange]);
 
 type Store = ReturnType<typeof projectStore>;
 type Saved = Awaited<ReturnType<Store["create"]>>;
@@ -19,12 +22,14 @@ export async function projectById(store: Store, id: string, patch?: unknown) {
   const row = z.uuid().safeParse(id).success ? await store.read(id) : null;
   if (!row) return failure(404, "NOT_FOUND", "Project unavailable.");
   if (patch === undefined) return snapshot(row);
-  const change = changeSchema.parse(patch);
+  const change = projectChange.parse(patch);
   const conflict = () => failure(409, "STALE_REVISION",
     "Another edit was saved. Copy your changes before reloading.");
   if (row.revision !== change.revision) return conflict();
-  const next = applyChange(row.blueprint, change);
-  if (!next) return failure(422, "INVALID_CHANGE", "Check the project and question state.");
+  const next = change.action === "brief" || change.action === "answer" || change.action === "sampleQuestions"
+    ? applyChange(row.blueprint, change)
+    : applyRequirementChange(row.blueprint, change);
+  if (!next) return failure(422, "INVALID_CHANGE", "Check the saved project and review status.");
   const saved = await store.save(id, change.revision, next,
     change.action === "brief" ? change.payload.name : undefined);
   return saved ? snapshot(saved) : conflict();

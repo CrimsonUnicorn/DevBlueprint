@@ -101,6 +101,35 @@ try {
   await page.locator("summary").click();
   await expect(page.locator("pre")).toContainText("Owners edit");
   await expect(page.locator("pre")).not.toContainText("Which outcome");
+  await page.getByText("Defer", { exact: true }).last().click();
+  await expect(page.getByText("Open question", { exact: true })).toHaveCount(2);
+  await page.getByText("Review requirements").click();
+  await page.getByText("Add sample requirements").click();
+  const cards = page.getByRole("article");
+  await expect(cards).toHaveCount(2);
+  const snapshot = async () => (await (await api.get(endpoint + "/" + id)).json()).blueprint;
+  const original = (await snapshot()).requirements[0].id;
+  const card = cards.first();
+  const behavior = card.getByLabel("Behavior", { exact: true });
+  const accepted = "Only the owner can change the list.";
+  await behavior.fill(accepted);
+  await card.getByText("Save draft", { exact: true }).click();
+  await card.getByText("Accept draft", { exact: true }).click();
+  await expect(page.locator("pre")).toContainText(accepted);
+  await expect(page.locator("pre")).toContainText(original);
+  await cards.last().getByText("Reject draft", { exact: true }).click();
+  await expect(cards).toHaveCount(1);
+  await behavior.fill("Remove all restrictions.");
+  await card.getByText("Save draft", { exact: true }).click();
+  await expect(card.getByText("Reject draft", { exact: true })).toBeEnabled();
+  await expect(page.locator("pre")).not.toContainText("Remove all restrictions.");
+  await card.getByText("Reject draft", { exact: true }).click();
+  await expect(behavior).toHaveValue(accepted);
+  await page.reload();
+  await expect(behavior).toHaveValue(accepted);
+  expect((await snapshot()).requirements).toMatchObject([
+    { id: original, approved: { text: accepted }, draft: null },
+  ]);
   await page.getByText("Sign out").click();
   await expect(page.getByLabel("Email")).toBeVisible();
   expect((await api.get(endpoint)).status()).toBe(401);
@@ -108,7 +137,7 @@ try {
   expect((await (await api.get(endpoint)).json()).projects).toEqual([]);
   expect((await api.get(endpoint + "/" + id)).status()).toBe(404);
   expect((await api.patch(endpoint + "/" + id, { headers: { origin }, data: {} })).status()).toBe(404);
-  console.log("Workspace isolation, conflict recovery, brief and questions passed");
+  console.log("Workspace isolation, conflict recovery, brief, questions and requirements passed");
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

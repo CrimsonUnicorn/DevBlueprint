@@ -74,3 +74,8 @@
 ## S016 · IMPLEMENT · 2026-12-24
 
 [Request](prompts/016-commit.md), [session](SESSION_LOG.md#s016), [model record](MODEL_SELECTION.md#s016) and [T03–T04 verification](SESSION_LOG.md#s015) for local commit aeac625.
+
+## S017 · IMPLEMENT · 2026-12-24
+
+- [Request](prompts/017-requirements.md), [session](SESSION_LOG.md#s017), [model record](MODEL_SELECTION.md#s017)
+- [T05](../docs/TASKS.md), [browser checks](../tests/workspace.mjs)

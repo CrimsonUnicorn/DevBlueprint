@@ -10,7 +10,7 @@ const question = z.strictObject({
   message: "Only answered questions must have answers",
 });
 
-const behavior = z.strictObject({ text, reason: text.nullable() });
+export const behavior = z.strictObject({ text, reason: text.nullable() });
 const architecture = z.strictObject({
   stack: z.array(z.strictObject({ technology: text, reason: text })),
   modules: z.array(z.strictObject({ name: text, responsibility: text })),

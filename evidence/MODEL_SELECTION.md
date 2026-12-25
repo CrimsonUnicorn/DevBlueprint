@@ -75,3 +75,9 @@ Copy per session. Verify settings against available session metadata. Never infe
 ## S016
 
 2026-12-24 · Routine Git and evidence update. Actual model, effort and selection rationale pending verified metadata.
+
+## S017
+
+2026-12-24 · IMPLEMENT T05. Delegated requirement review and prepared browser checks. No model or effort override requested. Actual model, reasoning settings and selection rationale pending confirmed metadata.
+
+2026-12-25 checkpoint recorded with gpt-6.2-sol as identified by the session. Reasoning effort and selection rationale are unconfirmed.

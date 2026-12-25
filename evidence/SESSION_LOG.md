@@ -189,3 +189,12 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Capabilities and files — Git inspection and local commit aeac625 of the 30 workspace, documentation and test files described in S015. Updated progress, prompt 016, model record, session log and evidence index.
 - Verification — Staged whitespace and targeted credential-pattern checks passed. Working tree was clean after the feature commit. Application tests were last run in S015. Hosted authentication remains unverified.
 - Corrections — Replaced the pending commit status with the verified local reference. No push requested.
+
+## S017
+
+- Dates and stage — 2026-12-24 to 2026-12-25 · IMPLEMENT
+- Objective — [Implement T05, then pause and commit the work in progress](prompts/017-requirements.md).
+- Model and effort — See [selection record](MODEL_SELECTION.md#s017).
+- Capabilities and files — Delegated T05 to a subagent. Saved requirement draft editing, acceptance and rejection, stable IDs, the accepted-only architecture input, browser and unit test changes, and supporting documentation.
+- Verification — The production build passed for the requirements route and the three existing PostgreSQL tests passed before the pause. Results for the new requirement unit tests and browser workflow are still pending.
+- Checkpoint — The subagent stopped at its usage limit. User authorized a local checkpoint and paused development. T05 remains open and T06 has not started.

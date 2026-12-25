@@ -6,7 +6,7 @@ import { request, useResource } from "../../../client";
 import type { Blueprint } from "@/modules/blueprint/schema";
 import { requirementInputs, type Change } from "@/modules/blueprint/brief";
 
-type Snapshot = { project: { name: string; revision: number }; blueprint: Blueprint };
+type Snapshot = { project: { id: string; name: string; revision: number }; blueprint: Blueprint };
 
 export default function BriefPage() {
   const { id } = useParams<{ id: string }>();
@@ -103,6 +103,12 @@ function Editor({ initial, url }: { initial: Snapshot; url: string }) {
         <summary className="cursor-pointer font-semibold">Saved inputs for future requirements generation</summary>
         <pre className="mt-4 text-sm whitespace-pre-wrap wrap-anywhere">{JSON.stringify(requirementInputs(blueprint), null, 2)}</pre>
       </details>
+      {blueprint.goalConfirmed && (
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="text-sm text-slate-700">Review your requirements again after changing the brief.</p>
+          <a className="primary" href={`/projects/${project.id}/requirements`}>Review requirements</a>
+        </div>
+      )}
     </div>
   );
 }

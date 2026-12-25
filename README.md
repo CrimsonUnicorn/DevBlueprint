@@ -40,3 +40,5 @@ For an authorized development environment, copy .env.example to .env.local and s
 Open /projects, sign in and create a project. Confirm its goal to add sample questions. Save answers individually or defer questions. Expand the input preview to inspect the saved information eligible for future generation. No AI service is contacted.
 
 For isolated browser checks, build first, install Playwright Chromium with `npx playwright install chromium --only-shell` and run `npm run test:browser` with Docker available. CHROMIUM_PATH can point to a compatible local executable. The test starts the built Next.js app with a local Supabase Auth test double and disposable PostgreSQL. A hosted authentication smoke test is still required before pilot use.
+
+From a confirmed brief, open **Review requirements**. Add a draft manually or try the reading-list examples after answering or deferring questions. Save edits before accepting them. Rejecting a replacement keeps the earlier approved requirement.
