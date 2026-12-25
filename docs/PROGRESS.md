@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase — IMPLEMENT (Phase 4).** T01–T05 verified locally. T06 next.
+**Current phase — IMPLEMENT (Phase 4).** T01–T06 verified locally. T07 next.
 
 ## Completed
 - Published five documentation commits through e7083fe and confirmed a clean tree. T01 passed clean installation, type checking, lint, one landing-page test and a production build. See [S013](../evidence/SESSION_LOG.md#s013).
@@ -50,4 +50,8 @@ T03 and T04 committed locally as `aeac625` in [S016](../evidence/SESSION_LOG.md#
 
 ## T05 · verified locally
 
-The requirement review workflow passed unit and browser checks, including stable IDs, acceptance and rejection, persistence after reopening, and exclusion of unapproved replacements from architecture inputs. Browser verification used disposable PostgreSQL and simulated Supabase Auth. T06 is next. See [S018](../evidence/SESSION_LOG.md#s018).
+The requirement review workflow passed unit and browser checks, including stable IDs, acceptance and rejection, persistence after reopening, and exclusion of unapproved replacements from architecture inputs. Browser verification used disposable PostgreSQL and simulated Supabase Auth. See [S018](../evidence/SESSION_LOG.md#s018).
+
+## T06 · verified locally
+
+The architecture editor supports stack choices and reasons, modules and responsibilities, folder tree and ordered data flow. Users can draft, approve, reconfirm or reject a replacement. The browser workflow verified that edited approvals survive a rejected replacement and reopening. The reading list sample is a fixture. The hosted provider integration is scheduled for T13. See [S019](../evidence/SESSION_LOG.md#s019).

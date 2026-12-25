@@ -42,3 +42,5 @@ Open /projects, sign in and create a project. Confirm its goal to add sample que
 For isolated browser checks, build first, install Playwright Chromium with `npx playwright install chromium --only-shell` and run `npm run test:browser` with Docker available. CHROMIUM_PATH can point to a compatible local executable. The test starts the built Next.js app with a local Supabase Auth test double and disposable PostgreSQL. A hosted authentication smoke test is still required before pilot use.
 
 From a confirmed brief, open **Review requirements**. Add a draft manually or try the reading-list examples after answering or deferring questions. Save edits before accepting them. Rejecting a replacement keeps the earlier approved requirement.
+
+After accepting a requirement, open **Review architecture**. Create a draft or load the reading list example, then edit the stack, module responsibilities, folder tree and ordered data flow. Save and approve the draft to make it the current architecture. Rejecting a replacement keeps the approved design.

@@ -2,9 +2,24 @@ import { z } from "zod";
 import type { projectStore } from "../modules/projects/store";
 import { changeSchema, applyChange, newProject } from "../modules/blueprint/brief";
 import { applyRequirementChange, requirementChange } from "../modules/blueprint/requirements";
+import { applyArchitectureChange, architectureChange } from "../modules/blueprint/architecture";
 import { json, failure } from "./http";
 
-const projectChange = z.union([changeSchema, requirementChange]);
+const projectChange = z.union([
+  changeSchema.transform(change => ({
+    revision: change.revision,
+    name: change.action === "brief" ? change.payload.name : undefined,
+    apply: (blueprint: Saved["blueprint"]) => applyChange(blueprint, change),
+  })),
+  requirementChange.transform(change => ({
+    revision: change.revision, name: undefined,
+    apply: (blueprint: Saved["blueprint"]) => applyRequirementChange(blueprint, change),
+  })),
+  architectureChange.transform(change => ({
+    revision: change.revision, name: undefined,
+    apply: (blueprint: Saved["blueprint"]) => applyArchitectureChange(blueprint, change),
+  })),
+]);
 
 type Store = ReturnType<typeof projectStore>;
 type Saved = Awaited<ReturnType<Store["create"]>>;
@@ -26,11 +41,8 @@ export async function projectById(store: Store, id: string, patch?: unknown) {
   const conflict = () => failure(409, "STALE_REVISION",
     "Another edit was saved. Copy your changes before reloading.");
   if (row.revision !== change.revision) return conflict();
-  const next = change.action === "brief" || change.action === "answer" || change.action === "sampleQuestions"
-    ? applyChange(row.blueprint, change)
-    : applyRequirementChange(row.blueprint, change);
+  const next = change.apply(row.blueprint);
   if (!next) return failure(422, "INVALID_CHANGE", "Check the saved project and review status.");
-  const saved = await store.save(id, change.revision, next,
-    change.action === "brief" ? change.payload.name : undefined);
+  const saved = await store.save(id, change.revision, next, change.name);
   return saved ? snapshot(saved) : conflict();
 }

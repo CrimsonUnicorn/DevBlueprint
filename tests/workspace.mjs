@@ -130,6 +130,35 @@ try {
   expect((await snapshot()).requirements).toMatchObject([
     { id: original, approved: { text: accepted }, draft: null },
   ]);
+  await page.getByText("Review architecture").click();
+  await page.getByRole("button", { name: "Add sample architecture" }).click();
+  await page.getByLabel("Technology 1", { exact: true }).fill("SQLite");
+  await page.getByLabel("Reason 1", { exact: true }).fill("Store books locally");
+  await page.getByLabel("Module 1", { exact: true }).fill("Book list");
+  await page.getByLabel("Responsibility 1", { exact: true }).fill("Show and edit books");
+  await page.getByLabel("Folder tree", { exact: true }).fill("src/books/");
+  await page.getByLabel("Data flow (one step per line)", { exact: true }).fill("Read books\nSave changes");
+  await page.getByRole("button", { name: "Save draft" }).click();
+  await page.getByRole("button", { name: "Approve draft" }).click();
+  await expect(page.getByRole("heading", { name: "Approved architecture" })).toBeVisible();
+  const approvedDesign = (await snapshot()).architecture.approved;
+  expect(approvedDesign).toMatchObject({
+    stack: [{ technology: "SQLite", reason: "Store books locally" }],
+    modules: [
+      { name: "Book list", responsibility: "Show and edit books" },
+      { name: "List storage", responsibility: "Store lists and enforce ownership on changes." },
+    ],
+    folders: "src/books/", flow: ["Read books", "Save changes"],
+  });
+  await page.getByLabel("Folder tree", { exact: true }).fill("replacement/");
+  await page.getByRole("button", { name: "Save draft" }).click();
+  await expect(page.getByRole("button", { name: "Reject draft" })).toBeEnabled();
+  expect((await snapshot()).architecture.approved).toEqual(approvedDesign);
+  await page.getByRole("button", { name: "Reject draft" }).click();
+  await expect(page.getByLabel("Folder tree", { exact: true })).toHaveValue("src/books/");
+  await page.reload();
+  await expect(page.getByLabel("Folder tree", { exact: true })).toHaveValue("src/books/");
+  expect((await snapshot()).architecture).toEqual({ approved: approvedDesign, draft: null });
   await page.getByText("Sign out").click();
   await expect(page.getByLabel("Email")).toBeVisible();
   expect((await api.get(endpoint)).status()).toBe(401);
@@ -137,7 +166,7 @@ try {
   expect((await (await api.get(endpoint)).json()).projects).toEqual([]);
   expect((await api.get(endpoint + "/" + id)).status()).toBe(404);
   expect((await api.patch(endpoint + "/" + id, { headers: { origin }, data: {} })).status()).toBe(404);
-  console.log("Workspace isolation, conflict recovery, brief, questions and requirements passed");
+  console.log("Workspace isolation, conflict recovery, brief, questions, requirements and architecture passed");
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

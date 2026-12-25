@@ -208,3 +208,12 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Correction — The first browser run timed out finding the Behavior label. Associated the Behavior and Reason labels explicitly with their fields and rebuilt.
 - Verification — npm run check passed type checking, lint, nine unit tests and the production build after the correction. npm run test:db passed all three PostgreSQL tests. npm run test:browser passed against the rebuilt app with disposable PostgreSQL, temporary Chromium and simulated Supabase Auth. It verified stable requirement IDs, accepting and rejecting drafts, retaining approved content when rejecting a replacement, reopening a project, and showing only approved inputs for architecture.
 - Commit authorization — User requested a local commit after this evidence update.
+
+## S019
+
+- Date and stage — 2026-12-25 · IMPLEMENT, T06
+- Objective — [Implement architecture review, verify it, update evidence and commit](prompts/019-architecture.md).
+- Model and effort — See [selection record](MODEL_SELECTION.md#s019).
+- Changes — Added the architecture editor, navigation from accepted requirements, server transitions for drafts and approvals, and test coverage. Architecture samples use a reading list fixture.
+- Verification — npm run check passed type checking, lint, 12 unit tests and the production build. npm run test:db passed three persistence cases on fresh PostgreSQL. npm run test:browser passed in Chromium with disposable PostgreSQL and simulated Supabase Auth. The browser edited all architecture sections, approved the result, saved and rejected a replacement, and reopened the approved design. Unit tests also covered approval gates and reconfirmation.
+- Commit authorization — User requested a local commit after this evidence update.

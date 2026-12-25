@@ -140,7 +140,9 @@ function Editor({ initial, url }: { initial: Snapshot; url: string }) {
           : <p>Limit reached (25 requirements).</p>}
         <section className="panel space-y-3">
           <h2 className="text-xl font-semibold">Inputs for architecture</h2>
-          {!accepted.length && <p>Accept at least one requirement to continue.</p>}
+          {accepted.length ? (
+            <a className="secondary" href={`/projects/${project.id}/architecture`}>Review architecture →</a>
+          ) : <p>Accept at least one requirement to continue.</p>}
           <pre className="text-sm whitespace-pre-wrap wrap-anywhere">{JSON.stringify(accepted, null, 2)}</pre>
         </section>
       </>}

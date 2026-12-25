@@ -11,7 +11,7 @@ const question = z.strictObject({
 });
 
 export const behavior = z.strictObject({ text, reason: text.nullable() });
-const architecture = z.strictObject({
+export const architecture = z.strictObject({
   stack: z.array(z.strictObject({ technology: text, reason: text })),
   modules: z.array(z.strictObject({ name: text, responsibility: text })),
   folders: text,
@@ -24,7 +24,7 @@ const work = z.strictObject({
   prerequisiteIds: z.array(id),
 });
 
-const approvedArchitecture = architecture.refine(
+export const approvedArchitecture = architecture.refine(
   a => a.stack.length > 0 && a.modules.length > 0 && a.flow.length > 0,
   "Approved architecture requires a stack, modules and data flow",
 );

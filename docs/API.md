@@ -39,10 +39,12 @@ Return {error: {code, message, requestId, issues: [{path, message}]}} without ra
 
 Use stable codes such as STALE_REVISION, REVIEW_REQUIRED, INVALID_GRAPH and MODEL_REFUSAL to distinguish recovery paths. Show actionable text, preserve local input and offer sign-in, correction, reload or manual retry as appropriate. On ambiguous network failure fetch the snapshot before repeating a mutation. Never silently repeat a paid request.
 
-## Implemented through T05
+## Implemented through T06
 
 POST /api/session accepts email and password. DELETE /api/session accepts an empty JSON object. Both require the configured origin and return only a signedIn boolean on success. Server-only Supabase cookies are HttpOnly. Private project data is fetched through uncached handlers that verify identity with getUser on every request. Page shells contain no private data.
 
 GET and POST /projects and GET and PATCH /projects/{id} support project, blueprint, brief and answer operations. The temporary sampleQuestions action accepts an empty payload after goal confirmation and only for an empty question list. It never calls a provider. The current snapshot contains project and blueprint only. Export and generation metadata and subsequent actions above remain planned.
 
 Requirement review uses draft and discard with kind requirement, plus acceptRequirement. The sampleRequirements fixture requires a confirmed goal, no pending questions and an empty requirement list. It adds reading-list examples only. Rejecting an edit preserves the accepted version and ID. Only accepted IDs and behaviors enter architecture inputs.
+
+Architecture review uses draft and discard with kind architecture and a null ID. The sampleArchitecture action accepts an empty payload and adds a reading list example when both architecture slots are empty. Architecture actions require a confirmed goal and an accepted requirement. approveArchitecture with useDraft true promotes a complete draft. With useDraft false it reconfirms the approved version and preserves any draft. Rejecting a draft keeps approved content and review flags intact. Approval clears the architecture review flag. A changed approval requires task review.

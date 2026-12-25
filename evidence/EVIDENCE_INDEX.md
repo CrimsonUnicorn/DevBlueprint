@@ -84,3 +84,8 @@
 
 - [Request](prompts/018-complete-t05.md), [session](SESSION_LOG.md#s018), [model record](MODEL_SELECTION.md#s018)
 - [Requirement tests](../tests/requirements.test.ts), [browser workflow](../tests/workspace.mjs), [progress](../docs/PROGRESS.md)
+
+## S019 · T06 architecture review
+
+- [Request](prompts/019-architecture.md), [session](SESSION_LOG.md#s019), [model record](MODEL_SELECTION.md#s019)
+- [Architecture tests](../tests/architecture.test.ts), [browser workflow](../tests/workspace.mjs), [progress](../docs/PROGRESS.md)
