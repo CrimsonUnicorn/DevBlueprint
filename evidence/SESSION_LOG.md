@@ -228,3 +228,21 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Browser verification — npm run test:browser passed against the production build with disposable PostgreSQL 17, simulated Supabase Auth and temporary Chromium. Verified coverage gating, batch approval, stable prerequisite order, cycle rejection by the API without a write, preservation of the approved preview while editing a draft, reversible status and reopening from the project list.
 - Environment — The standard Chromium download required unavailable system libraries. Used temporary standalone Chromium via CHROMIUM_PATH. The existing package-lock.json edits were preserved.
 - Remaining work — T08 reconciliation verification, T09 download and T13 live generation remain pending. No commit or push requested.
+
+## S021
+
+- Date and stage — 2026-12-27 · IMPLEMENT, T07 commit and T08
+- Objective — [Commit T07 and start the next task](prompts/021-requirement-revision.md).
+- Model and effort — See [selection record](MODEL_SELECTION.md#s021).
+- Commit — T07 was staged, checked and committed as `86ea4a8`. The existing package-lock.json edits were excluded and retained. T08 remains uncommitted.
+- Changes — Added shared export readiness checks, linked blockers in the task preview, a review notice for accepted requirements, and a task reconfirmation label. Added browser coverage for requirement revision and reconfirmation.
+- Verification — npm run check passed type checking, lint, 19 unit tests and production build. npm run test:db migrated fresh PostgreSQL 17 and passed all three persistence tests. npm run test:browser used standalone Chromium, disposable PostgreSQL 17 and simulated Supabase Auth. The browser verified draft-only edits kept approvals current, accepting the revision preserved approved content and completed status, architecture reconfirmation left tasks blocked, and task reconfirmation restored saved export readiness.
+- Remaining work — Download endpoints and ZIP verification are scheduled for T09. Live provider and hosted validation remain pending.
+
+## S022
+
+- Date and stage — 2026-12-27 · IMPLEMENT, T08 commit and T09
+- Objective — [Commit the verified T08 work with evidence, then start T09](prompts/022-exports.md).
+- Model and effort — See [selection record](MODEL_SELECTION.md#s022).
+- T08 verification — Reviewed [S021](#s021) before staging. Its recorded production build, unit tests, persistence tests and browser revision journey passed.
+- Human authorization — Local T08 commit requested with evidence included. T09 implementation follows the approved backlog.

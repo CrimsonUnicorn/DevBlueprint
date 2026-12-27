@@ -1,5 +1,4 @@
-import { architectureInputs } from "../blueprint/requirements";
-import { canReviewTasks, reviewTaskList, taskList } from "../blueprint/tasks";
+import { reviewExport } from "./readiness";
 import type { Blueprint } from "../blueprint/schema";
 
 function markdownText(value: string) {
@@ -9,9 +8,9 @@ function markdownText(value: string) {
 }
 
 export function previewTasks(blueprint: Blueprint) {
-  const approved = taskList(blueprint, false);
-  const { ordered, issues } = reviewTaskList(approved, architectureInputs(blueprint).map(item => item.id));
-  const tasks = ordered.length === approved.length ? ordered : approved.sort((a, b) => a.id.localeCompare(b.id));
+  const { approvedTasks, ordered, blockers } = reviewExport(blueprint);
+  const tasks = ordered.length === approvedTasks.length ? ordered
+    : approvedTasks.sort((a, b) => a.id.localeCompare(b.id));
   const sections = tasks.map(({ id, value }) => [
     `## ${markdownText(value.title)}`,
     "",
@@ -23,7 +22,7 @@ export function previewTasks(blueprint: Blueprint) {
   ].join("\n"));
   return {
     text: ["# Tasks", ...sections].join("\n\n") + "\n",
-    incomplete: !canReviewTasks(blueprint) || blueprint.review.tasksRequired || issues.length > 0
-      || blueprint.questions.some(question => question.state === "pending"),
+    incomplete: blockers.length > 0,
+    blockers,
   };
 }

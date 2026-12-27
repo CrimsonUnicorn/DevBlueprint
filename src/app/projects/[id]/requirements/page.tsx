@@ -140,6 +140,9 @@ function Editor({ initial, url }: { initial: Snapshot; url: string }) {
           : <p>Limit reached (25 requirements).</p>}
         <section className="panel space-y-3">
           <h2 className="text-xl font-semibold">Inputs for architecture</h2>
+          {blueprint.architecture.approved && blueprint.review.architectureRequired && (
+            <p>Review the architecture and task list against the current requirements before exporting.</p>
+          )}
           {accepted.length ? (
             <a className="secondary" href={`/projects/${project.id}/architecture`}>Review architecture →</a>
           ) : <p>Accept at least one requirement to continue.</p>}

@@ -226,6 +226,46 @@ try {
   const reopened = await snapshot();
   expect(reopened.tasks[1]).toMatchObject({ id: beforeApproval.tasks[1].id, status: "todo", draft: null });
   expect(reopened.review.tasksRequired).toBe(false);
+  await status.selectOption("done");
+  await expect(page.getByRole("status")).toHaveText("Task status saved");
+  const beforeRevision = await snapshot();
+  await page.getByRole("link", { name: "← Architecture" }).click();
+  await page.getByRole("link", { name: "← Requirements" }).click();
+  await behavior.fill("Owners and invited editors can change the list.");
+  await card.getByRole("button", { name: "Save draft", exact: true }).click();
+  await expect(card.getByRole("button", { name: "Accept draft" })).toBeEnabled();
+  expect((await snapshot()).review).toEqual({ architectureRequired: false, tasksRequired: false });
+  await card.getByRole("button", { name: "Accept draft" }).click();
+  await expect(page.getByText("Review the architecture and task list against the current requirements before exporting.")).toBeVisible();
+  const revised = await snapshot();
+  expect(revised.requirements[0].id).toBe(original);
+  expect(revised.tasks).toEqual(beforeRevision.tasks);
+  expect(revised.architecture).toEqual(beforeRevision.architecture);
+  expect(revised.review).toEqual({ architectureRequired: true, tasksRequired: true });
+
+  const tasksUrl = origin + "/projects/" + id + "/tasks";
+  await page.goto(tasksUrl);
+  const reconfirmTasks = page.getByRole("button", { name: "Reconfirm task list" });
+  await expect(reconfirmTasks).toBeDisabled();
+  await expect(page.getByText("Export blocked")).toBeVisible();
+  await expect(page.locator("pre")).toHaveText(markdown);
+  await page.getByRole("link", { name: "Review the architecture against the current requirements." }).click();
+  await page.getByRole("button", { name: "Reconfirm approved architecture" }).click();
+  await page.getByRole("link", { name: "Review tasks" }).click();
+  await expect(reconfirmTasks).toBeEnabled();
+  await expect(page.getByText("Export blocked")).toBeVisible();
+  expect((await snapshot()).review).toEqual({ architectureRequired: false, tasksRequired: true });
+
+  await reconfirmTasks.click();
+  await expect(page.getByText("Ready for export")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Ready for export")).toBeVisible();
+  await expect(status).toHaveValue("done");
+  await expect(page.locator("pre")).toHaveText(markdown);
+  const reconfirmed = await snapshot();
+  expect(reconfirmed.review).toEqual({ architectureRequired: false, tasksRequired: false });
+  expect(reconfirmed.tasks).toEqual(beforeRevision.tasks);
+  expect(reconfirmed.architecture).toEqual(beforeRevision.architecture);
   await page.getByText("Sign out").click();
   await expect(page.getByLabel("Email")).toBeVisible();
   expect((await api.get(endpoint)).status()).toBe(401);
@@ -233,7 +273,7 @@ try {
   expect((await (await api.get(endpoint)).json()).projects).toEqual([]);
   expect((await api.get(endpoint + "/" + id)).status()).toBe(404);
   expect((await api.patch(endpoint + "/" + id, { headers: { origin }, data: {} })).status()).toBe(404);
-  console.log("Workspace isolation, conflict recovery, brief, questions, requirements, architecture and task review passed");
+  console.log("Workspace isolation, conflict recovery, brief, questions, requirements, architecture, task review and requirement revision passed");
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

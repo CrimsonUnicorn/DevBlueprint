@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase — IMPLEMENT (Phase 4).** T01–T07 verified locally. T08 next.
+**Current phase — IMPLEMENT (Phase 4).** T01–T08 verified locally. T09 next.
 
 ## Completed
 - Published five documentation commits through e7083fe and confirmed a clean tree. T01 passed clean installation, type checking, lint, one landing-page test and a production build. See [S013](../evidence/SESSION_LOG.md#s013).
@@ -59,3 +59,7 @@ The architecture editor supports stack choices and reasons, modules and responsi
 ## T07 · verified locally
 
 The reading-list workflow passed task editing, batch approval, circular dependency rejection, approved-only Markdown preview and reopening a completed task. The browser reopened the saved project and confirmed that task IDs, approvals, progress and preview text persisted. The preview uses saved approvals and excludes status. See [S020](../evidence/SESSION_LOG.md#s020).
+
+## T08 · verified locally
+
+Accepting a revised requirement preserved approved architecture, task content and completed status. The browser verified that export readiness stayed blocked until the architecture and task list were reconfirmed in order, then remained ready after reloading. Download endpoints are scheduled for T09. See [S021](../evidence/SESSION_LOG.md#s021).

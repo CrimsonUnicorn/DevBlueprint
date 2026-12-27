@@ -68,6 +68,8 @@ function TaskEditor({ initial, url }: { initial: Snapshot; url: string }) {
   const review = reviewTaskList(proposed, requirements.map(requirement => requirement.id));
   const ready = canReviewTasks(blueprint);
   const preview = previewTasks(blueprint);
+  const reconfirm = blueprint.review.tasksRequired && blueprint.tasks.length > 0
+    && blueprint.tasks.every(task => task.approved && !task.draft);
 
   useEffect(() => {
     if (!edit) return;
@@ -138,7 +140,9 @@ function TaskEditor({ initial, url }: { initial: Snapshot; url: string }) {
           {review.issues.filter(issue => !issue.id).map(issue => <li key={issue.message}>{issue.message}</li>)}
         </ul>
         <button className="primary" disabled={!ready || review.issues.length > 0 || busy || !!edit}
-          onClick={() => save({ action: "approveTasks", payload: {} }, "Task list approved")}>Approve task list</button>
+          onClick={() => save({ action: "approveTasks", payload: {} }, reconfirm ? "Task list reconfirmed" : "Task list approved")}>
+          {reconfirm ? "Reconfirm task list" : "Approve task list"}
+        </button>
       </div>
       {blueprint.tasks.map(task => {
         const value = task.draft ?? task.approved;
@@ -189,7 +193,15 @@ function TaskEditor({ initial, url }: { initial: Snapshot; url: string }) {
           onClick={() => setEdit({ id: null, work: emptyWork, checks: "" })}>Add task</button>}
       <section className="panel space-y-3">
         <h2 className="text-xl font-semibold">TASKS.md preview</h2>
-        {preview.incomplete && <p>Incomplete. Finish required reviews and resolve or defer open questions before exporting.</p>}
+        {preview.incomplete ? <>
+          <p className="font-semibold">Export blocked</p>
+          <ul className="list-disc pl-5">
+            {preview.blockers.map(({ stage, message }) => <li key={message}>
+              {stage === "tasks" ? message
+                : <a className="underline" href={`/projects/${project.id}/${stage}`}>{message}</a>}
+            </li>)}
+          </ul>
+        </> : <p>Ready for export</p>}
         <pre className="overflow-x-auto whitespace-pre-wrap break-words text-sm">{preview.text}</pre>
       </section>
     </div>

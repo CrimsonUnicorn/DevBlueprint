@@ -94,3 +94,12 @@
 
 - [Request](prompts/020-tasks.md), [session](SESSION_LOG.md#s020), [model record](MODEL_SELECTION.md#s020)
 - [Task rules](../src/modules/blueprint/tasks.ts), [TASKS.md renderer](../src/modules/exports/tasks.ts), [unit tests](../tests/tasks.test.ts), [browser workflow](../tests/workspace.mjs)
+
+## S021 · T07 commit and T08 requirement revision
+
+- [Request](prompts/021-requirement-revision.md), [session](SESSION_LOG.md#s021), [model record](MODEL_SELECTION.md#s021)
+- [Export readiness](../src/modules/exports/readiness.ts), [browser workflow](../tests/workspace.mjs), [progress](../docs/PROGRESS.md)
+
+## S022 · T08 commit and T09 exports
+
+- [Request](prompts/022-exports.md), [session](SESSION_LOG.md#s022), [model record](MODEL_SELECTION.md#s022), [T08 verification](SESSION_LOG.md#s021)
