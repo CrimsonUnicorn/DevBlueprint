@@ -89,3 +89,7 @@ Completed T05 verification with gpt-6.2-sol as identified by the session. Reason
 ## S019
 
 gpt-6.2-sol as identified by the session. Reasoning effort and selection rationale remain unconfirmed.
+
+## S020
+
+2026-12-27 · IMPLEMENT, T07. Session instructions identify the GPT-6 family. Exact model, effective reasoning setting and selection rationale are unconfirmed. The recorded user preference remains Astra with Low effort.

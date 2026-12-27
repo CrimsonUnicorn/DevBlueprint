@@ -89,3 +89,8 @@
 
 - [Request](prompts/019-architecture.md), [session](SESSION_LOG.md#s019), [model record](MODEL_SELECTION.md#s019)
 - [Architecture tests](../tests/architecture.test.ts), [browser workflow](../tests/workspace.mjs), [progress](../docs/PROGRESS.md)
+
+## S020 · T07 task review
+
+- [Request](prompts/020-tasks.md), [session](SESSION_LOG.md#s020), [model record](MODEL_SELECTION.md#s020)
+- [Task rules](../src/modules/blueprint/tasks.ts), [TASKS.md renderer](../src/modules/exports/tasks.ts), [unit tests](../tests/tasks.test.ts), [browser workflow](../tests/workspace.mjs)

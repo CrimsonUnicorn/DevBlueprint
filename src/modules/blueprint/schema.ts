@@ -17,8 +17,8 @@ export const architecture = z.strictObject({
   folders: text,
   flow: z.array(text),
 });
-const work = z.strictObject({
-  title: text,
+export const work = z.strictObject({
+  title: z.string().trim(),
   requirementIds: z.array(id),
   checks: z.array(text),
   prerequisiteIds: z.array(id),
@@ -28,7 +28,7 @@ export const approvedArchitecture = architecture.refine(
   a => a.stack.length > 0 && a.modules.length > 0 && a.flow.length > 0,
   "Approved architecture requires a stack, modules and data flow",
 );
-const approvedWork = work.refine(
+export const approvedWork = work.extend({ title: text }).refine(
   task => task.requirementIds.length > 0 && task.checks.length > 0,
   "Approved work requires a linked requirement and a check",
 );

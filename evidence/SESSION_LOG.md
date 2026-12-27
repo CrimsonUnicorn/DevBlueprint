@@ -217,3 +217,14 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Changes — Added the architecture editor, navigation from accepted requirements, server transitions for drafts and approvals, and test coverage. Architecture samples use a reading list fixture.
 - Verification — npm run check passed type checking, lint, 12 unit tests and the production build. npm run test:db passed three persistence cases on fresh PostgreSQL. npm run test:browser passed in Chromium with disposable PostgreSQL and simulated Supabase Auth. The browser edited all architecture sections, approved the result, saved and rejected a replacement, and reopened the approved design. Unit tests also covered approval gates and reconfirmation.
 - Commit authorization — User requested a local commit after this evidence update.
+
+## S020
+
+- Date and stage — 2026-12-27 · IMPLEMENT, T07
+- Objective — [Start the next backlog task](prompts/020-tasks.md). T06 had passed locally, so the next task was T07.
+- Model and effort — See [selection record](MODEL_SELECTION.md#s020).
+- Changes — Added the task page and navigation, revision-checked task actions, graph validation and an approved-only TASKS.md renderer. The local reading-list journey uses task drafts entered through the editor. Updated API and progress records and added unit and browser coverage.
+- Verification — npm run check passed type checking, lint, 19 unit tests and the production build. The seven focused task tests also passed on rerun. npm run test:db applied the migration on fresh PostgreSQL 17 and passed three persistence cases.
+- Browser verification — npm run test:browser passed against the production build with disposable PostgreSQL 17, simulated Supabase Auth and temporary Chromium. Verified coverage gating, batch approval, stable prerequisite order, cycle rejection by the API without a write, preservation of the approved preview while editing a draft, reversible status and reopening from the project list.
+- Environment — The standard Chromium download required unavailable system libraries. Used temporary standalone Chromium via CHROMIUM_PATH. The existing package-lock.json edits were preserved.
+- Remaining work — T08 reconciliation verification, T09 download and T13 live generation remain pending. No commit or push requested.

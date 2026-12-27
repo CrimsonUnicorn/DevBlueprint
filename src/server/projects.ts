@@ -3,6 +3,7 @@ import type { projectStore } from "../modules/projects/store";
 import { changeSchema, applyChange, newProject } from "../modules/blueprint/brief";
 import { applyRequirementChange, requirementChange } from "../modules/blueprint/requirements";
 import { applyArchitectureChange, architectureChange } from "../modules/blueprint/architecture";
+import { applyTaskChange, taskChange } from "../modules/blueprint/tasks";
 import { json, failure } from "./http";
 
 const projectChange = z.union([
@@ -14,6 +15,10 @@ const projectChange = z.union([
   requirementChange.transform(change => ({
     revision: change.revision, name: undefined,
     apply: (blueprint: Saved["blueprint"]) => applyRequirementChange(blueprint, change),
+  })),
+  taskChange.transform(change => ({
+    revision: change.revision, name: undefined,
+    apply: (blueprint: Saved["blueprint"]) => applyTaskChange(blueprint, change),
   })),
   architectureChange.transform(change => ({
     revision: change.revision, name: undefined,

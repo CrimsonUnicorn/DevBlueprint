@@ -169,6 +169,9 @@ function Editor({ initial, url }: { initial: Snapshot; url: string }) {
             )}
           </div>
         </fieldset>
+        {approved && !blueprint.review.architectureRequired && (
+          <a className="secondary" href={`/projects/${project.id}/tasks`}>Review tasks →</a>
+        )}
       </>}
     </div>
   );

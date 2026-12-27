@@ -39,7 +39,7 @@ Return {error: {code, message, requestId, issues: [{path, message}]}} without ra
 
 Use stable codes such as STALE_REVISION, REVIEW_REQUIRED, INVALID_GRAPH and MODEL_REFUSAL to distinguish recovery paths. Show actionable text, preserve local input and offer sign-in, correction, reload or manual retry as appropriate. On ambiguous network failure fetch the snapshot before repeating a mutation. Never silently repeat a paid request.
 
-## Implemented through T06
+## Implemented through T07
 
 POST /api/session accepts email and password. DELETE /api/session accepts an empty JSON object. Both require the configured origin and return only a signedIn boolean on success. Server-only Supabase cookies are HttpOnly. Private project data is fetched through uncached handlers that verify identity with getUser on every request. Page shells contain no private data.
 
@@ -48,3 +48,5 @@ GET and POST /projects and GET and PATCH /projects/{id} support project, bluepri
 Requirement review uses draft and discard with kind requirement, plus acceptRequirement. The sampleRequirements fixture requires a confirmed goal, no pending questions and an empty requirement list. It adds reading-list examples only. Rejecting an edit preserves the accepted version and ID. Only accepted IDs and behaviors enter architecture inputs.
 
 Architecture review uses draft and discard with kind architecture and a null ID. The sampleArchitecture action accepts an empty payload and adds a reading list example when both architecture slots are empty. Architecture actions require a confirmed goal and an accepted requirement. approveArchitecture with useDraft true promotes a complete draft. With useDraft false it reconfirms the approved version and preserves any draft. Rejecting a draft keeps approved content and review flags intact. Approval clears the architecture review flag. A changed approval requires task review.
+
+Task review uses draft, discard and retire with kind task. Drafts can be incomplete. Discarding an approved task's draft retains its approved work and status. Removing a draft-only task or retiring an approved task requires unlinking any inbound references from saved approvals and drafts. approveTasks validates the proposed list against accepted requirements and current architecture before saving the batch. status changes apply only to approved tasks. The task page renders an approved-only TASKS.md preview from the saved project snapshot. The dedicated preview and download endpoints are scheduled for T09.
