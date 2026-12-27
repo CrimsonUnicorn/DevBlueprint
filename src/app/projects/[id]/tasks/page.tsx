@@ -203,6 +203,7 @@ function TaskEditor({ initial, url }: { initial: Snapshot; url: string }) {
           </ul>
         </> : <p>Ready for export</p>}
         <pre className="overflow-x-auto whitespace-pre-wrap break-words text-sm">{preview.text}</pre>
+        <a className="secondary" href={`/projects/${project.id}/exports`}>View exports →</a>
       </section>
     </div>
   );

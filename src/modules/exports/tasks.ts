@@ -1,17 +1,16 @@
 import { reviewExport } from "./readiness";
+import { markdownDocument, markdownText } from "./markdown";
 import type { Blueprint } from "../blueprint/schema";
 
-function markdownText(value: string) {
-  return value.replace(/[\r\n]+/g, " ").replace(/[&<>]/g, char => (
-    char === "&" ? "&amp;" : char === "<" ? "&lt;" : "&gt;"
-  )).replace(/[\\`*_{}\[\]()#!|~]/g, "\\$&");
+type Review = ReturnType<typeof reviewExport>;
+
+export function orderedApprovedTasks({ ordered, approvedTasks }: Review) {
+  return ordered.length === approvedTasks.length ? ordered
+    : [...approvedTasks].sort((a, b) => a.id.localeCompare(b.id));
 }
 
-export function previewTasks(blueprint: Blueprint) {
-  const { approvedTasks, ordered, blockers } = reviewExport(blueprint);
-  const tasks = ordered.length === approvedTasks.length ? ordered
-    : approvedTasks.sort((a, b) => a.id.localeCompare(b.id));
-  const sections = tasks.map(({ id, value }) => [
+export function renderTasks(tasks: ReturnType<typeof orderedApprovedTasks>) {
+  return markdownDocument("Tasks", tasks.map(({ id, value }) => [
     `## ${markdownText(value.title)}`,
     "",
     `- Task ID: ${id}`,
@@ -19,10 +18,14 @@ export function previewTasks(blueprint: Blueprint) {
     `- Prerequisites: ${value.prerequisiteIds.join(", ") || "None"}`,
     "- Acceptance checks:",
     ...value.checks.map(check => `  - ${markdownText(check)}`),
-  ].join("\n"));
+  ].join("\n")));
+}
+
+export function previewTasks(blueprint: Blueprint) {
+  const review = reviewExport(blueprint);
   return {
-    text: ["# Tasks", ...sections].join("\n\n") + "\n",
-    incomplete: blockers.length > 0,
-    blockers,
+    text: renderTasks(orderedApprovedTasks(review)),
+    incomplete: review.blockers.length > 0,
+    blockers: review.blockers,
   };
 }

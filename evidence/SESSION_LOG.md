@@ -246,3 +246,16 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Model and effort — See [selection record](MODEL_SELECTION.md#s022).
 - T08 verification — Reviewed [S021](#s021) before staging. Its recorded production build, unit tests, persistence tests and browser revision journey passed.
 - Human authorization — Local T08 commit requested with evidence included. T09 implementation follows the approved backlog.
+- T08 commit — `6ca6643` includes the T08 verification records and this session's request and authorization. The pre-existing package-lock.json changes were excluded from that commit.
+- T09 changes — Added the exports page, seven approved-snapshot Markdown renderers, preview and download endpoints, and fflate 0.8.4 for ZIP generation. Added only the fflate dependency and package record to the existing working copy of package-lock.json.
+- T09 verification — npm run check passed type checking, lint, 19 unit tests and the production build. After adding two renderer checks, type checking, lint and the 21-test unit suite passed. npm run test:db applied the migration on disposable PostgreSQL 17 and passed three persistence cases.
+- T09 browser verification — npm run test:browser passed with standalone Chromium, disposable PostgreSQL 17 and simulated Supabase Auth. Compared preview text, SHA-256 digests, all seven individual responses and all ZIP entries. Exercised browser downloads, invalid filenames, blocked review, stale revision, digest mismatch and cross-account denial.
+- Documentation verification — 215 local links and Git whitespace checks passed. T09 remains uncommitted. Receipt confirmation and freshness are scheduled for T10.
+
+## S023
+
+- Date and stage — 2026-12-27 · IMPLEMENT, T09 commit and T10
+- Objective — [Commit T09 with updated evidence, then start T10](prompts/023-export-receipts.md).
+- Model and effort — See [selection record](MODEL_SELECTION.md#s023).
+- T09 verification — Reviewed the [recorded T09 checks](#s022) before staging. The build, 21 unit tests, three PostgreSQL tests and browser export comparison passed.
+- Human authorization — Local T09 commit requested with evidence included. T10 follows the approved backlog.

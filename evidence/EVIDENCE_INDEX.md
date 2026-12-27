@@ -103,3 +103,8 @@
 ## S022 · T08 commit and T09 exports
 
 - [Request](prompts/022-exports.md), [session](SESSION_LOG.md#s022), [model record](MODEL_SELECTION.md#s022), [T08 verification](SESSION_LOG.md#s021)
+- [Exports page](../src/app/projects/[id]/exports/page.tsx), [document renderers](../src/modules/exports/documents.ts), [export handlers](../src/server/exports.ts), [renderer tests](../tests/exports.test.ts), [browser workflow](../tests/workspace.mjs)
+
+## S023 · T09 commit and T10 export receipts
+
+- [Request](prompts/023-export-receipts.md), [session](SESSION_LOG.md#s023), [model record](MODEL_SELECTION.md#s023), [T09 verification](SESSION_LOG.md#s022)

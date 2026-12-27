@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase — IMPLEMENT (Phase 4).** T01–T08 verified locally. T09 next.
+**Current phase — IMPLEMENT (Phase 4).** T01–T09 verified locally. T10 next.
 
 ## Completed
 - Published five documentation commits through e7083fe and confirmed a clean tree. T01 passed clean installation, type checking, lint, one landing-page test and a production build. See [S013](../evidence/SESSION_LOG.md#s013).
@@ -63,3 +63,7 @@ The reading-list workflow passed task editing, batch approval, circular dependen
 ## T08 · verified locally
 
 Accepting a revised requirement preserved approved architecture, task content and completed status. The browser verified that export readiness stayed blocked until the architecture and task list were reconfirmed in order, then remained ready after reloading. Download endpoints are scheduled for T09. See [S021](../evidence/SESSION_LOG.md#s021).
+
+## T09 · verified locally
+
+The exports page previews and downloads all seven Markdown documents and the ZIP. Chromium verification compared the individual files and extracted ZIP entries with the same revision's previews and checked filename, ownership, review, revision and digest gates. Download receipts and freshness are scheduled for T10. See [S022](../evidence/SESSION_LOG.md#s022).

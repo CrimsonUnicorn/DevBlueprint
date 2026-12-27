@@ -1,6 +1,8 @@
 // Run via npm run test:browser against disposable Postgres and local Auth fixtures.
 import { createServer } from "node:http";
-import { randomUUID } from "node:crypto";
+import { randomUUID, createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { unzipSync } from "fflate";
 import { chromium, expect } from "@playwright/test";
 import next from "next";
 
@@ -107,7 +109,11 @@ try {
   await page.getByText("Add sample requirements").click();
   const cards = page.getByRole("article");
   await expect(cards).toHaveCount(2);
-  const snapshot = async () => (await (await api.get(endpoint + "/" + id)).json()).blueprint;
+  const projectApi = endpoint + "/" + id;
+  const snapshot = async () => (await (await api.get(projectApi)).json()).blueprint;
+  const exportsManifest = async () => (await api.get(projectApi + "/exports")).json();
+  const previewDocument = item => api.get(projectApi + "/preview", { params: { item } });
+  const downloadDocument = data => api.post(projectApi + "/download", { headers: { origin }, data });
   const original = (await snapshot()).requirements[0].id;
   const card = cards.first();
   const behavior = card.getByLabel("Behavior", { exact: true });
@@ -229,6 +235,7 @@ try {
   await status.selectOption("done");
   await expect(page.getByRole("status")).toHaveText("Task status saved");
   const beforeRevision = await snapshot();
+  const priorManifest = await exportsManifest();
   await page.getByRole("link", { name: "← Architecture" }).click();
   await page.getByRole("link", { name: "← Requirements" }).click();
   await behavior.fill("Owners and invited editors can change the list.");
@@ -242,6 +249,14 @@ try {
   expect(revised.tasks).toEqual(beforeRevision.tasks);
   expect(revised.architecture).toEqual(beforeRevision.architecture);
   expect(revised.review).toEqual({ architectureRequired: true, tasksRequired: true });
+
+  const blockedManifest = await exportsManifest();
+  const blockedItem = blockedManifest.items.find(entry => entry.item === "TASKS.md");
+  const blockedPreview = await previewDocument("TASKS.md");
+  expect((await blockedPreview.json()).incomplete).toBe(true);
+  const blockedDownload = await downloadDocument({ ...blockedItem, revision: blockedManifest.revision });
+  expect(blockedDownload.status()).toBe(422);
+  expect((await blockedDownload.json()).error.code).toBe("REVIEW_REQUIRED");
 
   const tasksUrl = origin + "/projects/" + id + "/tasks";
   await page.goto(tasksUrl);
@@ -266,6 +281,63 @@ try {
   expect(reconfirmed.review).toEqual({ architectureRequired: false, tasksRequired: false });
   expect(reconfirmed.tasks).toEqual(beforeRevision.tasks);
   expect(reconfirmed.architecture).toEqual(beforeRevision.architecture);
+  const exports = await exportsManifest();
+  const expectedFiles = ["AGENTS.md", "PRD.md", "ARCHITECTURE.md", "PLAN.md", "TASKS.md", "PROGRESS.md", "DECISIONS.md"];
+  expect(exports.items.map(entry => entry.item)).toEqual([...expectedFiles, "ZIP"]);
+  expect((await previewDocument("../AGENTS.md")).status()).toBe(422);
+  expect((await previewDocument("ZIP")).status()).toBe(422);
+  expect((await downloadDocument({ revision: exports.revision, item: "unknown.md", digest: "0".repeat(64) })).status()).toBe(422);
+
+  const staleDownload = await downloadDocument({ ...priorManifest.items[0], revision: priorManifest.revision });
+  expect(staleDownload.status()).toBe(409);
+  expect((await staleDownload.json()).error.code).toBe("STALE_REVISION");
+  const wrongDigest = await downloadDocument({ ...exports.items[0], revision: exports.revision, digest: "0".repeat(64) });
+  expect(wrongDigest.status()).toBe(409);
+  expect((await wrongDigest.json()).error.code).toBe("STALE_DIGEST");
+
+  const previews = new Map();
+  for (const item of expectedFiles) {
+    const response = await previewDocument(item);
+    expect(response.status()).toBe(200);
+    const preview = await response.json();
+    expect(preview.incomplete).toBe(false);
+    expect(preview.revision).toBe(exports.revision);
+    const bytes = Buffer.from(preview.text, "utf8");
+    expect(createHash("sha256").update(bytes).digest("hex")).toBe(preview.digest);
+    expect(preview.text.endsWith("\n")).toBe(true);
+    expect(preview.text).not.toContain("\r");
+    const download = await downloadDocument({ item, revision: preview.revision, digest: preview.digest });
+    expect(download.status()).toBe(200);
+    expect(download.headers()["content-type"]).toBe("text/markdown; charset=utf-8");
+    expect(download.headers()["content-disposition"]).toBe(`attachment; filename="${item}"`);
+    expect(download.headers()["x-export-revision"]).toBe(String(exports.revision));
+    expect(download.headers()["x-export-digest"]).toBe(preview.digest);
+    expect(await download.body()).toEqual(bytes);
+    previews.set(item, bytes);
+  }
+  expect(previews.get("TASKS.md").toString()).toBe(markdown);
+  expect(previews.get("PRD.md").toString()).toContain("Owners and invited editors can change the list.");
+  expect(previews.get("PRD.md").toString()).not.toContain(accepted);
+  expect(previews.get("ARCHITECTURE.md").toString()).toContain("SQLite");
+  expect(previews.get("PROGRESS.md").toString()).toContain("self-reported");
+
+  await page.getByRole("link", { name: "View exports" }).click();
+  const document = page.getByLabel("Document");
+  await document.selectOption("TASKS.md");
+  await expect(page.locator("pre")).toHaveText(markdown);
+  const individualEvent = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download TASKS.md" }).click();
+  const individual = await individualEvent;
+  expect(individual.suggestedFilename()).toBe("TASKS.md");
+  expect(await readFile(await individual.path())).toEqual(previews.get("TASKS.md"));
+  const zipEvent = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download ZIP" }).click();
+  const zip = await zipEvent;
+  expect(zip.suggestedFilename()).toBe("DevBlueprint.zip");
+  const files = unzipSync(await readFile(await zip.path()));
+  expect(Object.keys(files)).toEqual(expectedFiles);
+  for (const item of expectedFiles) expect(Buffer.from(files[item])).toEqual(previews.get(item));
+
   await page.getByText("Sign out").click();
   await expect(page.getByLabel("Email")).toBeVisible();
   expect((await api.get(endpoint)).status()).toBe(401);
@@ -273,7 +345,9 @@ try {
   expect((await (await api.get(endpoint)).json()).projects).toEqual([]);
   expect((await api.get(endpoint + "/" + id)).status()).toBe(404);
   expect((await api.patch(endpoint + "/" + id, { headers: { origin }, data: {} })).status()).toBe(404);
-  console.log("Workspace isolation, conflict recovery, brief, questions, requirements, architecture, task review and requirement revision passed");
+  expect((await previewDocument("AGENTS.md")).status()).toBe(404);
+  expect((await downloadDocument({ ...exports.items[0], revision: exports.revision })).status()).toBe(404);
+  console.log("Workspace, requirement revision, Markdown and ZIP exports passed");
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
