@@ -137,3 +137,16 @@
 ## S029 · Consolidated evidence pack
 
 - [Request](prompts/029-evidence-pack.md), [session](SESSION_LOG.md#s029), [model record](MODEL_SELECTION.md#s029), [pack contents and coverage](pack/README.md)
+
+## S030–S032 · Release commits and README revisions
+
+- [Release commit request](prompts/030-commit-release-and-evidence.md), [judge README](prompts/031-judge-readme.md), [repository README](prompts/032-repository-readme.md), and [session records](SESSION_LOG.md#s030)
+
+## S033–S034 · Gemini integration and runtime confirmation
+
+- [Integration request](prompts/033-gemini-integration.md), [mocked verification](SESSION_LOG.md#s033), and [user confirmation](prompts/034-provider-permission.md)
+
+## S035–S036 · Personal AI connections and deployment evidence
+
+- [Implementation request](prompts/035-personal-ai.md), [local checks](SESSION_LOG.md#s035), [Render observations and commits](SESSION_LOG.md#s036), and [connector guide](../docs/CONNECTIONS.md#optional-personal-connections)
+- [Evidence update request](prompts/036-update-ai-evidence.md)

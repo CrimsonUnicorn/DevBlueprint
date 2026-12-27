@@ -340,6 +340,20 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Authorization — [User requested committing all current files](prompts/030-commit-release-and-evidence.md).
 - Review — Inspected the working tree, including the previously unstaged lockfile changes. The runnable demo, browser verification and evidence-pack checks are recorded in S027–S029.
 
+## S031
+
+- Stage — IMPLEMENT, submission preparation.
+- Objective — [Make the README easier for judges to use](prompts/031-judge-readme.md).
+- Changes — Moved the demo, example ZIP, Evidence Pack and observed verification status to the top. Recorded the planned Render and Supabase deployment without claiming hosted verification.
+- Verification — Checked README links and anchors and ran the Git whitespace check. Documentation only.
+
+## S032
+
+- Stage — IMPLEMENT, documentation and submission preparation.
+- Objective — [Reorder the README for first-time users](prompts/032-repository-readme.md).
+- Changes — Put installation and usage before architecture. Followed with development, testing, deployment status and challenge evidence.
+- Verification — Checked README links and heading order and ran the Git whitespace check.
+
 ## S033
 
 - Stage — IMPLEMENT, T13 Gemini adapter.
@@ -350,6 +364,12 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Verification — npm run check passed type checking, lint, 30 unit tests and the production build. npm run test:db passed six tests including Gemini provider selection and saving a validated draft through PostgreSQL with mocked upstream responses. Git whitespace checks passed.
 - Commit authorization — User requested a local commit of the Gemini work. Earlier README edits are outside this commit.
 
+## S034
+
+- Stage — IMPLEMENT, T13 runtime permission update.
+- Evidence — [User confirmed Gemini can be used](prompts/034-provider-permission.md). Recorded as user confirmation. Gemini remains the single P0 provider.
+- Remaining gate — Verify free-tier access and participant eligibility, deploy the adapter, configure the server-side key, and run the live four-stage smoke test. No credential was available in the shell or printed. No live test was run.
+
 ## S035
 
 - Stage — IMPLEMENT, opt-in personal AI connections.
@@ -357,3 +377,11 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Changes — Added the local connector, Settings pairing, an optional model picker and revision-bound generation permits. Personal keys are held in connector memory; the hosted API receives no personal key.
 - Verification — Type checking, lint, 32 unit tests and production build passed. A loopback smoke test verified setup, pairing and rejection of wrong origins or pairing codes. Permit tests verified disabled, expired, modified, wrong-owner and stale-revision requests. No live personal-provider requests or hosted browser pairing were exercised.
 - Commit authorization — User requested a local commit after the deployment check. The live public pages responded and the private API rejected unauthenticated access. The Connect AI route returned 404 before this commit.
+
+## S036
+
+- Stage — IMPLEMENT, evidence maintenance.
+- Objective — [Update and commit the project evidence](prompts/036-update-ai-evidence.md).
+- Commit references — `44a0843` added the Gemini adapter and `2c24775` added optional Connect AI. Existing app-managed Gemini remains the default.
+- Public Render observation before the Connect AI deploy — Home and sign-in returned HTTP 200. The projects API returned HTTP 401 without sign-in. The optional connections page returned HTTP 404. Authenticated Gemini and ZIP generation were outside that public check.
+- Evidence update — Indexed the recent README, provider permission, Gemini and Connect AI sessions. Refreshed the evidence archive's documents while preserving the original transcript and telemetry capture.
