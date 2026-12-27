@@ -108,3 +108,8 @@
 ## S023 · T09 commit and T10 export receipts
 
 - [Request](prompts/023-export-receipts.md), [session](SESSION_LOG.md#s023), [model record](MODEL_SELECTION.md#s023), [T09 verification](SESSION_LOG.md#s022)
+- [Receipt storage](../src/modules/projects/store.ts), [confirmation handler](../src/server/exports.ts), [exports page](../src/app/projects/[id]/exports/page.tsx), [browser workflow](../tests/workspace.mjs)
+
+## S024 · T10 commit and T12 generation boundary
+
+- [Request](prompts/024-generation-boundary.md), [session](SESSION_LOG.md#s024), [model record](MODEL_SELECTION.md#s024), [T10 verification](SESSION_LOG.md#s023)

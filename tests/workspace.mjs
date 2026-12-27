@@ -114,6 +114,11 @@ try {
   const exportsManifest = async () => (await api.get(projectApi + "/exports")).json();
   const previewDocument = item => api.get(projectApi + "/preview", { params: { item } });
   const downloadDocument = data => api.post(projectApi + "/download", { headers: { origin }, data });
+  const confirmDocument = data => api.post(projectApi + "/confirm-export", { headers: { origin }, data });
+  function exportRequest(manifest, item) {
+    const { digest } = manifest.items.find(entry => entry.item === item);
+    return { item, digest, revision: manifest.revision };
+  }
   const original = (await snapshot()).requirements[0].id;
   const card = cards.first();
   const behavior = card.getByLabel("Behavior", { exact: true });
@@ -251,12 +256,14 @@ try {
   expect(revised.review).toEqual({ architectureRequired: true, tasksRequired: true });
 
   const blockedManifest = await exportsManifest();
-  const blockedItem = blockedManifest.items.find(entry => entry.item === "TASKS.md");
+  const blockedItem = exportRequest(blockedManifest, "TASKS.md");
   const blockedPreview = await previewDocument("TASKS.md");
   expect((await blockedPreview.json()).incomplete).toBe(true);
-  const blockedDownload = await downloadDocument({ ...blockedItem, revision: blockedManifest.revision });
+  const blockedDownload = await downloadDocument(blockedItem);
   expect(blockedDownload.status()).toBe(422);
   expect((await blockedDownload.json()).error.code).toBe("REVIEW_REQUIRED");
+  expect((await confirmDocument(blockedItem)).status()).toBe(422);
+  expect((await exportsManifest()).items).toEqual(blockedManifest.items);
 
   const tasksUrl = origin + "/projects/" + id + "/tasks";
   await page.goto(tasksUrl);
@@ -288,10 +295,10 @@ try {
   expect((await previewDocument("ZIP")).status()).toBe(422);
   expect((await downloadDocument({ revision: exports.revision, item: "unknown.md", digest: "0".repeat(64) })).status()).toBe(422);
 
-  const staleDownload = await downloadDocument({ ...priorManifest.items[0], revision: priorManifest.revision });
+  const staleDownload = await downloadDocument(exportRequest(priorManifest, "AGENTS.md"));
   expect(staleDownload.status()).toBe(409);
   expect((await staleDownload.json()).error.code).toBe("STALE_REVISION");
-  const wrongDigest = await downloadDocument({ ...exports.items[0], revision: exports.revision, digest: "0".repeat(64) });
+  const wrongDigest = await downloadDocument({ ...exportRequest(exports, "AGENTS.md"), digest: "0".repeat(64) });
   expect(wrongDigest.status()).toBe(409);
   expect((await wrongDigest.json()).error.code).toBe("STALE_DIGEST");
 
@@ -325,11 +332,34 @@ try {
   const document = page.getByLabel("Document");
   await document.selectOption("TASKS.md");
   await expect(page.locator("pre")).toHaveText(markdown);
+  expect((await exportsManifest()).items.every(entry => entry.freshness === "never")).toBe(true);
+  await expect(page.getByText("Never exported", { exact: true })).toHaveCount(8);
+  await page.route("**/confirm-export", route => route.abort(), { times: 1 });
   const individualEvent = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download TASKS.md" }).click();
   const individual = await individualEvent;
   expect(individual.suggestedFilename()).toBe("TASKS.md");
   expect(await readFile(await individual.path())).toEqual(previews.get("TASKS.md"));
+  await expect(page.getByRole("status")).toContainText("receipt confirmation failed");
+  expect((await exportsManifest()).items.every(entry => entry.freshness === "never")).toBe(true);
+  await page.getByRole("button", { name: "Retry confirmation" }).click();
+  await expect(page.getByRole("status")).toHaveText("Download started and export recorded.");
+  await expect(page.getByText("Current", { exact: true })).toHaveCount(1);
+  const singleReceipt = await exportsManifest();
+  expect(singleReceipt.items.filter(entry => entry.freshness === "current")
+    .map(entry => entry.item)).toEqual(["TASKS.md"]);
+  expect(singleReceipt.revision).toBe(exports.revision);
+  const repeat = await confirmDocument(exportRequest(singleReceipt, "TASKS.md"));
+  expect((await repeat.json()).exports).toEqual(singleReceipt.items);
+
+  const parallel = ["AGENTS.md", "PLAN.md"];
+  for (const item of parallel)
+    expect((await downloadDocument(exportRequest(singleReceipt, item))).status()).toBe(200);
+  const confirmations = await Promise.all(parallel.map(item => confirmDocument(exportRequest(singleReceipt, item))));
+  expect(confirmations.map(response => response.status())).toEqual([200, 200]);
+  expect((await exportsManifest()).items.filter(entry => entry.freshness === "current")
+    .map(entry => entry.item)).toEqual(["AGENTS.md", "PLAN.md", "TASKS.md"]);
+
   const zipEvent = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download ZIP" }).click();
   const zip = await zipEvent;
@@ -337,6 +367,66 @@ try {
   const files = unzipSync(await readFile(await zip.path()));
   expect(Object.keys(files)).toEqual(expectedFiles);
   for (const item of expectedFiles) expect(Buffer.from(files[item])).toEqual(previews.get(item));
+  await expect(page.getByRole("status")).toHaveText("Download started and export recorded.");
+  await expect(page.getByText("Current", { exact: true })).toHaveCount(8);
+  const zipReceipts = await exportsManifest();
+  expect(zipReceipts.revision).toBe(exports.revision);
+  expect(new Set(zipReceipts.items.map(entry => entry.exportedAt)).size).toBe(1);
+  expect(zipReceipts.items[0].exportedAt).toBeTruthy();
+
+  async function setStatus(revision, status) {
+    const response = await api.patch(projectApi, {
+      headers: { origin },
+      data: { revision, action: "status", payload: { id: reconfirmed.tasks[1].id, status } },
+    });
+    expect(response.status()).toBe(200);
+    return exportsManifest();
+  }
+
+  const approvedTask = reconfirmed.tasks[1];
+  const draft = await api.patch(projectApi, {
+    headers: { origin },
+    data: { revision: zipReceipts.revision, action: "draft", payload: {
+      kind: "task", id: approvedTask.id, value: { ...approvedTask.approved, title: "Unapproved task title" },
+    } },
+  });
+  expect(draft.status()).toBe(200);
+  const draftManifest = await exportsManifest();
+  expect(draftManifest.items).toEqual(zipReceipts.items);
+  const discard = await api.patch(projectApi, {
+    headers: { origin },
+    data: { revision: draftManifest.revision, action: "discard", payload: { kind: "task", id: approvedTask.id } },
+  });
+  expect(discard.status()).toBe(200);
+  const changed = await setStatus((await exportsManifest()).revision, "in_progress");
+  expect(changed.items.filter(entry => entry.freshness === "outdated")
+    .map(entry => entry.item)).toEqual(["PROGRESS.md", "ZIP"]);
+  const staleReceipt = await confirmDocument(exportRequest(zipReceipts, "ZIP"));
+  expect(staleReceipt.status()).toBe(409);
+  const invalidReceipt = await confirmDocument({ ...exportRequest(changed, "ZIP"), digest: "0".repeat(64) });
+  expect(invalidReceipt.status()).toBe(409);
+  expect((await exportsManifest()).items).toEqual(changed.items);
+  await page.reload();
+  await expect(page.getByText("Outdated", { exact: true })).toHaveCount(2);
+
+  const reverted = await setStatus(changed.revision, "done");
+  expect(reverted.items).toEqual(zipReceipts.items);
+  const changedAgain = await setStatus(reverted.revision, "in_progress");
+  await page.reload();
+  await expect(page.getByText("Outdated", { exact: true })).toHaveCount(2);
+  await page.getByLabel("Document").selectOption("PROGRESS.md");
+  const progressEvent = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download PROGRESS.md" }).click();
+  await progressEvent;
+  await expect(page.getByRole("status")).toHaveText("Download started and export recorded.");
+  const refreshedProgress = await exportsManifest();
+  expect(refreshedProgress.revision).toBe(changedAgain.revision);
+  expect(refreshedProgress.items.filter(entry => entry.freshness === "outdated")
+    .map(entry => entry.item)).toEqual(["ZIP"]);
+  await page.reload();
+  await expect(page.getByText("Current", { exact: true })).toHaveCount(7);
+  await expect(page.getByText("Outdated", { exact: true })).toHaveCount(1);
+
 
   await page.getByText("Sign out").click();
   await expect(page.getByLabel("Email")).toBeVisible();
@@ -346,8 +436,9 @@ try {
   expect((await api.get(endpoint + "/" + id)).status()).toBe(404);
   expect((await api.patch(endpoint + "/" + id, { headers: { origin }, data: {} })).status()).toBe(404);
   expect((await previewDocument("AGENTS.md")).status()).toBe(404);
-  expect((await downloadDocument({ ...exports.items[0], revision: exports.revision })).status()).toBe(404);
-  console.log("Workspace, requirement revision, Markdown and ZIP exports passed");
+  expect((await downloadDocument(exportRequest(exports, "AGENTS.md"))).status()).toBe(404);
+  expect((await confirmDocument(exportRequest(exports, "AGENTS.md"))).status()).toBe(404);
+  console.log("Workspace, requirement revision, exports, receipts and freshness passed");
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

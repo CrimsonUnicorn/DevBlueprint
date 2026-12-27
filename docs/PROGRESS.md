@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase — IMPLEMENT (Phase 4).** T01–T09 verified locally. T10 next.
+**Current phase — IMPLEMENT (Phase 4).** T01–T10 verified locally. T12 next.
 
 ## Completed
 - Published five documentation commits through e7083fe and confirmed a clean tree. T01 passed clean installation, type checking, lint, one landing-page test and a production build. See [S013](../evidence/SESSION_LOG.md#s013).
@@ -67,3 +67,7 @@ Accepting a revised requirement preserved approved architecture, task content an
 ## T09 · verified locally
 
 The exports page previews and downloads all seven Markdown documents and the ZIP. Chromium verification compared the individual files and extracted ZIP entries with the same revision's previews and checked filename, ownership, review, revision and digest gates. Download receipts and freshness are scheduled for T10. See [S022](../evidence/SESSION_LOG.md#s022).
+
+## T10 · verified locally
+
+Exports show freshness for every file and the ZIP. Browser checks verified single-file and atomic ZIP confirmation, concurrent receipt writes, recovery after failed confirmation, persistence across reload and status-only changes. Restoring identical content restored freshness without another download. See [S023](../evidence/SESSION_LOG.md#s023).

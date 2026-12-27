@@ -9,6 +9,9 @@ function decode(project: Project) {
   };
 }
 
+type SavedProject = ReturnType<typeof decode>;
+type ReceiptUpdate<T> = { result: T; receipts?: SavedProject["receipts"] };
+
 // Bind to the authenticated subject before exposing project operations.
 export function projectStore(db: PrismaClient, ownerId: string) {
   if (!ownerId.trim()) throw new Error("Owner required");
@@ -32,6 +35,27 @@ export function projectStore(db: PrismaClient, ownerId: string) {
     async read(id: string) {
       const row = await db.project.findUnique({ where: { id, ownerId } });
       return row && decode(row);
+    },
+
+    async updateReceipts<T>(id: string, update: (project: SavedProject) => ReceiptUpdate<T>) {
+      return db.$transaction(async tx => {
+        // Serialize receipt updates and blueprint writes on the same project row.
+        const locked = await tx.$queryRaw<{ id: string }[]>`
+          SELECT "id" FROM "Project"
+          WHERE "id" = ${id}::uuid AND "ownerId" = ${ownerId}
+          FOR UPDATE
+        `;
+        if (!locked.length) return null;
+        const project = await tx.project.findUniqueOrThrow({ where: { id, ownerId } });
+        const { result, receipts } = update(decode(project));
+        if (receipts) {
+          await tx.project.update({
+            where: { id, ownerId },
+            data: { receipts: receiptsSchema.parse(receipts), updatedAt: project.updatedAt },
+          });
+        }
+        return result;
+      });
     },
 
     // Only call with a snapshot produced by server-side workflow rules.

@@ -13,7 +13,7 @@ ProjectSummary = {id, name, revision, updatedAt}. Snapshot = {project: ProjectSu
 | GET /projects/{id} | None | 200 Snapshot |
 | PATCH /projects/{id} | {revision, action, payload} per table below | 200 Snapshot |
 | POST /projects/{id}/generate | {revision, expectedProvider: disclosed provider ID, stage: questions / requirements / architecture / tasks} | 200 Snapshot with saved proposals |
-| GET /projects/{id}/exports | None | 200 {revision, items: [{item, digest}], blockers} |
+| GET /projects/{id}/exports | None | 200 {revision, items: [{item, digest, freshness, exportedAt}], blockers} |
 | GET /projects/{id}/preview?item=filename | One file | 200 {revision, item, text, digest, incomplete, blockers} |
 | POST /projects/{id}/download | {revision, item, digest} from preview or exports list | 200 attachment text/markdown UTF-8 or application/zip named DevBlueprint.zip |
 | POST /projects/{id}/confirm-export | {revision, item, digest} from the completed download | 200 {exports: Snapshot exports} |
@@ -40,7 +40,7 @@ Return {error: {code, message, requestId, issues: [{path, message}]}} without ra
 
 Use stable codes such as STALE_REVISION, REVIEW_REQUIRED, INVALID_GRAPH and MODEL_REFUSAL to distinguish recovery paths. Show actionable text, preserve local input and offer sign-in, correction, reload or manual retry as appropriate. On ambiguous network failure fetch the snapshot before repeating a mutation. Never silently repeat a paid request.
 
-## Implemented through T09
+## Implemented through T10
 
 POST /api/session accepts email and password. DELETE /api/session accepts an empty JSON object. Both require the configured origin and return only a signedIn boolean on success. Server-only Supabase cookies are HttpOnly. Private project data is fetched through uncached handlers that verify identity with getUser on every request. Page shells contain no private data.
 
@@ -54,4 +54,4 @@ Task review uses draft, discard and retire with kind task. Drafts can be incompl
 
 Accepting a changed requirement marks architecture and tasks for review while preserving approved content and manual status. Reconfirm the approved architecture first, then approve or reconfirm the task list. The task preview shows export blockers from the saved snapshot until all required reviews are current.
 
-The export manifest lists exact filenames, ZIP and their current digests. Preview returns plain Markdown plus revision, digest and any review blockers. Download checks ownership, the exact item, revision, digest and readiness before returning an attachment. Successful downloads include X-Export-Item, X-Export-Revision and X-Export-Digest. Receipt confirmation and freshness are scheduled for T10.
+The export manifest lists exact filenames, ZIP and their current digests. Preview returns plain Markdown plus revision, digest and any review blockers. Download checks ownership, the exact item, revision, digest and readiness before returning an attachment. Successful downloads include X-Export-Item, X-Export-Revision and X-Export-Digest. After the browser initiates a download, confirm-export validates the same revision, readiness and digest under a project row lock. A single-file confirmation writes only that file's receipt. ZIP confirmation writes all eight receipts together. Confirmation leaves the blueprint revision and project modification time intact. Repeating an identical confirmation retains the recorded receipt. The manifest and confirmation response report freshness by comparing rendered content with recorded receipts.

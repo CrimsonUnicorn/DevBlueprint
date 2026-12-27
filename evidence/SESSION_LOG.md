@@ -259,3 +259,16 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Model and effort — See [selection record](MODEL_SELECTION.md#s023).
 - T09 verification — Reviewed the [recorded T09 checks](#s022) before staging. The build, 21 unit tests, three PostgreSQL tests and browser export comparison passed.
 - Human authorization — Local T09 commit requested with evidence included. T10 follows the approved backlog.
+- T09 commit — `67473be` includes updated evidence and the two fflate lockfile entries. The pre-existing lockfile edits were left in the working tree.
+- T10 changes — Added the export confirmation endpoint, row-locked receipt updates, per-file and ZIP freshness, and browser confirmation retry after download handoff. Receipt writes preserve the blueprint revision and project modification time.
+- Verification — npm run check passed type checking, lint, 21 unit tests and the production build. npm run test:db applied the migration to fresh PostgreSQL 17 and passed three persistence cases. npm run test:browser passed using standalone Chromium, disposable PostgreSQL 17 and simulated Supabase Auth.
+- Browser coverage — Confirmed only the selected receipt on an individual download and all eight together on ZIP. Verified parallel confirmations retained both receipts, failed and stale confirmations left receipts intact, a retry and repeated confirmation were safe, drafts preserved freshness, and status-only changes affected PROGRESS.md and ZIP. Checked identical-content revert, a file-only refresh, persistence after reload and cross-account denial.
+- Remaining work — T10 is uncommitted. T12, the stubbed generation boundary, is next. No live provider calls were made.
+
+## S024
+
+- Date and stage — 2026-12-27 · IMPLEMENT, T10 commit and T12
+- Objective — [Commit T10 with updated evidence, then start T12](prompts/024-generation-boundary.md).
+- Model and effort — See [selection record](MODEL_SELECTION.md#s024).
+- T10 verification — Reviewed the [recorded checks](#s023) before staging. The production build, 21 unit tests, three PostgreSQL tests and browser receipt workflow passed.
+- Human authorization — Local T10 commit requested with evidence included. T12 follows the approved backlog.
