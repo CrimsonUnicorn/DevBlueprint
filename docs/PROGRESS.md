@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase — IMPLEMENT (Phase 4).** T01–T10 and T12 verified locally. T13 next, pending provider eligibility and access.
+**Current phase — IMPLEMENT (Phase 4).** T01–T10 and T12 verified locally. T13 eligibility review started. Provider integration is blocked pending event permission and free-tier project access.
 
 ## Completed
 - Published five documentation commits through e7083fe and confirmed a clean tree. T01 passed clean installation, type checking, lint, one landing-page test and a production build. See [S013](../evidence/SESSION_LOG.md#s013).
@@ -75,3 +75,7 @@ Exports show freshness for every file and the ZIP. Browser checks verified singl
 ## T12 · verified locally with a stub
 
 The local generation page shows the recipient and exact saved input for each of the four stages. Verification covered the four draft contracts, session ownership, atomic quota enforcement, model failure responses and edits saved during generation. The reading-list stub is opt-in and made no external calls. T13 remains gated on the provider checks in [PILOT.md](PILOT.md). See [S024](../evidence/SESSION_LOG.md#s024).
+
+## T13 · eligibility review started
+
+The organizer's public materials did not confirm Gemini runtime permission. Google documents Gemini 3.1 Flash-Lite as a free-tier candidate with structured output. Participant eligibility, the intended project's free-tier access and active quotas remain unverified. Prepared a sanitized four-stage verification case in [PILOT.md](PILOT.md#sanitized-live-verification-case). See [S025](../evidence/SESSION_LOG.md#s025).

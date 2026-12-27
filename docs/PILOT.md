@@ -28,6 +28,25 @@ Prefer Gemini with a dedicated developer-managed free-tier key. Keep generation 
 
 Target $0 in AI charges. Do not enable paid usage. If Gemini is ineligible, unavailable or insufficient, request approval for a compliant substitute and any required budget before live use. D022's OpenAI estimate is historical. The second integration and provider choice are P1.
 
+### T13 eligibility review · 2026-12-27
+
+- Event permission remains open. The [GeeksforGeeks event page and FAQ](https://www.geeksforgeeks.org/build-with-codex) and the [organizer activation guide](https://media.geeksforgeeks.org/auth-dashboard-uploads/main.pdf#page=5) describe building with Codex and submitting a project. Neither source confirms whether the submitted application can use Gemini at runtime. Obtain the official submission rules or a written answer from the organizer.
+- Gemini 3.1 Flash-Lite is a candidate. Google lists free input and output for standard requests and documents structured output support. Free-tier model access and active quotas for the intended project remain unverified. See [model capabilities](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite), [pricing](https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite) and [rate limits](https://aistudio.google.com/docs/rate-limits).
+- Check the developer and intended users against Google's age, professional-use and regional requirements before enabling generation. The terms restrict API clients in the EEA, Switzerland and the UK to paid services. Unpaid inputs and outputs may be used to improve Google products and reviewed by people. Pilot eligibility remains unverified. See [Gemini API terms](https://aistudio.google.com/docs/terms#use-restrictions) and [unpaid data use](https://aistudio.google.com/docs/terms#data-use-unpaid).
+
+### Sanitized live verification case
+
+After event permission, eligibility and free-tier project limits are confirmed, use a fresh fictional project with the idea “Create a shared reading list. The owner can edit it, and guests can view it.” Confirm the goal “Share a reading list with owner-only editing.” Follow the [reading-list scenario](VALIDATION.md).
+
+| Stage | Check before moving on |
+|---|---|
+| Questions | The disclosed payload contains only the saved idea and goal. The response saves up to five distinct pending questions. Answer a relevant permissions question with the fictional owner and guest rules. Defer any remaining questions. |
+| Requirements | The disclosed answer list contains answered pairs. Review drafts and verify deferred questions did not become requirements. Accept only supported behaviors. |
+| Architecture | The disclosed payload contains accepted requirement IDs and behaviors. Check stack rationale, modules, folders and data flow. Approve the reviewed draft. |
+| Tasks | The disclosed payload contains accepted requirements and approved architecture. Check every requirement has coverage, prerequisites exist and are acyclic, and each task has an observable acceptance check. Approve only after review. |
+
+Record stage, model ID, elapsed time, token usage when reported, outcome, and whether the draft passed schema and graph checks. Retain aggregate counts and the gate sources. Keep credentials, raw provider responses and participant information out of evidence. Status is pending for all four stages.
+
 ## Usage limits
 
 Apply the stricter of actual provider limits and internal safeguards. Allow 12 attempts per user per UTC day, 160 overall and no tester attempts after 140. Identify the developer by server-configured Auth subject. Reserve counts atomically before dispatch, including failures. No automatic retries or resets on deployment. Fail closed on counter errors. Limit input to 8,000 tokens including instructions and schema and output to 4,000 tokens, subject to model support. Verify counting and output controls before activation.

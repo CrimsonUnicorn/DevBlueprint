@@ -118,3 +118,7 @@
 ## S025 · T12 commit and T13 eligibility
 
 - [Request](prompts/025-provider-eligibility.md), [session](SESSION_LOG.md#s025), [model record](MODEL_SELECTION.md#s025), [T12 verification](SESSION_LOG.md#s024), [pilot checks](../docs/PILOT.md)
+
+## S026 · T13 evidence commit and local checks
+
+- [Request](prompts/026-provider-gate.md), [session](SESSION_LOG.md#s026), [model record](MODEL_SELECTION.md#s026), [T13 eligibility review](SESSION_LOG.md#s025)

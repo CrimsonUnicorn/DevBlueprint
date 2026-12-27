@@ -113,3 +113,7 @@ gpt-6.2-sol as identified by the session. Reasoning effort and selection rationa
 ## S025
 
 2026-12-27 · IMPLEMENT, T12 commit and T13 eligibility. Session instructions identify the GPT-6 family. Exact runtime model, reasoning effort and selection rationale are unconfirmed. The recorded preference remains Astra with Low effort.
+
+## S026
+
+2026-12-27 · IMPLEMENT, T13 evidence commit and local checks. Session instructions identify the GPT-6 family. Exact runtime model, reasoning effort and selection rationale are unconfirmed. The recorded preference remains Astra with Low effort.

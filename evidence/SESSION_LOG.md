@@ -286,3 +286,16 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Model and effort — See [selection record](MODEL_SELECTION.md#s025).
 - T12 verification — Reviewed the [recorded checks](#s024). The production build, 24 unit tests, five PostgreSQL tests and browser journey through all four stub stages passed.
 - Human authorization — Local T12 commit requested with evidence included. T13 starts with the provider checks required by D030.
+- T12 commit — `d78949a` includes updated evidence. The existing package-lock.json edits remain unstaged.
+- T13 eligibility — Checked the [GeeksforGeeks event page](https://www.geeksforgeeks.org/build-with-codex) and [activation guide](https://media.geeksforgeeks.org/auth-dashboard-uploads/main.pdf#page=5). No runtime Gemini permission was confirmed. Reviewed [Google's terms](https://aistudio.google.com/docs/terms), [model capabilities](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite), [pricing](https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite) and [rate limits](https://aistudio.google.com/docs/rate-limits). Free-tier structured output is documented, while participant eligibility, account access and actual quota are unverified. Neither standard Gemini credential variable was set in the shell. No credentials were read or printed.
+- Work completed — Updated [pilot checks](../docs/PILOT.md#t13-eligibility-review--2026-12-27), prepared the sanitized reading-list verification case and recorded the open gates in progress and tasks.
+- Verification — npm test reran 24 unit tests successfully. The five disposable PostgreSQL cases were skipped in this command and last passed in S024. No live provider calls or integration changes.
+
+## S026
+
+- Date and stage — 2026-12-27 · IMPLEMENT, T13 evidence commit and local checks
+- Objective — [Commit the T13 eligibility notes with updated evidence, then start the next available task](prompts/026-provider-gate.md).
+- Model and effort — See [selection record](MODEL_SELECTION.md#s026).
+- Pre-commit review — Reviewed [S025](#s025), the organizer and Google sources recorded there, the sanitized verification case, and the passing unit-test result. T13 live verification remains pending.
+- Human authorization — Local commit of the T13 work requested with evidence included.
+- Backlog prerequisite — [T15](../docs/TASKS.md) depends on T13. The [delivery plan](../docs/PLAN.md) permits fixture checks while runtime eligibility is unresolved.
