@@ -2,7 +2,7 @@ import { z } from "zod";
 import { outputSchemas, type Stage } from "./stages";
 import type { Generate } from "./stub";
 
-const instructions: Record<Stage, string> = {
+export const instructions: Record<Stage, string> = {
   questions: "Ask at most five distinct questions about unclear project boundaries. Return an empty array if none are needed.",
   requirements: "Draft observable behaviors supported by the idea, goal and answered questions. Include a nullable reason for each.",
   architecture: "Propose a small architecture with stack rationale, module responsibilities, a folder tree and ordered data flow.",

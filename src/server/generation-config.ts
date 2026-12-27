@@ -12,3 +12,8 @@ export function generationProvider() {
   const config = geminiConfig();
   return config ? { id: `gemini:${config.model}`, label: `Google Gemini (${config.model})` } : null;
 }
+
+export function personalAIEnabled() {
+  return process.env.DEVBLUEPRINT_PERSONAL_AI === "1"
+    && (process.env.DEVBLUEPRINT_PERSONAL_SIGNING_SECRET?.length ?? 0) >= 32;
+}

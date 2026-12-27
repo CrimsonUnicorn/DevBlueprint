@@ -5,7 +5,7 @@ import { applyRequirementChange, requirementChange } from "../modules/blueprint/
 import { applyArchitectureChange, architectureChange } from "../modules/blueprint/architecture";
 import { applyTaskChange, taskChange } from "../modules/blueprint/tasks";
 import { json, failure } from "./http";
-import { generationProvider } from "./generation-config";
+import { generationProvider, personalAIEnabled } from "./generation-config";
 
 const projectChange = z.union([
   changeSchema.transform(change => ({
@@ -31,7 +31,7 @@ type Store = ReturnType<typeof projectStore>;
 type Saved = Awaited<ReturnType<Store["create"]>>;
 
 export function projectSnapshot({ id, name, revision, updatedAt, blueprint }: Saved, status = 200) {
-  return json({ project: { id, name, revision, updatedAt }, blueprint, generationProvider: generationProvider() }, status);
+  return json({ project: { id, name, revision, updatedAt }, blueprint, generationProvider: generationProvider(), personalAIEnabled: personalAIEnabled() }, status);
 }
 
 export async function createProject(store: Store, body: unknown) {

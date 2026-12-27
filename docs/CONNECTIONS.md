@@ -36,3 +36,13 @@ Keep dedicated keys in server secrets. Never include keys in preferences, browse
 - GET /api/connections returns the caller’s selection and eligible provider metadata. PUT /api/connections accepts only a provider ID and returns the updated selection. Derive the owner from the verified session.
 - Apply the account choice to all four generation stages. Send the provider shown at confirmation as expectedProvider. Before dispatch, compare it with the saved choice and recheck availability. On mismatch stop and ask for fresh confirmation. If unavailable, block generation and offer selection. Never route to a default. In-flight requests remain with the confirmed provider.
 - Clear cached preferences at sign-out. Test two accounts in the same browser choosing different services, persistence after sign-in, stale tabs, a disabled provider and unchanged project revisions and export digests.
+
+## Optional personal connections
+
+The user approved the implementation of temporary personal keys with app-managed Gemini as the initial default. The optional connector is distinct from the original server-managed provider preference proposal above.
+
+Set `DEVBLUEPRINT_PERSONAL_AI=1` and a private random `DEVBLUEPRINT_PERSONAL_SIGNING_SECRET` of at least 32 characters on the host to enable personal generation. The existing Gemini environment settings continue to configure app-managed generation.
+
+Run `npm run ai:connect` to connect to the hosted DevBlueprint workspace, or pass the exact workspace origin after `--` for a different deployment. Enter the key at the loopback URL printed by the connector, then paste its pairing code in **Connect AI**. Select a connected model in **Generate drafts**. Use a browser that supports loopback permission prompts. API keys stay in connector memory and are cleared on disconnect or shutdown. The hosted browser tab keeps the pairing code and model preference for that tab. It never receives the API key. OpenAI availability and charges depend on the user's own API account.
+
+Personal drafts use the same revision and output validation as app-managed drafts. A personal request never automatically retries against the app-managed key.

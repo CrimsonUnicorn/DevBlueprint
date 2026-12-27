@@ -349,3 +349,11 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Live gate — Contest runtime permission, free-tier access and authenticated four-stage verification are still pending. No live Gemini requests were sent.
 - Verification — npm run check passed type checking, lint, 30 unit tests and the production build. npm run test:db passed six tests including Gemini provider selection and saving a validated draft through PostgreSQL with mocked upstream responses. Git whitespace checks passed.
 - Commit authorization — User requested a local commit of the Gemini work. Earlier README edits are outside this commit.
+
+## S035
+
+- Stage — IMPLEMENT, opt-in personal AI connections.
+- Authorization — [User approved implementation](prompts/035-personal-ai.md) of temporary personal connections while retaining app-managed Gemini as the default.
+- Changes — Added the local connector, Settings pairing, an optional model picker and revision-bound generation permits. Personal keys are held in connector memory; the hosted API receives no personal key.
+- Verification — Type checking, lint, 32 unit tests and production build passed. A loopback smoke test verified setup, pairing and rejection of wrong origins or pairing codes. Permit tests verified disabled, expired, modified, wrong-owner and stale-revision requests. No live personal-provider requests or hosted browser pairing were exercised.
+- Commit authorization — User requested a local commit after the deployment check. The live public pages responded and the private API rejected unauthenticated access. The Connect AI route returned 404 before this commit.

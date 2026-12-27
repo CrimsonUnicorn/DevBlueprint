@@ -44,11 +44,11 @@ export async function handle(request: Request, run: (body: unknown) => Promise<R
 }
 
 export function withProjects(request: Request,
-  run: (store: ReturnType<typeof projectStore>, body: unknown) => Promise<Response>) {
+  run: (store: ReturnType<typeof projectStore>, body: unknown, owner: string) => Promise<Response>) {
   return handle(request, async body => {
     const auth = await session();
     const { data, error } = await auth.getUser();
     if (error || !data.user) return failure(401, "SESSION", "Sign in to continue.");
-    return run(projectStore(database(), data.user.id), body);
+    return run(projectStore(database(), data.user.id), body, data.user.id);
   });
 }

@@ -17,7 +17,8 @@
     "postinstall": "prisma generate",
     "test:db": "bash tests/postgres.sh",
     "test:browser": "bash tests/postgres.sh browser",
-    "demo:local": "npm run build && bash tests/postgres.sh demo"
+    "demo:local": "npm run build && bash tests/postgres.sh demo",
+    "ai:connect": "node scripts/ai-connector.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
