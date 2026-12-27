@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase — IMPLEMENT (Phase 4).** T01–T10 and T12 verified locally. T13 Gemini integration is implemented. Live activation and verification remain pending event permission and free-tier project access.
+**Current phase — IMPLEMENT (Phase 4).** T01–T10 and T12 verified locally. T13 Gemini integration is implemented. The user confirmed Gemini is allowed for the challenge. Free-tier project access and live verification remain pending.
 
 ## Completed
 - Published five documentation commits through e7083fe and confirmed a clean tree. T01 passed clean installation, type checking, lint, one landing-page test and a production build. See [S013](../evidence/SESSION_LOG.md#s013).
@@ -30,7 +30,7 @@ Review the [delivery plan](PLAN.md) and [task list](TASKS.md). Phase 4 approved.
 
 ## Current baseline · D030
 
-Single-provider scope approved. Gemini is conditional on official contest permission, terms and free quota. Official runtime provider rules could not be verified in the public search. Obtain the organizer's rules before live T13 activation. No live provider is connected.
+Single-provider scope approved. Gemini is conditional on official contest permission, terms and free quota. Official runtime provider rules could not be verified in the public search. The user subsequently confirmed runtime permission in [S034](../evidence/SESSION_LOG.md#s034). No live provider is connected.
 
 The revised backlog has 19 P0 rows including contingency. T11 and T14 moved to P1. BYOK remains post-hackathon. T01 started after the verified documentation push.
 

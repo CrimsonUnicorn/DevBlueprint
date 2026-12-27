@@ -4,7 +4,7 @@ The supplied challenge rules allow a runnable release in place of hosting. The [
 
 | Task | Remaining work | Input or approval |
 |---|---|---|
-| T13 · hosted generation | Integrate the eligible provider, verify all four stages with fictional input, and record latency, token use and results. | Official runtime-provider rules or a written organizer answer, confirmation of participant eligibility, a free-tier test project with active limits and secure credential configuration. An alternate provider or any spending needs separate approval. |
+| T13 · hosted generation | Integrate the eligible provider, verify all four stages with fictional input, and record latency, token use and results. | Confirmation of participant eligibility, a free-tier test project with active limits and secure credential configuration. The user confirmed Gemini runtime permission. An alternate provider or any spending needs separate approval. |
 | T15 · release verification | Repeat the access, quota, recovery and keyboard checks against the live integration. Check logs exclude credentials and request content. | T13 must pass. |
 | T16 · private deploy | If pursuing the hosted pilot or a live URL, provision or use an approved host and Supabase project. Rehearse sign-in, cold start, generation, downloads, disabled signup, withdrawal and cleanup with disposable accounts. | Explicit provisioning and deployment approval. Secure access to the chosen host and Supabase. Approval for any paid resources. |
 | T17 · reserve | Record time spent on release blockers once and decide when to freeze the hosted candidate. | A verified hosted candidate, confirmed submission deadline and available workdays. |

@@ -1,63 +1,60 @@
 # DevBlueprint
 
-**IMPLEMENT · Phase 4** — Review requirements, architecture and tasks, then download seven Markdown files or a ZIP. The local demo uses fixture authentication and generation. Hosted provider verification remains pending.
+Turn a rough project idea into a reviewed blueprint that a fresh coding session can use. DevBlueprint keeps accepted requirements, architecture decisions, task prerequisites, and acceptance checks together.
 
-DevBlueprint aims to turn raw ideas and, eventually, existing codebases into engineering blueprints that developers can review and reuse across AI coding sessions.
+<a name="runnable-local-demo"></a>
 
-When requirements live in chat, developers may need to repeat decisions, reconcile stale notes and check whether completed work meets the original goal.
+## Installation
 
-Developers clarify requirements, edit and approve a high-level architecture, and link tasks to accepted requirements and checks. Previews, individual downloads and ZIP exports use the same approved snapshot. The workspace tracks when each export needs refreshing. The approved MVP requires one eligible hosted AI provider.
-
-The primary audience is solo developers using coding agents, including students building complex projects. Professional engineers and small teams are potential later audiences.
-
-## Project guide
-- [Delivery plan](docs/PLAN.md) and [engineering tasks](docs/TASKS.md)
-- [Planned P1 AI connections](docs/CONNECTIONS.md)
-- [Pilot hosting, access, budget and retention](docs/PILOT.md)
-- [Proposed architecture](docs/ARCHITECTURE.md), [data model](docs/DATA.md), [internal API](docs/API.md) and [tests](docs/TESTING.md)
-
-- [MVP requirements](docs/REQUIREMENTS.md) and [validation plan](docs/VALIDATION.md)
-- [Problem and personas](docs/PROBLEM.md) and [research](docs/RESEARCH.md)
-- [Approved scope](docs/SCOPE.md), [decisions](docs/DECISIONS.md) and [progress](docs/PROGRESS.md)
-- [Agent instructions](AGENTS.md) and [Codex evidence](evidence/README.md)
-
-## Runnable local demo
-
-Requirements are Node.js 24, npm, Bash and a running Docker engine. Start from a checkout of the repository and run:
+You’ll need **Node.js 24**, **npm**, **Bash**, and a running **Docker** engine. From the repository root, run:
 
 ```bash
 npm ci
 npm run demo:local
 ```
 
-Open the loopback URL printed by the command and sign in with the demo email and temporary password shown in your terminal. The command builds the app, starts a disposable PostgreSQL 17 database, and uses local authentication and generation fixtures. It requires no Supabase or AI provider account. Stop it with Ctrl-C to discard the demo data.
+Open the local URL printed in your terminal and sign in with the temporary credentials shown there. The demo starts a disposable PostgreSQL 17 container and runs with local authentication and generation fixtures. Docker runs the database. Next.js runs directly on your machine. Press **Ctrl+C** to stop the demo and discard its data.
 
-1. Create a project with the idea “Create a shared reading list. The owner can edit it, and guests can view it.” Confirm the goal.
-2. Open **Generate drafts** to view the exact saved inputs and generate fixture drafts. Use the editor links to answer or defer questions, accept requirements, approve architecture and approve tasks.
-3. Open **View exports**, preview a document and download the Markdown files or ZIP.
+## How to use it
 
-See the [challenge evidence pack](evidence/CHALLENGE_PACK.md), [verified fictional scenarios](docs/VALIDATION.md#local-fixture-results) and [sanitized reading-list ZIP](evidence/demo/reading-list.zip).
+1. **Start a project.** Try “Create a shared reading list. The owner can edit it, and guests can view it.” Save and confirm the goal.
+2. **Generate and review drafts.** Open **Generate drafts**. Answer or defer the clarification questions, then review the requirements and the proposed architecture. Edit drafts before approving them.
+3. **Approve the task list.** Link tasks to accepted requirements, add observable checks, and review prerequisites. You can record progress as work moves forward.
+4. **Export the blueprint.** Open **View exports** to preview and download a Markdown file or the ZIP containing all seven. Share the files with your next coding session. If a requirement changes, review the architecture and tasks again. Existing task progress is preserved.
 
-## Local development
+[Download an example reading-list blueprint](evidence/demo/reading-list.zip)
 
-Use Node.js 24 and npm. Run `npm ci` and `npm run dev`, then open `http://localhost:3000`. The landing page works without credentials. Keep local overrides in .env.local and secrets out of source control.
+## Architecture
 
-Run `npm run check` for route types, strict TypeScript, ESLint, Vitest and a production build. After a successful build, `npm start` serves the production app.
+| Layer | What it does |
+|---|---|
+| **Next.js and TypeScript** | Serve the project workspace, review screens, and API routes. |
+| **Supabase Auth** | Handles account sign-in in a configured workspace. The local demo uses a test fixture. |
+| **PostgreSQL and Prisma** | Store private projects, blueprint revisions, generation quotas, and export receipts. |
+| **Generation workflow** | Shows the provider and exact stage inputs before a request, validates returned drafts, and saves them for human review. The runnable demo uses a local stub. |
+| **Markdown and ZIP export** | Render documents from one approved snapshot and track export freshness per file and bundle. |
 
-## Persistence checks
+[Architecture notes](docs/ARCHITECTURE.md) · [Data model](docs/DATA.md) · [API](docs/API.md)
 
-Install development dependencies with `npm ci` to generate the Prisma client. After schema edits run `npm run db:generate`. The normal test suite runs without a database and skips integration cases.
+## Development and testing
 
-Run `npm run test:db` with Bash and Docker for the integration suite. It starts a fresh PostgreSQL 17 container on a random loopback port, overrides DATABASE_URL for that process, applies the migration, checks migration status and runs the persistence cases. The container is removed on exit. No Supabase account is required.
+```bash
+npm run dev         # Start Next.js in development mode
+npm run check       # Type-check, lint, run unit tests, and build
+npm run test:db     # Run integration tests against disposable PostgreSQL
+```
 
-## Private workspace
+For the browser suite, run `npm run build`, install Chromium with `npx playwright install chromium --only-shell`, then run `npm run test:browser` with Docker running. Set `CHROMIUM_PATH` if you use a compatible local Chromium executable. All five fictional acceptance scenarios passed locally. [Test strategy](docs/TESTING.md) · [Scenario results](docs/VALIDATION.md#local-fixture-results)
 
-For an authorized development environment, copy .env.example to .env.local and set APP_ORIGIN, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and DATABASE_URL. Use an existing pilot account and disable public signups in Supabase. Apply the reviewed migration with `npx prisma migrate deploy` only on an approved database, with DATABASE_URL exported in the shell. Never commit credentials.
+## Deployment status
 
-Open /projects, sign in and create a project. Confirm its goal to add sample questions. Save answers individually or defer questions. Expand the input preview to inspect the saved information eligible for future generation. No AI service is contacted.
+The runnable local release is verified. The planned hosted setup uses **Render** for the Next.js app and **Supabase** for PostgreSQL and sign-in. Hosted sign-in and live AI generation are pending verification.
 
-For isolated browser checks, build first, install Playwright Chromium with `npx playwright install chromium --only-shell` and run `npm run test:browser` with Docker available. CHROMIUM_PATH can point to a compatible local executable. The test starts the built Next.js app with a local Supabase Auth test double and disposable PostgreSQL. A hosted authentication smoke test is still required before pilot use.
+To configure an authorized workspace, use [.env.example](.env.example) as a template for `APP_ORIGIN`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `DATABASE_URL`. Keep credentials outside Git and run `npx prisma migrate deploy` only against the intended database. [Release checklist](docs/RELEASE.md)
 
-From a confirmed brief, open **Review requirements**. Add a draft manually or try the reading-list examples after answering or deferring questions. Save edits before accepting them. Rejecting a replacement keeps the earlier approved requirement.
+## Build Challenge evidence
 
-After accepting a requirement, open **Review architecture**. Create a draft or load the reading list example, then edit the stack, module responsibilities, folder tree and ordered data flow. Save and approve the draft to make it the current architecture. Rejecting a replacement keeps the approved design.
+- [Download the Codex Evidence Pack](evidence/DevBlueprint-Codex-Evidence-Pack.zip)
+- [Lifecycle and judging criteria](evidence/CHALLENGE_PACK.md)
+- [Evidence index and session records](evidence/EVIDENCE_INDEX.md)
+- [Project instructions](AGENTS.md) · [Requirements](docs/REQUIREMENTS.md) · [Delivery plan](docs/PLAN.md)
