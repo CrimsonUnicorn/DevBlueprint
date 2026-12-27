@@ -117,3 +117,15 @@ gpt-6.2-sol as identified by the session. Reasoning effort and selection rationa
 ## S026
 
 2026-12-27 · IMPLEMENT, T13 evidence commit and local checks. Session instructions identify the GPT-6 family. Exact runtime model, reasoning effort and selection rationale are unconfirmed. The recorded preference remains Astra with Low effort.
+
+## S027
+
+2026-12-27 · IMPLEMENT, local verification and release preparation. Session instructions identify the GPT-6 family. Exact runtime model, reasoning effort and selection rationale are unconfirmed. The recorded preference remains Astra with Low effort.
+
+## S028
+
+2026-12-27 · IMPLEMENT, runnable release and evidence preparation. Session instructions identify the GPT-6 family. Exact runtime model, observed reasoning effort and selection rationale are unconfirmed. The recorded user preference remains Astra with Low effort.
+
+## S029
+
+Use the observed per-turn and per-response fields in the [evidence export](pack/README.md). These supplement the earlier session notes. An opening turn setting, a later effort update and the user's preference are separate evidence. Historical sessions without rollout records still have unconfirmed fields.

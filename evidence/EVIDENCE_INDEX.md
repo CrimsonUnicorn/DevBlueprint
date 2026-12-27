@@ -122,3 +122,18 @@
 ## S026 · T13 evidence commit and local checks
 
 - [Request](prompts/026-provider-gate.md), [session](SESSION_LOG.md#s026), [model record](MODEL_SELECTION.md#s026), [T13 eligibility review](SESSION_LOG.md#s025)
+- [Sanitized local rehearsal](../tests/workspace.mjs)
+
+## S027 · Local verification and release preparation
+
+- [Request](prompts/027-remaining-release-work.md), [session](SESSION_LOG.md#s027), [model record](MODEL_SELECTION.md#s027)
+- [Release checklist and draft submission](../docs/RELEASE.md), [scenario results](../docs/VALIDATION.md#local-fixture-results), [additional browser scenarios](../tests/acceptance-scenarios.mjs), [sanitized fallback ZIP](demo/reading-list.zip)
+
+## S028 · Challenge requirements and runnable release
+
+- [Supplied challenge excerpt](prompts/028-build-challenge-requirements.md), [session](SESSION_LOG.md#s028), [model record](MODEL_SELECTION.md#s028)
+- [Draft challenge evidence pack](CHALLENGE_PACK.md), [runnable demo instructions](../README.md#runnable-local-demo), [release checklist](../docs/RELEASE.md)
+
+## S029 · Consolidated evidence pack
+
+- [Request](prompts/029-evidence-pack.md), [session](SESSION_LOG.md#s029), [model record](MODEL_SELECTION.md#s029), [pack contents and coverage](pack/README.md)

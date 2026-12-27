@@ -299,3 +299,43 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Pre-commit review — Reviewed [S025](#s025), the organizer and Google sources recorded there, the sanitized verification case, and the passing unit-test result. T13 live verification remains pending.
 - Human authorization — Local commit of the T13 work requested with evidence included.
 - Backlog prerequisite — [T15](../docs/TASKS.md) depends on T13. The [delivery plan](../docs/PLAN.md) permits fixture checks while runtime eligibility is unresolved.
+- Commit — `5e24f7d` records the T13 eligibility review and includes the evidence update. Existing package-lock.json edits remain unstaged.
+- Local rehearsal — Extended [the browser workflow](../tests/workspace.mjs) with the sanitized T13 reading-list idea and goal, exact questions and requirements disclosure checks, approval of generated tasks, and a seven-file ZIP whose TASKS.md matched the visible preview.
+- Verification — Browser script syntax and Git whitespace checks passed. npm run test:browser passed against the existing production build in standalone Chromium using disposable PostgreSQL 17, simulated Supabase Auth and the local reading-list stub. The generation-to-ZIP rehearsal and export receipt confirmation passed. No application source changed.
+- Remaining work — T13 live checks require organizer confirmation that the approved provider is permitted at runtime, participant eligibility and verified free-tier project access. T15 remains pending its T13 prerequisite. The expanded browser test and its evidence are uncommitted.
+
+## S027
+
+- Date and stage — 2026-12-27 · IMPLEMENT, local verification and release preparation
+- Objective — [Advance all remaining approved work and report the gates](prompts/027-remaining-release-work.md).
+- Model and effort — See [selection record](MODEL_SELECTION.md#s027).
+- Local work — Added four fictional browser scenarios alongside the shared-reading-list fixture. Added checks for keyboard activation, oversized inputs, and unauthenticated and foreign-owner project reads and writes. Expanded the stub's reading-list clarification with a fictional ordering question.
+- Correction — The first expanded run reached the recipe scenario and timed out because the project link's accessible name included its edit timestamp. Selected the link by its visible heading and reran successfully.
+- Verification — npm run check passed type checking, lint, 24 unit tests and the production build. npm run test:db migrated disposable PostgreSQL 17 and passed five tests, including quota concurrency. npm run test:browser passed all five fictional scenarios in standalone Chromium with disposable PostgreSQL, simulated authentication and the local stub. Checked preview, individual response and ZIP entry consistency across the scenarios.
+- Fallback and handoff — Saved the reading-list archive from the browser. Independently extracted seven Markdown files and verified the next task, approved rule, acceptance check, pending ordering question and self-reported progress. No common credential or email patterns were found in the seven files. A fresh-agent handoff session and three live demos remain pending.
+- Release preparation — Added the release checklist, pilot run sheet and draft submission description. Rechecked the organizer event page and activation guide. Exact submission deadline, time zone, judge instructions and Gemini runtime permission remain unverified. No live provider calls, provisioning, invitations or publication. Changes remain uncommitted.
+
+## S028
+
+- Date and stage — 2026-12-27 · IMPLEMENT, runnable release and evidence preparation
+- Objective — Use the [supplied Build Challenge requirements](prompts/028-build-challenge-requirements.md) to prepare the runnable-release option and evidence pack.
+- Model and effort — See [selection record](MODEL_SELECTION.md#s028).
+- Requirements received — Public GitHub repository with history and AGENTS.md, evidence pack, and a live URL or runnable release. One month from the workshop day. The excerpt supplies the judging rubric and names the first and last lifecycle stages. The exact workshop date, cutoff time and time zone, full stage labels and Gemini runtime permission remain unconfirmed.
+- Changes — Added a local demo launcher using the existing disposable PostgreSQL runner and shared browser-test authentication fixture. Updated the README and release checklist and prepared a lifecycle and rubric evidence index. The demo is loopback-only, uses a temporary fictional login, and enables the local generation stub.
+- Correction — Removed a stale import after extracting browser fixture setup. The final type checking, lint, 24 unit tests and production build passed.
+- Verification — Ran npm run demo:local in an isolated smoke check. It built and served the workspace, accepted its temporary demo login, saved a project using the local fixture, and removed the PostgreSQL container on exit. The full Chromium suite passed again after sharing the fixture setup, covering five scenario round trips and export receipts. Static checks and 353 local documentation links passed.
+- Remaining decisions — Record the actual workshop date and cutoff from the invitation and confirm the full lifecycle labels. Get approval before publishing the repository or submitting. The runnable fixture requires no external credentials, while the approved hosted-provider MVP still needs the T13 checks. Changes remain uncommitted.
+
+## S029
+
+- Stage — IMPLEMENT, evidence consolidation
+- Objective — [Assemble the project Evidence Pack](prompts/029-evidence-pack.md).
+- Sources — Project-scoped Codex rollout records, archived prompt files, session notes, model records, Git history and the existing release artifacts.
+- Privacy — Exported visible chat and allowlisted operational metadata. Excluded hidden reasoning, review inputs, raw tool payloads, account identifiers and secrets.
+- Verification — Matched visible transcript messages to the main rollout's completed message events. Exported per-response usage separately from cumulative counters and retained approval-review metrics as a separate stream. Earlier archived prompts and summaries are included with their original coverage limits.
+
+## S030
+
+- Stage — IMPLEMENT, local release and evidence commits.
+- Authorization — [User requested committing all current files](prompts/030-commit-release-and-evidence.md).
+- Review — Inspected the working tree, including the previously unstaged lockfile changes. The runnable demo, browser verification and evidence-pack checks are recorded in S027–S029.
