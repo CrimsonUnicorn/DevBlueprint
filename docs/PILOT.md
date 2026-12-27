@@ -52,3 +52,7 @@ Record stage, model ID, elapsed time, token usage when reported, outcome, and wh
 Apply the stricter of actual provider limits and internal safeguards. Allow 12 attempts per user per UTC day, 160 overall and no tester attempts after 140. Identify the developer by server-configured Auth subject. Reserve counts atomically before dispatch, including failures. No automatic retries or resets on deployment. Fail closed on counter errors. Limit input to 8,000 tokens including instructions and schema and output to 4,000 tokens, subject to model support. Verify counting and output controls before activation.
 
 The [44-attempt baseline](PLAN.md) is a planning estimate. Token counting may consume additional provider requests. Check per-minute and daily headroom before demonstrations. When blocked, explain the limit and keep manual editing and export available. Never silently switch services. Review anonymized usage daily during testing.
+
+## Gemini configuration
+
+Set `GEMINI_MODEL` and store `GEMINI_API_KEY` in the host environment. Set `DEVBLUEPRINT_GEMINI_ENABLED=1` only after the preceding pilot checks and leave `DEVBLUEPRINT_GENERATION_STUB` unset on the host. The key is used server-side only. The adapter counts input tokens before generation and requests a maximum of 4,000 output tokens. See [Google token counting](https://aistudio.google.com/api-reference/tokens/count-tokens) and [structured outputs](https://aistudio.google.com/docs/structured-output).

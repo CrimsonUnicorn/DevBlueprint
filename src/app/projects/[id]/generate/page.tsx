@@ -60,7 +60,9 @@ function Generation({ initial, projectUrl }: { initial: Snapshot; projectUrl: st
             {generationStages.map(value => <option key={value} value={value}>{value}</option>)}
           </select>
         </label>
-        {generationProvider ? <p>Recipient: {generationProvider.label}. The stub uses reading-list fixtures and makes no external requests.</p>
+        {generationProvider ? <p>Recipient: {generationProvider.label}. {generationProvider.id === "local-stub"
+          ? "The stub uses reading-list fixtures and makes no external requests."
+          : "Google receives the saved inputs below for token counting and generation. Use fictional data only. Unpaid inputs and outputs may be reviewed by people and used to improve Google products."}</p>
           : <p>Generation is unavailable. You can edit and review drafts manually.</p>}
         {input ? <>
           <h2 className="font-semibold">Saved inputs for this request</h2>

@@ -117,4 +117,39 @@ describe.runIf(url)("disposable PostgreSQL", () => {
     }
   });
 
+  test("selects Gemini and saves its validated draft through the project store", async () => {
+    vi.stubEnv("DEVBLUEPRINT_GENERATION_STUB", "");
+    vi.stubEnv("DEVBLUEPRINT_GEMINI_ENABLED", "1");
+    vi.stubEnv("GEMINI_API_KEY", "fixture-key");
+    vi.stubEnv("GEMINI_MODEL", "gemini-3.1-flash-lite");
+    const transport = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json({ totalTokens: 100 }))
+      .mockResolvedValueOnce(Response.json({ candidates: [{
+        finishReason: "STOP", content: { parts: [{ text: '["Who can edit the list?"]' }] },
+      }] }));
+    vi.stubGlobal("fetch", transport);
+    try {
+      const store = projectStore(db!, crypto.randomUUID());
+      const project = await store.create("Reading list", "Share books");
+      const confirmed = (await store.save(project.id, project.revision, {
+        ...project.blueprint, goalConfirmed: true,
+      }))!;
+      const response = await generateProject(store, project.id, {
+        revision: confirmed.revision, stage: "questions", expectedProvider: "gemini:gemini-3.1-flash-lite",
+      });
+      expect(response.status).toBe(200);
+      expect(await response.text()).not.toContain("fixture-key");
+      expect(transport).toHaveBeenCalledTimes(2);
+      const saved = await store.read(project.id);
+      expect(saved?.revision).toBe(confirmed.revision + 1);
+      expect(saved?.blueprint.questions[0]).toMatchObject({
+        text: "Who can edit the list?", state: "pending",
+      });
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+    }
+  });
+
+
 });

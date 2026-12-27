@@ -339,3 +339,13 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Stage — IMPLEMENT, local release and evidence commits.
 - Authorization — [User requested committing all current files](prompts/030-commit-release-and-evidence.md).
 - Review — Inspected the working tree, including the previously unstaged lockfile changes. The runnable demo, browser verification and evidence-pack checks are recorded in S027–S029.
+
+## S033
+
+- Stage — IMPLEMENT, T13 Gemini adapter.
+- Request — [Implement T13 and add environment settings](prompts/033-gemini-integration.md).
+- Work — Added server-side Gemini dispatch for all four stages, recipient disclosure, token limits, and sanitized usage metadata. The key stays server-side. Activation defaults off and the local stub remains available.
+- Reference — [Google token counting](https://aistudio.google.com/api-reference/tokens/count-tokens) and [structured output](https://aistudio.google.com/docs/structured-output).
+- Live gate — Contest runtime permission, free-tier access and authenticated four-stage verification are still pending. No live Gemini requests were sent.
+- Verification — npm run check passed type checking, lint, 30 unit tests and the production build. npm run test:db passed six tests including Gemini provider selection and saving a validated draft through PostgreSQL with mocked upstream responses. Git whitespace checks passed.
+- Commit authorization — User requested a local commit of the Gemini work. Earlier README edits are outside this commit.

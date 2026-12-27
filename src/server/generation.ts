@@ -4,7 +4,8 @@ import { generateStub, type Generate, type GenerationResult } from "../modules/g
 import type { projectStore } from "../modules/projects/store";
 import { failure } from "./http";
 import { projectSnapshot } from "./projects";
-import { generationProvider } from "./generation-config";
+import { geminiConfig, generationProvider } from "./generation-config";
+import { GeminiInputLimit, GeminiInvalidOutput, geminiGenerator } from "../modules/generation/gemini";
 
 const requestSchema = z.strictObject({
   stage: z.enum(generationStages),
@@ -16,7 +17,7 @@ const stale = () => failure(409, "STALE_REVISION", "The project changed. Reload 
 
 export async function generateProject(
   store: ReturnType<typeof projectStore>, id: string, body: unknown,
-  generate: Generate = generateStub, timeoutMs = 30_000,
+  generate?: Generate, timeoutMs = 30_000,
 ) {
   const row = z.uuid().safeParse(id).success ? await store.read(id) : null;
   if (!row) return failure(404, "NOT_FOUND", "Project unavailable.");
@@ -28,6 +29,11 @@ export async function generateProject(
   if (revision !== row.revision) return stale();
   const input = generationInput(row.blueprint, stage);
   if (!input) return failure(422, "REVIEW_REQUIRED", "Check the saved goal, reviews and existing drafts for this stage.");
+
+  const config = provider.id === "local-stub" ? null : geminiConfig();
+  if (provider.id !== "local-stub" && !config)
+    return failure(503, "PROVIDER_UNAVAILABLE", "Generation is unavailable. You can keep editing manually.");
+  const run = generate ?? (config ? geminiGenerator(config.apiKey, config.model) : generateStub);
 
   const now = new Date();
   const quota = await store.reserveGeneration(now);
@@ -50,8 +56,10 @@ export async function generateProject(
         controller.abort();
       }, timeoutMs);
     });
-    result = await Promise.race([generate(stage, input, controller.signal), timeout]);
-  } catch {
+    result = await Promise.race([run(stage, input, controller.signal), timeout]);
+  } catch (error) {
+    if (error instanceof GeminiInputLimit) return failure(422, "INPUT_LIMIT", "Shorten the saved project inputs before generating.");
+    if (error instanceof GeminiInvalidOutput) return failure(502, "INVALID_OUTPUT", "Gemini did not return a complete draft.");
     return failure(503, "PROVIDER_UNAVAILABLE", "Generation failed. Try again or edit manually.");
   } finally {
     clearTimeout(timer);
