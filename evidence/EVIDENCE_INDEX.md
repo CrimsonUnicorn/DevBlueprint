@@ -113,3 +113,8 @@
 ## S024 · T10 commit and T12 generation boundary
 
 - [Request](prompts/024-generation-boundary.md), [session](SESSION_LOG.md#s024), [model record](MODEL_SELECTION.md#s024), [T10 verification](SESSION_LOG.md#s023)
+- [Stage and output validation](../src/modules/generation/stages.ts), [quota reservation](../src/modules/generation/quota.ts), [generation endpoint](../src/server/generation.ts), [tests](../tests/generation.test.ts)
+
+## S025 · T12 commit and T13 eligibility
+
+- [Request](prompts/025-provider-eligibility.md), [session](SESSION_LOG.md#s025), [model record](MODEL_SELECTION.md#s025), [T12 verification](SESSION_LOG.md#s024), [pilot checks](../docs/PILOT.md)

@@ -272,3 +272,17 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Model and effort — See [selection record](MODEL_SELECTION.md#s024).
 - T10 verification — Reviewed the [recorded checks](#s023) before staging. The production build, 21 unit tests, three PostgreSQL tests and browser receipt workflow passed.
 - Human authorization — Local T10 commit requested with evidence included. T12 follows the approved backlog.
+- T10 commit — `f5bb886` includes the reviewed T10 evidence and this session's request. The pre-existing package-lock.json changes remain unstaged.
+- T12 changes — Added an opt-in local stub, recipient and input disclosure, four stage contracts, transactional quota reservation and a revision-checked save after dispatch. No external credentials, services or dependencies were added.
+- Corrections — Narrowed the task input projection in the stub after TypeScript rejected access across the union.
+- Verification — npm run check passed type checking, lint, 24 unit tests and the production build. npm run test:db passed all five tests on disposable PostgreSQL 17. Quota tests covered simultaneous attempts at the daily and tester boundaries, UTC rollover and the developer cutoff. The generation tests covered disabled and mismatched provider, foreign ownership, refusal, invalid output, timeout and a concurrent save. Failed dispatches counted and left saved drafts intact.
+- Browser verification — npm run test:browser passed in standalone Chromium with disposable PostgreSQL and simulated Supabase Auth. Verified recipient and saved input disclosure, all four stage contracts and session ownership. The prior export and receipt checks also passed.
+- Remaining work — T12 is uncommitted. T13 requires live provider eligibility and access and remains gated.
+
+## S025
+
+- Date and stage — 2026-12-27 · IMPLEMENT, T12 commit and T13 eligibility
+- Objective — [Commit T12 with updated evidence, then start T13](prompts/025-provider-eligibility.md).
+- Model and effort — See [selection record](MODEL_SELECTION.md#s025).
+- T12 verification — Reviewed the [recorded checks](#s024). The production build, 24 unit tests, five PostgreSQL tests and browser journey through all four stub stages passed.
+- Human authorization — Local T12 commit requested with evidence included. T13 starts with the provider checks required by D030.

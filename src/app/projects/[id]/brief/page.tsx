@@ -106,7 +106,10 @@ function Editor({ initial, url }: { initial: Snapshot; url: string }) {
       {blueprint.goalConfirmed && (
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="text-sm text-slate-700">Review your requirements again after changing the brief.</p>
-          <a className="primary" href={`/projects/${project.id}/requirements`}>Review requirements</a>
+          <div className="flex flex-wrap gap-3">
+            {!dirty && <a className="secondary" href={`/projects/${project.id}/generate`}>Generate drafts</a>}
+            <a className="primary" href={`/projects/${project.id}/requirements`}>Review requirements</a>
+          </div>
         </div>
       )}
     </div>

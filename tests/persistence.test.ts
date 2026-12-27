@@ -1,6 +1,8 @@
-import { afterAll, describe, expect, test } from "vitest";
+import { afterAll, describe, expect, test, vi } from "vitest";
 import { projectStore } from "../src/modules/projects/store";
 import { createDatabase } from "../src/server/database";
+import { generateProject } from "../src/server/generation";
+import { reserveGeneration } from "../src/modules/generation/quota";
 
 const url = process.env.DEVBLUEPRINT_TEST_DB;
 
@@ -58,4 +60,61 @@ describe.runIf(url)("disposable PostgreSQL", () => {
       data: { ...data, period: "invalid", calls: -1 },
     })).rejects.toThrow(/calls_nonnegative/);
   });
+  test("reserves both quota rows atomically across daily, tester and developer limits", async () => {
+    const now = new Date("2026-12-27T23:59:00Z");
+    const [subject, other] = [crypto.randomUUID(), crypto.randomUUID()];
+    const daily = { scope: `user:${subject}`, period: "2026-12-27" };
+    const pilot = { scope: "pilot", period: "initial" };
+    await db!.generationUsage.upsert({ where: { scope_period: pilot }, create: { ...pilot, calls: 100 }, update: { calls: 100 } });
+    await db!.generationUsage.create({ data: { ...daily, calls: 11 } });
+    const requests = await Promise.all(Array.from({ length: 3 }, () => reserveGeneration(db!, subject, false, now)));
+    expect(requests.sort()).toEqual(["daily", "daily", "reserved"]);
+    expect((await db!.generationUsage.findUniqueOrThrow({ where: { scope_period: pilot } })).calls).toBe(101);
+    expect((await db!.generationUsage.findUniqueOrThrow({ where: { scope_period: daily } })).calls).toBe(12);
+    expect(await reserveGeneration(db!, subject, false, new Date("2026-12-28T00:01:00Z"))).toBe("reserved");
+
+    await db!.generationUsage.update({ where: { scope_period: pilot }, data: { calls: 139 } });
+    const lastTester = await Promise.all([subject, other].map(id => reserveGeneration(db!, id, false, new Date("2026-12-28"))));
+    expect(lastTester.sort()).toEqual(["pilot", "reserved"]);
+    await db!.generationUsage.update({ where: { scope_period: pilot }, data: { calls: 159 } });
+    expect(await reserveGeneration(db!, other, true, now)).toBe("reserved");
+    expect(await reserveGeneration(db!, other, true, now)).toBe("pilot");
+    await db!.generationUsage.delete({ where: { scope_period: pilot } });
+  });
+
+  test("counts failed generation attempts and preserves a newer edit", async () => {
+    vi.stubEnv("DEVBLUEPRINT_GENERATION_STUB", "1");
+    try {
+      const subject = crypto.randomUUID();
+      const store = projectStore(db!, subject);
+      const row = await store.create("Books", "Reading list");
+      const confirmed = (await store.save(row.id, row.revision, { ...row.blueprint, goalConfirmed: true }))!;
+      const input = { stage: "questions", revision: confirmed.revision, expectedProvider: "local-stub" };
+      const refused = vi.fn(async () => ({ kind: "refused" as const }));
+      expect((await generateProject(store, row.id, { ...input, expectedProvider: "wrong" }, refused)).status).toBe(409);
+      expect((await generateProject(projectStore(db!, "other"), row.id, input, refused)).status).toBe(404);
+      vi.stubEnv("DEVBLUEPRINT_GENERATION_STUB", "");
+      expect((await generateProject(store, row.id, input, refused)).status).toBe(503);
+      vi.stubEnv("DEVBLUEPRINT_GENERATION_STUB", "1");
+      expect(refused).not.toHaveBeenCalled();
+      expect((await generateProject(store, row.id, input, refused)).status).toBe(422);
+      expect((await generateProject(store, row.id, input, async () => ({
+        kind: "output", data: ["Duplicate", "Duplicate"],
+      }))).status).toBe(502);
+      expect((await generateProject(store, row.id, input, () => new Promise(() => {}), 5)).status).toBe(504);
+      expect(await store.read(row.id)).toEqual(confirmed);
+
+      const racing = await generateProject(store, row.id, input, async () => {
+        await store.save(row.id, confirmed.revision, { ...confirmed.blueprint, goal: "New goal" });
+        return { kind: "output", data: ["Old question?"] };
+      });
+      expect(racing.status).toBe(409);
+      expect((await store.read(row.id))?.blueprint).toMatchObject({ goal: "New goal", questions: [] });
+      const attempts = await db!.generationUsage.findFirstOrThrow({ where: { scope: `user:${subject}` } });
+      expect(attempts.calls).toBe(4);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
 });

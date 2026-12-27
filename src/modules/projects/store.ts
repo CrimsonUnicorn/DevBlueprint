@@ -1,6 +1,8 @@
 import type { PrismaClient, Project } from "../../generated/prisma/client";
 import { blueprintSchema, newBlueprint, receiptsSchema } from "../blueprint/schema";
 
+import { reserveGeneration } from "../generation/quota";
+
 function decode(project: Project) {
   return {
     ...project,
@@ -17,6 +19,10 @@ export function projectStore(db: PrismaClient, ownerId: string) {
   if (!ownerId.trim()) throw new Error("Owner required");
 
   return {
+    reserveGeneration(now: Date) {
+      return reserveGeneration(db, ownerId, ownerId === process.env.DEVBLUEPRINT_DEVELOPER_SUBJECT, now);
+    },
+
     list() {
       return db.project.findMany({
         where: { ownerId },

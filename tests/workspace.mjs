@@ -54,6 +54,7 @@ try {
   process.env.SUPABASE_PUBLISHABLE_KEY = randomUUID();
   const origin = await listen(server);
   process.env.APP_ORIGIN = origin;
+  process.env.DEVBLUEPRINT_GENERATION_STUB = "1";
   await app.prepare();
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   const context = await browser.newContext();
@@ -428,17 +429,62 @@ try {
   await expect(page.getByText("Outdated", { exact: true })).toHaveCount(1);
 
 
+  const generated = await (await post({ name: "Generated books", idea: "Local reading list" })).json();
+  const generationProject = endpoint + "/" + generated.project.id;
+  let current = generated;
+  async function updateGeneration(action, payload) {
+    const response = await api.patch(generationProject, {
+      headers: { origin }, data: { revision: current.project.revision, action, payload },
+    });
+    expect(response.status()).toBe(200);
+    current = await response.json();
+  }
+  const generate = (stage, expectedProvider = "local-stub") => api.post(generationProject + "/generate", {
+    headers: { origin }, data: { revision: current.project.revision, stage, expectedProvider },
+  });
+  expect((await generate("questions")).status()).toBe(422);
+  await updateGeneration("brief", { goal: "Share books", confirmGoal: true });
+  expect((await generate("questions", "unknown")).status()).toBe(409);
+  await page.goto(origin + "/projects/" + generated.project.id + "/generate");
+  await expect(page.getByText(/Recipient: Local reading-list stub/)).toBeVisible();
+  await expect(page.locator("pre")).toContainText("Local reading list");
+  await expect(page.locator("pre")).not.toContainText("Generated books");
+  await page.getByRole("button", { name: "Generate draft" }).click();
+  await expect(page.getByRole("status")).toHaveText("Draft saved for review.");
+  current = await (await api.get(generationProject)).json();
+  expect(current.blueprint.questions[0]).toMatchObject({ state: "pending", answer: null });
+  expect((await generate("requirements")).status()).toBe(422);
+  await updateGeneration("answer", { id: current.blueprint.questions[0].id, state: "deferred", answer: null });
+  for (const stage of ["requirements", "architecture", "tasks"]) {
+    const response = await generate(stage);
+    expect(response.status()).toBe(200);
+    current = await response.json();
+    if (stage === "requirements") {
+      expect(current.blueprint.requirements[0].approved).toBeNull();
+      await updateGeneration("acceptRequirement", { id: current.blueprint.requirements[0].id });
+    }
+    if (stage === "architecture") {
+      expect(current.blueprint.architecture.approved).toBeNull();
+      await updateGeneration("approveArchitecture", { useDraft: true });
+    }
+  }
+  expect(current.blueprint.tasks[0]).toMatchObject({ approved: null, status: "todo", draft: {
+    requirementIds: [current.blueprint.requirements[0].id],
+  } });
+  expect((await generate("tasks")).status()).toBe(422);
   await page.getByText("Sign out").click();
   await expect(page.getByLabel("Email")).toBeVisible();
   expect((await api.get(endpoint)).status()).toBe(401);
+  expect((await generate("questions")).status()).toBe(401);
   await login("second@example.invalid");
+  expect((await generate("questions")).status()).toBe(404);
   expect((await (await api.get(endpoint)).json()).projects).toEqual([]);
   expect((await api.get(endpoint + "/" + id)).status()).toBe(404);
   expect((await api.patch(endpoint + "/" + id, { headers: { origin }, data: {} })).status()).toBe(404);
   expect((await previewDocument("AGENTS.md")).status()).toBe(404);
   expect((await downloadDocument(exportRequest(exports, "AGENTS.md"))).status()).toBe(404);
   expect((await confirmDocument(exportRequest(exports, "AGENTS.md"))).status()).toBe(404);
-  console.log("Workspace, requirement revision, exports, receipts and freshness passed");
+  console.log("Workspace, exports, receipts, freshness and all four stub stages passed");
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

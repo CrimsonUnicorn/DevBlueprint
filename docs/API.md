@@ -40,11 +40,11 @@ Return {error: {code, message, requestId, issues: [{path, message}]}} without ra
 
 Use stable codes such as STALE_REVISION, REVIEW_REQUIRED, INVALID_GRAPH and MODEL_REFUSAL to distinguish recovery paths. Show actionable text, preserve local input and offer sign-in, correction, reload or manual retry as appropriate. On ambiguous network failure fetch the snapshot before repeating a mutation. Never silently repeat a paid request.
 
-## Implemented through T10
+## Implemented through T12
 
 POST /api/session accepts email and password. DELETE /api/session accepts an empty JSON object. Both require the configured origin and return only a signedIn boolean on success. Server-only Supabase cookies are HttpOnly. Private project data is fetched through uncached handlers that verify identity with getUser on every request. Page shells contain no private data.
 
-GET and POST /projects and GET and PATCH /projects/{id} support project, blueprint, brief and answer operations. The temporary sampleQuestions action accepts an empty payload after goal confirmation and only for an empty question list. It never calls a provider. The current snapshot contains project and blueprint only. Export and generation metadata and subsequent actions above remain planned.
+GET and POST /projects and GET and PATCH /projects/{id} support project, blueprint, brief and answer operations. The temporary sampleQuestions action accepts an empty payload after goal confirmation and only for an empty question list. It never calls a provider. The current snapshot includes project, blueprint and nullable generationProvider metadata. Export metadata is available through the export manifest.
 
 Requirement review uses draft and discard with kind requirement, plus acceptRequirement. The sampleRequirements fixture requires a confirmed goal, no pending questions and an empty requirement list. It adds reading-list examples only. Rejecting an edit preserves the accepted version and ID. Only accepted IDs and behaviors enter architecture inputs.
 
@@ -55,3 +55,5 @@ Task review uses draft, discard and retire with kind task. Drafts can be incompl
 Accepting a changed requirement marks architecture and tasks for review while preserving approved content and manual status. Reconfirm the approved architecture first, then approve or reconfirm the task list. The task preview shows export blockers from the saved snapshot until all required reviews are current.
 
 The export manifest lists exact filenames, ZIP and their current digests. Preview returns plain Markdown plus revision, digest and any review blockers. Download checks ownership, the exact item, revision, digest and readiness before returning an attachment. Successful downloads include X-Export-Item, X-Export-Revision and X-Export-Digest. After the browser initiates a download, confirm-export validates the same revision, readiness and digest under a project row lock. A single-file confirmation writes only that file's receipt. ZIP confirmation writes all eight receipts together. Confirmation leaves the blueprint revision and project modification time intact. Repeating an identical confirmation retains the recorded receipt. The manifest and confirmation response report freshness by comparing rendered content with recorded receipts.
+
+POST /projects/{id}/generate implements all four stages with an opt-in local reading-list stub. Set DEVBLUEPRINT_GENERATION_STUB=1 only for local fixture work. The generation page displays the exact saved input and configured recipient. The handler checks project ownership, revision, recipient and stage prerequisites before reserving quota. The pilot and daily reservations commit together. Failed dispatches still count, and a project edit during generation prevents the draft from being saved. The stub uses fixture output and makes no external requests. Live provider terms, token limits and activation are gated by T13.
