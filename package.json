@@ -16,7 +16,8 @@
     "db:generate": "prisma generate",
     "postinstall": "prisma generate",
     "test:db": "bash tests/postgres.sh",
-    "test:browser": "bash tests/postgres.sh browser"
+    "test:browser": "bash tests/postgres.sh browser",
+    "demo:local": "npm run build && bash tests/postgres.sh demo"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

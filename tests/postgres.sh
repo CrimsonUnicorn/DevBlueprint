@@ -16,6 +16,10 @@ done
 docker exec "$container" pg_isready -h 127.0.0.1 -U postgres
 prisma migrate deploy
 prisma migrate status
+if [[ ${1:-} == demo ]]; then
+  node tests/local-demo.mjs
+  exit 0
+fi
 if [[ ${1:-} == browser ]]; then
   node tests/workspace.mjs
   exit 0

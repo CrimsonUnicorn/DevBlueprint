@@ -1,6 +1,6 @@
 # Product validation and demo
 
-All checks are planned. No product tests or participant sessions have run.
+Local fixture results are recorded below. Hosted acceptance, participant sessions and live demos remain pending.
 
 ## Acceptance scenarios
 
@@ -16,6 +16,18 @@ Use these fictional inputs for future checks against the [requirements](REQUIREM
 
 For every case, require full coverage of accepted requirements, an observable check per task and no lost edits. Also try blank input, a broken task link, an uncovered requirement, a failed save and interrupted generation. Confirm recovery without losing work. Repeat the core journey by keyboard and inspect the disclosure before generation.
 
+## Local fixture results
+
+The browser harness passed all five cases with disposable PostgreSQL, simulated authentication and the local generation stub. The cases compare the seven Markdown files across previews, individual download responses and ZIP entries. The reading-list journey also verifies the downloaded fallback from the browser. [S027](../evidence/SESSION_LOG.md#s027)
+
+| Scenario | Observed result |
+|---|---|
+| Shared reading list | Answered permissions, deferred ordering, corrected the requirement and task check, approved the work and verified the browser ZIP. |
+| Study planner | Missing and circular prerequisites blocked approval and export. Removing the cycle restored download and prerequisite order. |
+| Habit tracker | Done and To do persisted on reopen. Only PROGRESS.md changed, and its status remained self-reported. |
+| Recipe organizer | Switching from the habit tracker showed only the recipe project's content in the preview and archive. |
+| Club calendar | The updated cancellation rule required architecture and task review. The revised check appeared in the new archive, and completed progress persisted. |
+
 ## Additional checks
 - Deferred P1 · F12 · Choose different providers for two accounts and reopen each. Verify recipient disclosure before submission. Simulate an outage and ensure no content goes to the other provider.
 
@@ -25,7 +37,7 @@ For every case, require full coverage of accepted requirements, an observable ch
 
 ## Pilot
 
-Recruit five solo developers or students who use coding agents. Give each a fictional idea and ask them to approve an architecture and download a ZIP unaided. Time from idea entry through reviewed download, including generation and retries. Record assistance, errors, corrections and abandonment. Require at least four unaided completions. Track a median below five minutes across unaided completions as a stretch goal. Report failures separately.
+Recruit five eligible adults who use coding agents and meet the approved provider and pilot requirements. Give each a fictional idea and ask them to approve an architecture and download a ZIP unaided. Time from idea entry through reviewed download, including generation and retries. Record assistance, errors, corrections and abandonment. Require at least four unaided completions. Track a median below five minutes across unaided completions as a stretch goal. Report failures separately.
 
 Compare with each participant's usual process on a comparable idea, alternating which workflow comes first. Give a fresh agent only the extracted files and ask for the next eligible task, its governing rule and one acceptance check. Compare against the reviewed blueprint and record omissions or invented constraints. Use the findings to revisit scope before adding features.
 

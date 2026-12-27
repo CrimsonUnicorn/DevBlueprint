@@ -79,3 +79,11 @@ The local generation page shows the recipient and exact saved input for each of 
 ## T13 · eligibility review started
 
 The organizer's public materials did not confirm Gemini runtime permission. Google documents Gemini 3.1 Flash-Lite as a free-tier candidate with structured output. Participant eligibility, the intended project's free-tier access and active quotas remain unverified. Prepared a sanitized four-stage verification case in [PILOT.md](PILOT.md#sanitized-live-verification-case). See [S025](../evidence/SESSION_LOG.md#s025).
+
+## Local release preparation
+
+All five fictional acceptance scenarios passed with the local stub and disposable PostgreSQL. The browser additionally checked private project routes under missing and foreign sessions, keyboard activation of sign-in, generation and ZIP download, and oversized input rejection. Verified the extracted fallback handoff and recorded remaining deployment, pilot, demo and publication gates in the [release checklist](RELEASE.md). These results are local preparations for T15, T18 and T21. Live T13 and its dependent release milestones remain open. See [S027](../evidence/SESSION_LOG.md#s027).
+
+## Challenge submission preparation
+
+The [supplied challenge requirements](../evidence/prompts/028-build-challenge-requirements.md) establish a one-month window from the workshop day and allow a runnable release. The exact date and submission cutoff remain to be confirmed. Added a [runnable local demo](../README.md#runnable-local-demo) and [draft evidence pack](../evidence/CHALLENGE_PACK.md). Public repository visibility, final submission and verification of the hosted provider remain pending.

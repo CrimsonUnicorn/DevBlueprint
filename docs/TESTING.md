@@ -1,4 +1,6 @@
-# Proposed test strategy · no tests executed
+# Test strategy and release checks
+
+Local verification is recorded in the [session log](../evidence/SESSION_LOG.md). Hosted and participant checks remain release gates.
 
 Use Vitest for domain and route tests, disposable PostgreSQL for persistence and Playwright for a few end-to-end journeys. Stub identity and provider responses at the server boundary in automated tests. Keep live authentication and model smoke checks separate with test accounts, sanitized inputs and a spending limit.
 
@@ -24,6 +26,10 @@ Deferred P1 (F12) tests cover both provider fixtures, account isolation, stale s
 - Mock refusal, truncated output, wrong schema, valid shape with bad links, quota exhaustion, provider timeout and an edit during generation. Assert no unapproved overwrite or automatic paid retry.
 - Simulate HTML and Markdown injection, code fences and path-like titles. No executable preview, invented paths or secret disclosure. Review exported agent instructions manually for unwanted directives.
 - Run the [five product scenarios](VALIDATION.md), keyboard-only journey, save recovery, pilot and three uninterrupted demo runs. Record actual outcomes separately. Hold release on broken owner isolation, data loss, inconsistent exports or failed P0 checks.
+
+## Local release verification
+
+The production build, unit suite, disposable PostgreSQL suite and five fictional browser scenarios passed. The browser exercised keyboard sign-in, generation and ZIP download, plus session loss and another owner's project ID across private project routes. Live provider behavior, hosted authentication, a full keyboard-only rehearsal and release-candidate checks remain pending. [S027](../evidence/SESSION_LOG.md#s027)
 
 ## Pilot readiness checks
 

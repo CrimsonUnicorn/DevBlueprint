@@ -6,7 +6,7 @@ export type Generate = (stage: Stage, input: GenerationInput, signal: AbortSigna
 export const generateStub: Generate = async (stage, input) => {
   switch (stage) {
     case "questions":
-      return { kind: "output", data: ["Who can edit the reading list?"] };
+      return { kind: "output", data: ["Who can edit the reading list?", "How should books be ordered?"] };
     case "requirements":
       return { kind: "output", data: [{
         text: "Owners can add books to their reading list.", reason: "Build a personal collection.",

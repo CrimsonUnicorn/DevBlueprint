@@ -1,61 +1,16 @@
 // Run via npm run test:browser against disposable Postgres and local Auth fixtures.
-import { createServer } from "node:http";
-import { randomUUID, createHash } from "node:crypto";
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { unzipSync } from "fflate";
 import { chromium, expect } from "@playwright/test";
-import next from "next";
+import { startFixtureWorkspace } from "./fixture-workspace.mjs";
+import { verifyAdditionalScenarios } from "./acceptance-scenarios.mjs";
 
-if (!process.env.DATABASE_URL?.startsWith("postgresql://postgres:") ||
-    new URL(process.env.DATABASE_URL).hostname !== "127.0.0.1") {
-  throw new Error("Use the disposable database runner");
-}
-
-const password = randomUUID();
-const users = new Map();
-const auth = createServer(async (req, res) => {
-  const path = req.url.split("?")[0];
-  const token = req.headers.authorization?.split(" ")[1];
-  res.setHeader("Content-Type", "application/json");
-  if (path === "/auth/v1/token") {
-    let raw = "";
-    for await (const chunk of req) raw += chunk;
-    const input = JSON.parse(raw);
-    if (input.password === password) {
-      const user = { id: input.email, email: input.email, role: "authenticated" };
-      const access = randomUUID();
-      users.set(access, user);
-      return res.end(JSON.stringify({
-        user, access_token: access, refresh_token: randomUUID(), expires_in: 3600,
-        token_type: "bearer",
-      }));
-    }
-  }
-  if (path === "/auth/v1/user" && users.has(token)) return res.end(JSON.stringify(users.get(token)));
-  if (path === "/auth/v1/logout") {
-    users.delete(token);
-    res.writeHead(204);
-    return res.end();
-  }
-  res.writeHead(401);
-  res.end(JSON.stringify({ message: "Invalid session" }));
-});
-
-async function listen(server) {
-  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
-  return "http://127.0.0.1:" + server.address().port;
-}
-
-const app = next({ dev: false });
-const server = createServer(app.getRequestHandler());
+let workspace;
 let browser;
 try {
-  process.env.SUPABASE_URL = await listen(auth);
-  process.env.SUPABASE_PUBLISHABLE_KEY = randomUUID();
-  const origin = await listen(server);
-  process.env.APP_ORIGIN = origin;
-  process.env.DEVBLUEPRINT_GENERATION_STUB = "1";
-  await app.prepare();
+  workspace = await startFixtureWorkspace();
+  const { origin, password } = workspace;
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   const context = await browser.newContext();
   const page = await context.newPage();
@@ -65,10 +20,21 @@ try {
   const post = (data, source = origin) => api.post(endpoint, { data, headers: { origin: source } });
   expect((await api.get(endpoint)).status()).toBe(401);
   await page.goto(origin + "/projects");
+  async function tabTo(locator) {
+    for (let attempt = 0; attempt < 16; attempt++) {
+      await page.keyboard.press("Tab");
+      if (await locator.evaluate(element => element === document.activeElement)) return;
+    }
+    await expect(locator).toBeFocused();
+  }
+
   const login = async email => {
-    await page.getByLabel("Email").fill(email);
-    await page.getByLabel("Password").fill(password);
-    await page.getByRole("button", { name: "Sign in" }).click();
+    await tabTo(page.getByLabel("Email"));
+    await page.keyboard.insertText(email);
+    await tabTo(page.getByLabel("Password"));
+    await page.keyboard.insertText(password);
+    await tabTo(page.getByRole("button", { name: "Sign in" }));
+    await page.keyboard.press("Enter");
     await expect(page.getByText("Your projects")).toBeVisible();
   };
   await login("first@example.invalid");
@@ -429,7 +395,9 @@ try {
   await expect(page.getByText("Outdated", { exact: true })).toHaveCount(1);
 
 
-  const generated = await (await post({ name: "Generated books", idea: "Local reading list" })).json();
+  const fixtureIdea = "Create a shared reading list. The owner can edit it, and guests can view it.";
+  const fixtureGoal = "Share a reading list with owner-only editing.";
+  const generated = await (await post({ name: "Generated books", idea: fixtureIdea })).json();
   const generationProject = endpoint + "/" + generated.project.id;
   let current = generated;
   async function updateGeneration(action, payload) {
@@ -443,28 +411,49 @@ try {
     headers: { origin }, data: { revision: current.project.revision, stage, expectedProvider },
   });
   expect((await generate("questions")).status()).toBe(422);
-  await updateGeneration("brief", { goal: "Share books", confirmGoal: true });
+  await updateGeneration("brief", { goal: fixtureGoal, confirmGoal: true });
   expect((await generate("questions", "unknown")).status()).toBe(409);
   await page.goto(origin + "/projects/" + generated.project.id + "/generate");
   await expect(page.getByText(/Recipient: Local reading-list stub/)).toBeVisible();
-  await expect(page.locator("pre")).toContainText("Local reading list");
-  await expect(page.locator("pre")).not.toContainText("Generated books");
-  await page.getByRole("button", { name: "Generate draft" }).click();
+  await expect(page.locator("pre")).toContainText(fixtureIdea);
+  expect(JSON.parse(await page.locator("pre").textContent())).toEqual({ idea: fixtureIdea, goal: fixtureGoal });
+  await tabTo(page.getByRole("button", { name: "Generate draft" }));
+  await page.keyboard.press("Enter");
   await expect(page.getByRole("status")).toHaveText("Draft saved for review.");
   current = await (await api.get(generationProject)).json();
   expect(current.blueprint.questions[0]).toMatchObject({ state: "pending", answer: null });
   expect((await generate("requirements")).status()).toBe(422);
-  await updateGeneration("answer", { id: current.blueprint.questions[0].id, state: "deferred", answer: null });
+  await updateGeneration("answer", {
+    id: current.blueprint.questions[0].id, state: "answered", answer: "Only the owner can edit; guests can view.",
+  });
+  await updateGeneration("answer", { id: current.blueprint.questions[1].id, state: "deferred", answer: null });
+  await page.reload();
+  await page.getByLabel("Stage").selectOption("requirements");
+  await expect(page.locator("pre")).toContainText("Only the owner can edit");
+  expect(JSON.parse(await page.locator("pre").textContent())).toEqual({
+    idea: fixtureIdea, goal: fixtureGoal,
+    answers: [{ question: current.blueprint.questions[0].text, answer: "Only the owner can edit; guests can view." }],
+  });
   for (const stage of ["requirements", "architecture", "tasks"]) {
     const response = await generate(stage);
     expect(response.status()).toBe(200);
     current = await response.json();
     if (stage === "requirements") {
       expect(current.blueprint.requirements[0].approved).toBeNull();
-      await updateGeneration("acceptRequirement", { id: current.blueprint.requirements[0].id });
+      const requirementId = current.blueprint.requirements[0].id;
+      await updateGeneration("draft", { kind: "requirement", id: requirementId, value: {
+        text: "Only the owner can edit the reading list. Guests can view it.",
+        reason: "Let readers see the list while protecting the owner's choices.",
+      } });
+      await updateGeneration("acceptRequirement", { id: requirementId });
     }
     if (stage === "architecture") {
       expect(current.blueprint.architecture.approved).toBeNull();
+      const proposal = current.blueprint.architecture.draft;
+      await updateGeneration("draft", { kind: "architecture", id: null, value: {
+        ...proposal,
+        modules: [{ name: "Reading list", responsibility: "Show the saved list and check ownership before saving an edit." }],
+      } });
       await updateGeneration("approveArchitecture", { useDraft: true });
     }
   }
@@ -472,26 +461,73 @@ try {
     requirementIds: [current.blueprint.requirements[0].id],
   } });
   expect((await generate("tasks")).status()).toBe(422);
+  const beforeFixtureApproval = await (await api.get(generationProject + "/exports")).json();
+  expect(beforeFixtureApproval.blockers).toContainEqual({ stage: "tasks", message: "Approve the task list." });
+  const proposedTask = current.blueprint.tasks[0];
+  await updateGeneration("draft", { kind: "task", id: proposedTask.id, value: {
+    ...proposedTask.draft,
+    title: "Enforce owner-only reading list edits",
+    checks: ["Save a book as the owner. Reopen as a guest and verify the book is visible and an edit is rejected."],
+  } });
+  await updateGeneration("approveTasks", {});
+  expect(current.blueprint.tasks[0]).toMatchObject({ draft: null, status: "todo", approved: {
+    requirementIds: [current.blueprint.requirements[0].id],
+  } });
+  const fixtureRoot = origin + "/projects/" + generated.project.id;
+  await page.goto(fixtureRoot + "/exports");
+  await page.getByLabel("Document").selectOption("TASKS.md");
+  await expect(page.locator("pre")).toContainText(current.blueprint.tasks[0].id);
+  await expect(page.locator("pre")).toContainText(current.blueprint.requirements[0].id);
+  const generatedZipEvent = page.waitForEvent("download");
+  await tabTo(page.getByRole("button", { name: "Download ZIP" }));
+  await page.keyboard.press("Enter");
+  const generatedZip = await generatedZipEvent;
+  expect(generatedZip.suggestedFilename()).toBe("DevBlueprint.zip");
+  const fixtureFiles = unzipSync(await readFile(await generatedZip.path()));
+  expect(Object.keys(fixtureFiles)).toEqual(expectedFiles);
+  const fixtureRequirements = Buffer.from(fixtureFiles["PRD.md"]).toString();
+  expect(fixtureRequirements).toContain(fixtureGoal);
+  expect(fixtureRequirements).toContain("How should books be ordered?");
+  expect(fixtureRequirements).toContain("Guests can view it.");
+  expect(Buffer.from(fixtureFiles["TASKS.md"]).toString()).toContain("an edit is rejected.");
+  expect(Buffer.from(fixtureFiles["TASKS.md"]).toString()).toBe(await page.locator("pre").textContent());
+  await expect(page.getByRole("status")).toHaveText("Download started and export recorded.");
+
+  const configuredFallback = process.env.DEVBLUEPRINT_DEMO_ZIP;
+  if (configuredFallback) await generatedZip.saveAs(configuredFallback);
+  await verifyAdditionalScenarios(page, origin);
+  const privateReads = ["", "/exports", "/preview?item=AGENTS.md"];
+  const privateWrites = [
+    { method: "patch", path: "", data: { revision: 1, action: "brief", payload: { name: "Changed" } } },
+    { method: "post", path: "/generate", data: { revision: 1, stage: "questions", expectedProvider: "local-stub" } },
+    ...["/download", "/confirm-export"].map(path => ({ method: "post", path, data: exportRequest(exports, "AGENTS.md") })),
+  ];
+  async function verifyPrivateProject(expected) {
+    for (const path of privateReads) {
+      const response = await api.get(projectApi + path);
+      expect(response.status()).toBe(expected);
+      expect(response.headers()["cache-control"]).toBe("private, no-store");
+    }
+    for (const { method, path, data } of privateWrites) {
+      const response = await api[method](projectApi + path, { headers: { origin }, data });
+      expect(response.status()).toBe(expected);
+      expect(response.headers()["cache-control"]).toBe("private, no-store");
+    }
+  }
+  expect((await post({ name: "Oversized", idea: "x".repeat(256 * 1024) })).status()).toBe(413);
   await page.getByText("Sign out").click();
   await expect(page.getByLabel("Email")).toBeVisible();
   expect((await api.get(endpoint)).status()).toBe(401);
-  expect((await generate("questions")).status()).toBe(401);
+  await verifyPrivateProject(401);
   await login("second@example.invalid");
-  expect((await generate("questions")).status()).toBe(404);
   expect((await (await api.get(endpoint)).json()).projects).toEqual([]);
-  expect((await api.get(endpoint + "/" + id)).status()).toBe(404);
-  expect((await api.patch(endpoint + "/" + id, { headers: { origin }, data: {} })).status()).toBe(404);
-  expect((await previewDocument("AGENTS.md")).status()).toBe(404);
-  expect((await downloadDocument(exportRequest(exports, "AGENTS.md"))).status()).toBe(404);
-  expect((await confirmDocument(exportRequest(exports, "AGENTS.md"))).status()).toBe(404);
-  console.log("Workspace, exports, receipts, freshness and all four stub stages passed");
+  await verifyPrivateProject(404);
+  console.log("Workspace, exports, receipts, freshness and the stub generation-to-ZIP rehearsal passed");
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
 } finally {
   await browser?.close();
-  server.close();
-  auth.close();
-  await app.close();
+  await workspace?.close();
   process.exit(process.exitCode ?? 0);
 }

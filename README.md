@@ -1,12 +1,12 @@
 # DevBlueprint
 
-**IMPLEMENT · Phase 4** — Private projects and brief editing are available with configured services. Clarification uses sample questions. AI generation and exports are still planned.
+**IMPLEMENT · Phase 4** — Review requirements, architecture and tasks, then download seven Markdown files or a ZIP. The local demo uses fixture authentication and generation. Hosted provider verification remains pending.
 
 DevBlueprint aims to turn raw ideas and, eventually, existing codebases into engineering blueprints that developers can review and reuse across AI coding sessions.
 
 When requirements live in chat, developers may need to repeat decisions, reconcile stale notes and check whether completed work meets the original goal.
 
-The approved MVP would use one hosted AI provider to clarify requirements, suggest an editable high-level architecture and connect tasks to accepted requirements. Developers could preview seven Markdown documents, download them individually or together as a ZIP, and see when exports need refreshing.
+Developers clarify requirements, edit and approve a high-level architecture, and link tasks to accepted requirements and checks. Previews, individual downloads and ZIP exports use the same approved snapshot. The workspace tracks when each export needs refreshing. The approved MVP requires one eligible hosted AI provider.
 
 The primary audience is solo developers using coding agents, including students building complex projects. Professional engineers and small teams are potential later audiences.
 
@@ -20,6 +20,23 @@ The primary audience is solo developers using coding agents, including students 
 - [Problem and personas](docs/PROBLEM.md) and [research](docs/RESEARCH.md)
 - [Approved scope](docs/SCOPE.md), [decisions](docs/DECISIONS.md) and [progress](docs/PROGRESS.md)
 - [Agent instructions](AGENTS.md) and [Codex evidence](evidence/README.md)
+
+## Runnable local demo
+
+Requirements are Node.js 24, npm, Bash and a running Docker engine. Start from a checkout of the repository and run:
+
+```bash
+npm ci
+npm run demo:local
+```
+
+Open the loopback URL printed by the command and sign in with the demo email and temporary password shown in your terminal. The command builds the app, starts a disposable PostgreSQL 17 database, and uses local authentication and generation fixtures. It requires no Supabase or AI provider account. Stop it with Ctrl-C to discard the demo data.
+
+1. Create a project with the idea “Create a shared reading list. The owner can edit it, and guests can view it.” Confirm the goal.
+2. Open **Generate drafts** to view the exact saved inputs and generate fixture drafts. Use the editor links to answer or defer questions, accept requirements, approve architecture and approve tasks.
+3. Open **View exports**, preview a document and download the Markdown files or ZIP.
+
+See the [challenge evidence pack](evidence/CHALLENGE_PACK.md), [verified fictional scenarios](docs/VALIDATION.md#local-fixture-results) and [sanitized reading-list ZIP](evidence/demo/reading-list.zip).
 
 ## Local development
 
