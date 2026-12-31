@@ -182,3 +182,11 @@
 ## S045 · Commit current work
 
 - [Request](prompts/045-commit-current-work.md), [commit verification](SESSION_LOG.md#s045), and [model record](MODEL_SELECTION.md#s045)
+
+## S046 · Account-free workflow proposal
+
+- [Request](prompts/046-account-free-plan.md), [tracker](../new_docs/progress.md), [session](SESSION_LOG.md#s046), and [model record](MODEL_SELECTION.md#s046)
+
+## S047 · Commit the new planning documents
+
+- [Request](prompts/047-commit-new-docs.md), [session](SESSION_LOG.md#s047), and [model record](MODEL_SELECTION.md#s047)

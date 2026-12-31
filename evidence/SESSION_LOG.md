@@ -460,3 +460,19 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Scope — Account access and judge demo improvements, plus the documentation, audit, evidence and AGENTS.md updates. Hosted verification and approval gates remain open.
 - Application commit — `601ab30` records all pending application and test changes.
 - Model and effort — See [selection record](MODEL_SELECTION.md#s045).
+
+## S046
+
+- Date and stage — 2026-12-31 · IMPLEMENT, planning documentation.
+- Request — [Document the account-free workflow](prompts/046-account-free-plan.md).
+- Work — Added the [specification](../new_docs/spec.md), [architecture proposal](../new_docs/architecture.md), [implementation plan](../new_docs/plan_implementation.md) and [progress tracker](../new_docs/progress.md). Recorded browser persistence, context intake, edit boundaries and guest AI policy as proposed defaults.
+- Model and effort — See [selection record](MODEL_SELECTION.md#s046).
+- Verification — A Python check verified 33 relative links, N0–N8 dependencies and tracker entries, A1–A8 coverage and the 30-day estimate. `git diff --check` passed. Documentation only. Product implementation and live checks remain pending.
+
+## S047
+
+- Date and stage — 2026-12-31 · IMPLEMENT, documentation commit.
+- Authorization — [User requested a commit for the new documents](prompts/047-commit-new-docs.md).
+- Scope — Four account-free planning documents and their evidence records. The proposed defaults and rollout remain open for review.
+- Verification — Checked 40 local links and heading anchors, scanned all nine files for common credential formats, and passed the whitespace check. Documentation only.
+- Model and effort — See [selection record](MODEL_SELECTION.md#s047).

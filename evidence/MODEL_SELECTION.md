@@ -161,3 +161,11 @@ Use the observed per-turn and per-response fields in the [evidence export](pack/
 ## S045
 
 2026-12-31 · IMPLEMENT, review and local commits. Session instructions identify Codex based on GPT-6. Exact runtime model, reasoning effort and selection rationale remain unconfirmed.
+
+## S046
+
+2026-12-31 · IMPLEMENT, planning documentation. Session instructions identify GPT-6.3-Astra. Reasoning effort and selection rationale remain unconfirmed.
+
+## S047
+
+2026-12-31 · IMPLEMENT, documentation commit. Session instructions identify GPT-6.2-Sol. Reasoning effort and selection rationale remain unconfirmed.
