@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { request, useResource } from "../../../client";
+import ResourceFeedback from "../../../resource-feedback";
 import type { Blueprint } from "@/modules/blueprint/schema";
 import { requirementInputs, type Change } from "@/modules/blueprint/brief";
 
@@ -14,8 +15,8 @@ export default function BriefPage() {
 }
 
 function LoadBrief({ url }: { url: string }) {
-  const { data, error } = useResource<Snapshot>(url);
-  if (!data) return <p role="status">{error || "Loading brief…"}</p>;
+  const { data, error, retry } = useResource<Snapshot>(url);
+  if (!data) return <ResourceFeedback loading="Loading brief…" error={error} retry={retry} />;
   return <Editor initial={data} url={url} />;
 }
 
@@ -78,9 +79,15 @@ function Editor({ initial, url }: { initial: Snapshot; url: string }) {
         </button>
       </fieldset>
       <h2 className="text-2xl font-semibold">Clarifying questions</h2>
-      <p>These are sample questions. No content is sent to an AI provider.</p>
-      {!blueprint.questions.length && <button className="primary" disabled={busy || changed || !blueprint.goalConfirmed}
-        onClick={() => save({ action: "sampleQuestions", revision, payload: {} })}>Add sample questions</button>}
+      {blueprint.questions.length ? (
+        <p>Answer each question or defer it to leave it open.</p>
+      ) : (
+        <div className="space-y-3">
+          <p>No questions yet. You can add sample questions without sending project content to an AI provider.</p>
+          <button className="primary" disabled={busy || changed || !blueprint.goalConfirmed}
+            onClick={() => save({ action: "sampleQuestions", revision, payload: {} })}>Add sample questions</button>
+        </div>
+      )}
       {blueprint.questions.map(q => {
         const answer = answers[q.id] ?? q.answer ?? "";
         return (
@@ -100,7 +107,7 @@ function Editor({ initial, url }: { initial: Snapshot; url: string }) {
         );
       })}
       <details className="panel">
-        <summary className="cursor-pointer font-semibold">Saved inputs for future requirements generation</summary>
+        <summary className="cursor-pointer font-semibold">Saved inputs for requirements generation</summary>
         <pre className="mt-4 text-sm whitespace-pre-wrap wrap-anywhere">{JSON.stringify(requirementInputs(blueprint), null, 2)}</pre>
       </details>
       {blueprint.goalConfirmed && (

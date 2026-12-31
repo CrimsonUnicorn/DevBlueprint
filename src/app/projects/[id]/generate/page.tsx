@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { request, useResource } from "../../../client";
+import ResourceFeedback from "../../../resource-feedback";
 import { generationInput, generationStages, type Stage } from "@/modules/generation/stages";
 import { connectorRequest, modelStorage, pairingStorage, type Connection } from "@/modules/generation/connections";
 import type { Blueprint } from "@/modules/blueprint/schema";
@@ -22,8 +24,8 @@ export default function GeneratePage() {
 }
 
 function Load({ projectUrl }: { projectUrl: string }) {
-  const { data, error } = useResource<Snapshot>(`/api${projectUrl}`);
-  if (!data) return <p role="status">{error || "Loading saved inputs…"}</p>;
+  const { data, error, retry } = useResource<Snapshot>(`/api${projectUrl}`);
+  if (!data) return <ResourceFeedback loading="Loading saved inputs…" error={error} retry={retry} />;
   return <Generation initial={data} projectUrl={projectUrl} />;
 }
 
@@ -112,7 +114,7 @@ function Generation({ initial, projectUrl }: { initial: Snapshot; projectUrl: st
               </option>)}
             </select>
           </label>
-          <a className="secondary" href="/projects/settings/connections">Connect AI</a>
+          <Link className="secondary" href="/projects/settings/connections">Connect AI</Link>
         </div>}
         {personal ? <p>Recipient: {personal.connection.provider} ({personal.model}). The saved inputs below go to this provider using your own key and quota.</p>
           : generationProvider ? <p>Recipient: {generationProvider.label}. {generationProvider.id === "local-stub"

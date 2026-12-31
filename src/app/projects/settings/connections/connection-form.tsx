@@ -2,8 +2,16 @@
 
 import { useState } from "react";
 import { connectorRequest, connectorUrl, modelStorage, pairingStorage, type Connection } from "@/modules/generation/connections";
+import { useResource } from "../../../client";
+import ResourceFeedback from "../../../resource-feedback";
 
-export default function ConnectionsPage() {
+export default function ConnectionsPage({ enabled }: { enabled: boolean }) {
+  const { data, error, retry } = useResource<{ signedIn: true }>("/api/session");
+  if (!data) return <ResourceFeedback loading="Opening connections…" error={error} retry={retry} />;
+  return enabled ? <ConnectionForm /> : <p>Personal AI connections are disabled.</p>;
+}
+
+function ConnectionForm() {
   const [code, setCode] = useState("");
   const [connections, setConnections] = useState<Connection[]>([]);
   const [message, setMessage] = useState("");

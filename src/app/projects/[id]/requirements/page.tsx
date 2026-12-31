@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { request, useResource } from "../../../client";
+import ResourceFeedback from "../../../resource-feedback";
 import { architectureInputs, type RequirementChange } from "@/modules/blueprint/requirements";
 import type { Blueprint } from "@/modules/blueprint/schema";
 
@@ -16,8 +17,8 @@ export default function RequirementsPage() {
 }
 
 function LoadRequirements({ url }: { url: string }) {
-  const { data, error } = useResource<Snapshot>(url);
-  if (!data) return <p role="status">{error || "Loading requirements…"}</p>;
+  const { data, error, retry } = useResource<Snapshot>(url);
+  if (!data) return <ResourceFeedback loading="Loading requirements…" error={error} retry={retry} />;
   return <Editor initial={data} url={url} />;
 }
 

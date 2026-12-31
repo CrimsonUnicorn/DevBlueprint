@@ -14,10 +14,14 @@ export default function Home() {
         A project plan your coding agent can follow.
       </h1>
       <p className="mt-6 max-w-xl text-lg leading-8 text-slate-700">
-        DevBlueprint is under development. The workspace will connect requirements,
-        architecture decisions and tasks in one reviewable blueprint.
+        Turn a project idea into reviewed requirements, architecture and tasks.
+        Export seven Markdown files to hand off to your next coding session.
       </p>
-      <Link className="primary mt-8 self-start" href="/projects">Open workspace →</Link>
+      <div className="mt-8 flex flex-wrap items-center gap-4">
+        <Link className="primary" href="/projects">Open workspace →</Link>
+        <a className="secondary" href="/demo/reading-list.zip">Download example blueprint (ZIP)</a>
+      </div>
+      <p className="mt-4 text-sm text-slate-700">The workspace requires an account. You can download the example without signing in.</p>
     </main>
   );
 }

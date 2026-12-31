@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { request, useResource } from "../../../client";
+import ResourceFeedback from "../../../resource-feedback";
 import {
   documentNames, type DocumentName, type ExportConfirmation, type ExportItem,
   type ExportStatus, type ExportTarget,
@@ -30,7 +31,7 @@ export default function ExportsPage() {
 function Exports({ id }: { id: string }) {
   const projectUrl = `/projects/${encodeURIComponent(id)}`;
   const api = `/api${projectUrl}`;
-  const { data: manifest, error } = useResource<Manifest>(`${api}/exports`);
+  const { data: manifest, error, retry } = useResource<Manifest>(`${api}/exports`);
   const [selected, setSelected] = useState<DocumentName>("AGENTS.md");
   const [preview, setPreview] = useState<Preview>();
   const [previewError, setPreviewError] = useState("");
@@ -49,7 +50,7 @@ function Exports({ id }: { id: string }) {
     return () => { active = false; };
   }, [api, selected]);
 
-  if (!manifest) return <p role="status">{error || "Loading exports…"}</p>;
+  if (!manifest) return <ResourceFeedback loading="Loading exports…" error={error} retry={retry} />;
 
   const visible = preview?.item === selected ? preview : undefined;
   const items = confirmed ?? manifest.items;

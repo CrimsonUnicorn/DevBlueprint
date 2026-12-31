@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { request, useResource } from "../../../client";
+import ResourceFeedback from "../../../resource-feedback";
 import type { Architecture, ArchitectureChange } from "@/modules/blueprint/architecture";
 import type { Blueprint } from "@/modules/blueprint/schema";
 import { architectureInputs } from "@/modules/blueprint/requirements";
@@ -53,8 +54,8 @@ export default function ArchitecturePage() {
 }
 
 function LoadArchitecture({ url }: { url: string }) {
-  const { data, error } = useResource<Snapshot>(url);
-  if (!data) return <p role="status">{error || "Loading architecture…"}</p>;
+  const { data, error, retry } = useResource<Snapshot>(url);
+  if (!data) return <ResourceFeedback loading="Loading architecture…" error={error} retry={retry} />;
   return <Editor initial={data} url={url} />;
 }
 
@@ -105,7 +106,7 @@ function Editor({ initial, url }: { initial: Snapshot; url: string }) {
         </p>
         <details className="panel">
           <summary>Accepted requirements</summary>
-          <ul className="mt-3 list-disc pl-5">
+          <ul className="mt-3 list-disc pl-5 wrap-anywhere">
             {inputs.map(({ id, text }) => <li key={id}>{text}</li>)}
           </ul>
         </details>

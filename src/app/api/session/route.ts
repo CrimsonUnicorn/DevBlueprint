@@ -2,6 +2,15 @@ import { z } from "zod";
 import { handle, json, failure } from "@/server/http";
 import { session } from "@/server/session";
 
+export function GET(request: Request) {
+  return handle(request, async () => {
+    const auth = await session();
+    const { data, error } = await auth.getUser();
+    if (error || !data.user) return failure(401, "SESSION", "Sign in to continue.");
+    return json({ signedIn: true });
+  });
+}
+
 export function POST(request: Request) {
   return handle(request, async body => {
     const auth = await session();

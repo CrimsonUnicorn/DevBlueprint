@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { request, useResource } from "../../../client";
+import ResourceFeedback from "../../../resource-feedback";
 import { architectureInputs } from "@/modules/blueprint/requirements";
 import type { Blueprint } from "@/modules/blueprint/schema";
 import {
@@ -52,8 +53,8 @@ export default function TasksPage() {
 }
 
 function LoadTasks({ url }: { url: string }) {
-  const { data, error } = useResource<Snapshot>(url);
-  if (!data) return <p role="status">{error || "Loading tasks…"}</p>;
+  const { data, error, retry } = useResource<Snapshot>(url);
+  if (!data) return <ResourceFeedback loading="Loading tasks…" error={error} retry={retry} />;
   return <TaskEditor initial={data} url={url} />;
 }
 

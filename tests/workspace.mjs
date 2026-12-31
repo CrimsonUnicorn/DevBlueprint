@@ -19,6 +19,15 @@ try {
   const endpoint = origin + "/api/projects";
   const post = (data, source = origin) => api.post(endpoint, { data, headers: { origin: source } });
   expect((await api.get(endpoint)).status()).toBe(401);
+  expect((await api.get(origin + "/api/session")).status()).toBe(401);
+  const sampleZip = await api.get(origin + "/demo/reading-list.zip");
+  expect(sampleZip.status()).toBe(200);
+  expect(sampleZip.headers()["content-type"]).toBe("application/zip");
+  expect(await sampleZip.body()).toEqual(await readFile("evidence/demo/reading-list.zip"));
+  const connectionsUrl = "/projects/settings/connections";
+  await page.goto(origin + connectionsUrl);
+  await page.waitForURL(url => url.pathname === "/sign-in" && url.searchParams.get("next") === connectionsUrl);
+  await expect(page.getByText("Personal AI connections are disabled.")).toHaveCount(0);
   await page.goto(origin + "/projects");
   async function tabTo(locator) {
     for (let attempt = 0; attempt < 16; attempt++) {
@@ -28,14 +37,15 @@ try {
     await expect(locator).toBeFocused();
   }
 
-  const login = async email => {
+  const login = async (email, destination = "/projects") => {
     await tabTo(page.getByLabel("Email"));
     await page.keyboard.insertText(email);
     await tabTo(page.getByLabel("Password"));
     await page.keyboard.insertText(password);
     await tabTo(page.getByRole("button", { name: "Sign in" }));
     await page.keyboard.press("Enter");
-    await expect(page.getByText("Your projects")).toBeVisible();
+    await page.waitForURL(origin + destination);
+    if (destination === "/projects") await expect(page.getByText("Your projects")).toBeVisible();
   };
   await login("first@example.invalid");
   expect((await post({ name: "Test", idea: " " })).status()).toBe(422);
@@ -47,12 +57,18 @@ try {
   const save = page.getByText("Save and confirm goal");
   await expect(save).toBeVisible();
   const id = page.url().split("/").at(-2);
+  const brief = "/projects/" + id + "/brief";
+  const root = await api.get(origin + "/projects/" + id, { maxRedirects: 0 });
+  expect(root.status()).toBe(307);
+  expect(new URL(root.headers().location, origin).pathname).toBe(brief);
+  expect((await api.get(origin + "/api/session")).status()).toBe(200);
   const stale = await page.context().newPage();
   await stale.goto(page.url());
   await stale.getByLabel("Project name").fill("Local edit");
   await page.getByLabel("Project goal").fill("Share a reading list");
   await save.click();
-  await page.getByText("Add sample questions").click();
+  await expect(page.getByText(/add sample questions without sending project content/)).toBeVisible();
+  await page.getByRole("button", { name: "Add sample questions" }).click();
   const first = page.getByLabel(/Who will/);
   await first.fill("Owners edit");
   await page.getByText("Save answer").first().click();
@@ -422,12 +438,16 @@ try {
   await expect(page.getByRole("status")).toHaveText("Draft saved for review.");
   current = await (await api.get(generationProject)).json();
   expect(current.blueprint.questions[0]).toMatchObject({ state: "pending", answer: null });
+  await page.getByRole("link", { name: "Open brief editor" }).click();
+  await expect(page.getByLabel(current.blueprint.questions[0].text, { exact: true })).toBeVisible();
+  await expect(page.getByText("Answer each question or defer it to leave it open.")).toBeVisible();
+  await expect(page.getByText(/sample questions/i)).toHaveCount(0);
   expect((await generate("requirements")).status()).toBe(422);
   await updateGeneration("answer", {
     id: current.blueprint.questions[0].id, state: "answered", answer: "Only the owner can edit; guests can view.",
   });
   await updateGeneration("answer", { id: current.blueprint.questions[1].id, state: "deferred", answer: null });
-  await page.reload();
+  await page.goto(origin + "/projects/" + generated.project.id + "/generate");
   await page.getByLabel("Stage").selectOption("requirements");
   await expect(page.locator("pre")).toContainText("Only the owner can edit");
   expect(JSON.parse(await page.locator("pre").textContent())).toEqual({
@@ -519,6 +539,13 @@ try {
   await expect(page.getByLabel("Email")).toBeVisible();
   expect((await api.get(endpoint)).status()).toBe(401);
   await verifyPrivateProject(401);
+  await page.goto(origin + "/projects/" + id);
+  await page.waitForURL(url => url.pathname === "/sign-in" && url.searchParams.get("next") === brief);
+  await login("first@example.invalid", brief);
+  await expect(page.getByLabel("Project name")).toHaveValue("Books");
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await page.waitForURL(origin + "/sign-in");
+  await page.goto(origin + "/sign-in?next=" + encodeURIComponent("//outside.example.invalid"));
   await login("second@example.invalid");
   expect((await (await api.get(endpoint)).json()).projects).toEqual([]);
   await verifyPrivateProject(404);

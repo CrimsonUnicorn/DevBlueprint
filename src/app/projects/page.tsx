@@ -2,14 +2,15 @@
 
 import { useState } from "react";
 import { request, useResource } from "../client";
+import ResourceFeedback from "../resource-feedback";
 
 type Summary = { id: string; name: string; updatedAt: string };
 
 export default function Projects() {
-  const { data, error } = useResource<{ projects: Summary[] }>("/api/projects");
+  const { data, error, retry } = useResource<{ projects: Summary[] }>("/api/projects");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  if (!data) return <p role="status">{error || "Opening workspace…"}</p>;
+  if (!data) return <ResourceFeedback loading="Opening workspace…" error={error} retry={retry} />;
   return (
     <div className="grid gap-8 md:grid-cols-2">
       <section className="space-y-4">
