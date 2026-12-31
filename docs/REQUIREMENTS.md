@@ -12,11 +12,13 @@ A solo developer should be able to give a fresh coding session a reviewed set of
 
 | ID | User action | Observable pass condition |
 |---|---|---|
-| F1 | Create and reopen a project | Blank ideas are rejected. A saved project retains its idea, answers, drafts, accepted content and statuses after reopening. Switching projects shows only the selected project's content. |
+| F1 | Create and reopen a project | Blank ideas are rejected. A saved project retains its idea, answers, drafts, accepted content and statuses after reopening. Switching projects shows only the selected project's content. Reopening a private project after sign-out requires signing in again. See [account access acceptance](#account-access-acceptance). |
 | F2 | Clarify the idea | Questions address missing decisions. Users can answer or defer each one. Deferred items remain open questions and never become accepted rules automatically. |
 | F3 | Review requirements | Each draft has an identifier and a concrete behavior. Users can edit, reject or accept it. Use only accepted requirements and approved architecture for task generation. Require at least one accepted requirement. |
 | F4 | Review tasks | Users can edit and approve tasks, each with a requirement link, observable acceptance check and optional prerequisites. Missing references, circular dependencies and uncovered requirements are identified before export. |
 | F5 | Record progress | Users can change a task between To do, In progress and Done, including reopening it. Done is labeled as self-reported. No status implies tests passed. |
+
+**Open F1 decision.** Owner-facing deletion or archiving of an individual project is pending human approval. The [pilot withdrawal procedure](PILOT.md#access-and-data-handling) covers administrative cleanup.
 
 ## Quality requirements
 
@@ -46,7 +48,15 @@ A solo developer should be able to give a fresh coding session a reviewed set of
 
 ## P0 generation across F2, F3, F8 and F4
 
-One hosted provider must complete all four stages. Disclose the recipient before sending. No personal keys, provider selector or automatic failover. If unavailable, preserve saved work and allow manual editing and exports.
+The app-managed P0 workflow uses Gemini for all four stages and discloses the recipient before sending. When generation is unavailable, preserve saved work and allow manual editing and exports. [Temporary personal connections](CONNECTIONS.md#optional-personal-connections) are a separately approved, opt-in workflow. Both paths require an explicit provider choice before any retry through a different provider.
+
+## Account access acceptance
+
+- Enable self-service registration when the deployment allows it. Users can confirm their email or request a replacement confirmation, then sign in. Show a clear message when registration is closed.
+- Open an invalid or expired confirmation link while signed out. Show an error, keep the visitor signed out and offer an action to request a new confirmation email.
+- Accept a forgotten-password request without revealing whether the address belongs to an account. A valid email link allows the user to set a matching new password. An invalid or expired link offers a replacement request. A regular sign-in session alone cannot reset a password through this flow.
+- Sign out from a private project. Verify that the browser returns to `/sign-in` and that the current browser session can no longer access private data. Revisit the project URL in the same browser and verify that it returns to sign-in. A project API request from that browser returns HTTP 401.
+- Keep the account forms keyboard operable and show validation, request progress and success in text.
 
 ## P1 acceptance · outside MVP
 

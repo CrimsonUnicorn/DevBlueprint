@@ -1,6 +1,8 @@
-# Settings → AI connections · P1 proposal
+# AI connections
 
-P0 uses one server-configured provider. No settings page, provider preference or selection routes ship in P0. The rest of this document applies only to P1.
+## Hosted provider preferences · P1 proposal
+
+P0 uses one server-configured provider. This proposal covers account-wide selection among developer-managed providers. The deployed feature flag controls the separately approved [temporary personal connections](#optional-personal-connections).
 
 Each account selects an enabled provider for all projects. The developer supplies server-side credentials and covers usage. No local setup, key entry or shared user accounts.
 
@@ -28,7 +30,7 @@ Before enabling Gemini, confirm hackathon eligibility, participant age and regio
 
 ## Credential boundary
 
-Keep dedicated keys in server secrets. Never include keys in preferences, browser responses, prompts, exports or logs. Rotate or revoke separately. Defer private BYOK and local software until after the hackathon.
+Keep developer-managed keys in server secrets. Keep keys out of preferences, browser responses, prompts, exports and logs. Rotate or revoke separately.
 
 ## Account preference
 

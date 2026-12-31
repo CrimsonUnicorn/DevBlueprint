@@ -4,7 +4,7 @@ The supplied challenge rules allow a runnable release in place of hosting. The [
 
 | Task | Remaining work | Input or approval |
 |---|---|---|
-| T13 · hosted generation | Integrate the eligible provider, verify all four stages with fictional input, and record latency, token use and results. | Confirmation of participant eligibility, a free-tier test project with active limits and secure credential configuration. The user confirmed Gemini runtime permission. An alternate provider or any spending needs separate approval. |
+| T13 · hosted generation | The Gemini adapter is implemented and has mocked coverage. Verify all four stages with fictional input on the live service and record latency, token use and results. | Confirmation of participant eligibility, a free-tier test project with active limits and secure credential configuration. The user confirmed Gemini runtime permission. An alternate provider or any spending needs separate approval. |
 | T15 · release verification | Repeat the access, quota, recovery and keyboard checks against the live integration. Check logs exclude credentials and request content. | T13 must pass. |
 | T16 · private deploy | If pursuing the hosted pilot or a live URL, provision or use an approved host and Supabase project. Rehearse sign-in, cold start, generation, downloads, disabled signup, withdrawal and cleanup with disposable accounts. | Explicit provisioning and deployment approval. Secure access to the chosen host and Supabase. Approval for any paid resources. |
 | T17 · reserve | Record time spent on release blockers once and decide when to freeze the hosted candidate. | A verified hosted candidate, confirmed submission deadline and available workdays. |
@@ -13,7 +13,7 @@ The supplied challenge rules allow a runnable release in place of hosting. The [
 | T20 · fixes and review | Prioritize failures observed during the pilot and rerun affected checks. Review all nine P0 requirements. | Actual pilot findings. |
 | T21 · demo and submission | Complete three consecutive full demos, capture actual evidence, and review the final materials. | Workshop date, exact cutoff with time zone, judge instructions, and explicit approval to publish or submit. |
 
-T11 and T14 are P1 and require a scope decision after the P0 release. Private BYOK and other stretch work remain in the [deferred scope](SCOPE.md).
+T11 and T14 are P1 and require a scope decision after the P0 release. The separately approved [personal AI connector](CONNECTIONS.md#optional-personal-connections) is feature-flagged. Hosted browser pairing and live personal generation remain unverified.
 
 ## P0 review before pilot findings
 

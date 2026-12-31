@@ -95,3 +95,11 @@ Move F12, Connections and the second provider to P1. Keep BYOK after the hackath
 ## D031 · 2026-12-24 · IMPLEMENT authorized
 
 [User approval](../evidence/prompts/013-implementation.md) covers the revised plan, five documentation commits and push, then Phase 4 starting with T01. Verified clean main at e7083fe before entering implementation. Later commits, spending, provisioning and external outreach require separate authorization.
+
+## D032 · Optional personal AI approved
+
+[S035](../evidence/SESSION_LOG.md#s035) records approval to implement a feature-flagged local connector for temporary personal keys. This updates D030's deferral of personal keys for this optional workflow. App-managed Gemini remains the default and the single P0 provider. F12's account-wide hosted provider preference remains P1.
+
+## D033 · Self-service account pages approved
+
+[User requested implementation](../evidence/prompts/039-account-access.md) of sign-up, forgotten-password requests and password reset within IMPLEMENT. Use the existing Supabase Auth integration. Each deployment controls registration through its Supabase settings. The private pilot can keep registration disabled.

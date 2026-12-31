@@ -1,6 +1,6 @@
 # Internal HTTP contracts · proposal
 
-Same-origin Next.js Route Handlers under /api. Supabase Auth handles sign-in, password changes and sign-out. Public registration is disabled. All project operations require an authenticated owner. Use JSON except binary download responses. Shapes refer to [Blueprint v1](DATA.md). Reject unknown fields. Limit JSON requests to 256 KiB. Dates are ISO UTC strings.
+Same-origin Next.js Route Handlers under /api. Supabase Auth handles sign-in, password changes and sign-out. Each deployment controls public registration through Supabase Auth settings, and the private pilot keeps registration disabled. [D033](DECISIONS.md#d033--self-service-account-pages-approved) records that policy. All project operations require an authenticated owner. Use JSON except binary download responses. Shapes refer to [Blueprint v1](DATA.md). Reject unknown fields. Limit JSON requests to 256 KiB. Dates are ISO UTC strings.
 
 ProjectSummary = {id, name, revision, updatedAt}. Snapshot = {project: ProjectSummary, blueprint, blockers: [{code, path, message}], exports: [{item, digest, freshness, exportedAt}]}. Include all eight items, with nullable exportedAt. Item is an exact [document filename](REQUIREMENTS.md) or ZIP. Freshness is never, current or outdated.
 
@@ -42,7 +42,7 @@ Use stable codes such as STALE_REVISION, REVIEW_REQUIRED, INVALID_GRAPH and MODE
 
 ## Implemented through T12
 
-POST /api/session accepts email and password. DELETE /api/session accepts an empty JSON object. Both require the configured origin and return only a signedIn boolean on success. Server-only Supabase cookies are HttpOnly. Private project data is fetched through uncached handlers that verify identity with getUser on every request. Page shells contain no private data.
+POST /api/session accepts email and password. DELETE /api/session accepts an empty JSON object. Both require the configured origin and return only a signedIn boolean on success. GET /api/session verifies the active sign-in session for the Connections screen and returns HTTP 401 without one. Server-only Supabase cookies are HttpOnly. Private project data is fetched through uncached handlers that verify identity with getUser on every request. Page shells contain no private data.
 
 GET and POST /projects and GET and PATCH /projects/{id} support project, blueprint, brief and answer operations. The temporary sampleQuestions action accepts an empty payload after goal confirmation and only for an empty question list. It never calls a provider. The current snapshot includes project, blueprint and nullable generationProvider metadata. Export metadata is available through the export manifest.
 

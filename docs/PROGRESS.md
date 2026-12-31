@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase — IMPLEMENT (Phase 4).** T01–T10 and T12 verified locally. T13 Gemini integration is implemented. The user confirmed Gemini is allowed for the challenge. Free-tier project access and live verification remain pending.
+**Current phase — IMPLEMENT (Phase 4).** T01–T10 and T12 verified locally. T13 Gemini integration is implemented. The user's runtime confirmation is [recorded](../evidence/SESSION_LOG.md#s034). Official written verification, free-tier project access, active quota and live generation remain pending.
 
 ## Completed
 - Published five documentation commits through e7083fe and confirmed a clean tree. T01 passed clean installation, type checking, lint, one landing-page test and a production build. See [S013](../evidence/SESSION_LOG.md#s013).
@@ -30,9 +30,9 @@ Review the [delivery plan](PLAN.md) and [task list](TASKS.md). Phase 4 approved.
 
 ## Current baseline · D030
 
-Single-provider scope approved. Gemini is conditional on official contest permission, terms and free quota. Official runtime provider rules could not be verified in the public search. The user subsequently confirmed runtime permission in [S034](../evidence/SESSION_LOG.md#s034). No live provider is connected.
+Single-provider scope approved. [S034](../evidence/SESSION_LOG.md#s034) records the user's runtime confirmation for Gemini. The [pilot permission gate](PILOT.md#hosted-generation--one-p0-provider) still requires a published contest rule or written organizer confirmation that explicitly permits Gemini at runtime. Participant eligibility, access to the intended free-tier model, active project quotas and live generation checks remain pending.
 
-The revised backlog has 19 P0 rows including contingency. T11 and T14 moved to P1. BYOK remains post-hackathon. T01 started after the verified documentation push.
+The revised backlog has 19 P0 rows including contingency. T11 and T14 moved to P1. T01 started after the verified documentation push. [D032](DECISIONS.md#d032--optional-personal-ai-approved) records the later approval for an optional personal AI connector.
 
 Verified the revised dependency order, 20 development days plus five reserve and five validation days, nine P0 mappings and 44 planned generation attempts. No live checks performed.
 
@@ -78,7 +78,7 @@ The local generation page shows the recipient and exact saved input for each of 
 
 ## T13 · eligibility review started
 
-The organizer's public materials did not confirm Gemini runtime permission. Google documents Gemini 3.1 Flash-Lite as a free-tier candidate with structured output. Participant eligibility, the intended project's free-tier access and active quotas remain unverified. Prepared a sanitized four-stage verification case in [PILOT.md](PILOT.md#sanitized-live-verification-case). See [S025](../evidence/SESSION_LOG.md#s025).
+[S025](../evidence/SESSION_LOG.md#s025) recorded the public-materials review and identified Gemini 3.1 Flash-Lite as a free-tier candidate with structured output. [S034](../evidence/SESSION_LOG.md#s034) later recorded the user's runtime confirmation. Official written permission, participant eligibility, free-tier access for the intended project and active quotas remain pending. The [sanitized four-stage verification case](PILOT.md#sanitized-live-verification-case) is ready for live checks once those gates are met.
 
 ## Local release preparation
 
@@ -87,3 +87,11 @@ All five fictional acceptance scenarios passed with the local stub and disposabl
 ## Challenge submission preparation
 
 The [supplied challenge requirements](../evidence/prompts/028-build-challenge-requirements.md) establish a one-month window from the workshop day and allow a runnable release. The exact date and submission cutoff remain to be confirmed. Added a [runnable local demo](../README.md#runnable-local-demo) and [draft evidence pack](../evidence/CHALLENGE_PACK.md). Public repository visibility, final submission and verification of the hosted provider remain pending.
+
+## Account access · verified locally
+
+Sign-up, confirmation resend, forgotten-password requests and password reset passed Chromium checks at 1280px and 375px with a simulated Supabase Auth provider. Hosted email settings and delivery remain pending. See [S039](../evidence/SESSION_LOG.md#s039) and the [deployment steps](PILOT.md#self-service-account-pages).
+
+## Judge demo entry and recovery
+
+The home page links to the fictional reading-list ZIP without requiring an account. Bare project URLs lead to the brief, and sign-in can return to the requested workspace screen. Connections requires a verified sign-in session before rendering its setup controls. Project screens offer inline Retry for failed initial reads. See [S044](../evidence/SESSION_LOG.md#s044) for local verification and remaining hosted gates.

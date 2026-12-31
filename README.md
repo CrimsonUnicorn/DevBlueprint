@@ -48,7 +48,7 @@ For the browser suite, run `npm run build`, install Chromium with `npx playwrigh
 
 ## Deployment status
 
-The runnable local release is verified. The planned hosted setup uses **Render** for the Next.js app and **Supabase** for PostgreSQL and sign-in. Hosted sign-in and live AI generation are pending verification.
+The runnable local release is verified. Earlier checks on **Render** reached the public home and sign-in pages and confirmed that the projects API required authentication. The hosted setup uses **Supabase** for PostgreSQL and sign-in. Hosted sign-in and live Gemini generation remain pending verification. [Hosted check record](evidence/SESSION_LOG.md#s036)
 
 To configure an authorized workspace, use [.env.example](.env.example) as a template for `APP_ORIGIN`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, and `DATABASE_URL`. Keep credentials outside Git and run `npx prisma migrate deploy` only against the intended database. [Release checklist](docs/RELEASE.md)
 

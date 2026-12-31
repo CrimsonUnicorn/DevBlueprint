@@ -129,3 +129,35 @@ gpt-6.2-sol as identified by the session. Reasoning effort and selection rationa
 ## S029
 
 Use the observed per-turn and per-response fields in the [evidence export](pack/README.md). These supplement the earlier session notes. An opening turn setting, a later effort update and the user's preference are separate evidence. Historical sessions without rollout records still have unconfirmed fields.
+
+## S037
+
+2026-12-31 · IMPLEMENT, repository analysis. Session instructions identify Codex based on GPT-6. Exact runtime model, reasoning effort and selection rationale remain unconfirmed. The repository records Astra with Low effort as a preference.
+
+## S038
+
+2026-12-31 · IMPLEMENT, clarification UI and documentation fixes. Session instructions identify Codex based on GPT-6. Exact runtime model, reasoning effort and selection rationale remain unconfirmed.
+
+## S039
+
+2026-12-31 · IMPLEMENT, account access. Session instructions identify Codex based on GPT-6. Exact runtime model and reasoning effort are unconfirmed. The work required checking email token exchange, isolated recovery sessions and password-change failures.
+
+## S041
+
+2026-12-31 · IMPLEMENT, documentation reconciliation. Session instructions identify Codex based on GPT-6. Exact runtime model, reasoning effort and model selection rationale remain unconfirmed.
+
+## S042
+
+2026-12-31 · IMPLEMENT, T13 preflight and local release verification. Session instructions identify Codex based on GPT-6. Exact runtime model, reasoning effort and model selection rationale remain unconfirmed.
+
+## S043
+
+2026-12-31 · IMPLEMENT, first-time user and judge audit. Session instructions identify Codex based on GPT-6. Exact runtime model, reasoning effort and model selection rationale remain unconfirmed.
+
+## S044
+
+2026-12-31 · IMPLEMENT, judge demo navigation and retry fixes. Session instructions identify Codex based on GPT-6. Exact runtime model and reasoning effort are unconfirmed. The auth work required checking private route ownership, signed-out state, and safe return destinations.
+
+## S045
+
+2026-12-31 · IMPLEMENT, review and local commits. Session instructions identify Codex based on GPT-6. Exact runtime model, reasoning effort and selection rationale remain unconfirmed.

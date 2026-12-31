@@ -19,7 +19,13 @@ One developer, roughly 30 days. Aim for a complete new-project workflow. Only P0
 
 ## P2 · optional stretch
 
-Private BYOK connector, combined single-file handoff, decision history, selective regeneration, manual evidence attachments and limited public repository summaries. Defer these beyond the 30-day commitment.
+Combined single-file handoff, decision history, selective regeneration, manual evidence attachments and limited public repository summaries. Defer these beyond the 30-day commitment.
+
+## Separately approved additions
+
+[Account access](PILOT.md#self-service-account-pages) includes sign-up, email confirmation and password recovery through Supabase. Registration is controlled per deployment.
+
+[Temporary personal AI connections](CONNECTIONS.md#optional-personal-connections) let users run a local connector with their own keys when a deployment enables the feature. App-managed Gemini remains the default and the sole P0 generation provider. The account-wide hosted provider preference in F12 remains P1.
 
 ## Excluded
 
@@ -27,7 +33,7 @@ Advanced repository analysis, private repository access, detailed database desig
 
 ## Feasibility estimate
 
-The [Phase 3 schedule](PLAN.md) replaces the earlier single-provider estimate. Allow 20 focused days for development and integration, five for contingency and five for validation and delivery. The 30-day target depends on actual available workdays, access and timely approvals.
+[D030](DECISIONS.md#d030--2026-12-24--single-provider-p0-approved) superseded the earlier two-provider schedule in [D029](DECISIONS.md#d029--2026-12-24--delivery-sequence-proposed). The current [Phase 3 schedule](PLAN.md) allows 20 focused days for development and integration, five for contingency and five for validation and delivery. The 30-day target depends on actual available workdays, access and timely approvals.
 
 ## Proposed success measures
 

@@ -150,3 +150,35 @@
 
 - [Implementation request](prompts/035-personal-ai.md), [local checks](SESSION_LOG.md#s035), [Render observations and commits](SESSION_LOG.md#s036), and [connector guide](../docs/CONNECTIONS.md#optional-personal-connections)
 - [Evidence update request](prompts/036-update-ai-evidence.md)
+
+## S037 · Repository analysis
+
+- [Request](prompts/037-repository-analysis.md), [findings and verification](SESSION_LOG.md#s037), and [model record](MODEL_SELECTION.md#s037)
+
+## S038 · Repository fixes
+
+- [Request](prompts/038-repository-fixes.md), [changes and verification](SESSION_LOG.md#s038), and [model record](MODEL_SELECTION.md#s038)
+
+## S039 · Account access
+
+- [Request](prompts/039-account-access.md), [decision](../docs/DECISIONS.md#d033--self-service-account-pages-approved), [session](SESSION_LOG.md#s039), and [model record](MODEL_SELECTION.md#s039)
+
+## S041 · Documentation reconciliation
+
+- [Request](prompts/041-documentation-reconciliation.md), [changes and verification](SESSION_LOG.md#s041), and [model record](MODEL_SELECTION.md#s041)
+
+## S042 · T13 preflight and local release verification
+
+- [Request](prompts/042-next-task.md), [verification and remaining gates](SESSION_LOG.md#s042), and [model record](MODEL_SELECTION.md#s042)
+
+## S043 · First-time user and judge audit
+
+- [Request](prompts/043-first-time-user-audit.md), [route inventory and verification](FIRST_TIME_AUDIT.md), [session](SESSION_LOG.md#s043), and [model record](MODEL_SELECTION.md#s043)
+
+## S044 · Judge demo fixes
+
+- [Request](prompts/044-judge-demo-fixes.md), [changes and checks](SESSION_LOG.md#s044), and [model record](MODEL_SELECTION.md#s044)
+
+## S045 · Commit current work
+
+- [Request](prompts/045-commit-current-work.md), [commit verification](SESSION_LOG.md#s045), and [model record](MODEL_SELECTION.md#s045)

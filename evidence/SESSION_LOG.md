@@ -385,3 +385,78 @@ Verification — 145 local links, Markdown whitespace and ten P0 test mappings p
 - Commit references — `44a0843` added the Gemini adapter and `2c24775` added optional Connect AI. Existing app-managed Gemini remains the default.
 - Public Render observation before the Connect AI deploy — Home and sign-in returned HTTP 200. The projects API returned HTTP 401 without sign-in. The optional connections page returned HTTP 404. Authenticated Gemini and ZIP generation were outside that public check.
 - Evidence update — Indexed the recent README, provider permission, Gemini and Connect AI sessions. Refreshed the evidence archive's documents while preserving the original transcript and telemetry capture.
+
+## S037
+
+- Date and stage — 2026-12-31 · IMPLEMENT, repository analysis.
+- Request — [Analyze the repository](prompts/037-repository-analysis.md).
+- Baseline — `main` at `6f6ebbc`, with a pre-existing working-tree edit to AGENTS.md. Reviewed source, tests, scope, requirements, release status and prior evidence.
+- Findings — The brief labels all clarification questions as samples, including saved provider output. The app supports project creation and editing. Project deletion and in-app password reset are absent from the invite-only pilot workflow. The formal scope still defers BYOK while separately approved, feature-flagged personal AI exists in the code. The release checklist still lists Gemini integration as remaining work, while source and prior mocked checks establish that the adapter exists.
+- Verification — `npm run check` passed type checking, lint, 32 unit tests and the production build. Six PostgreSQL tests were skipped without the test database setting. `docker info --format '{{.ServerVersion}}'` failed with Docker socket permission denied, blocking database and browser reruns via the repository runner. Checked 433 local Markdown link targets before adding this session entry, excluding archive transcript material and anchor fragments. Both tracked ZIPs passed `unzip -t`. `git diff --check` passed.
+- Release gate — Live Gemini verification, hosted authentication and acceptance, pilot outcomes and submission logistics remain open. No provider access, deployment or publication was attempted.
+- Model and effort — See [selection record](MODEL_SELECTION.md#s037).
+
+## S038
+
+- Date and stage — 2026-12-31 · IMPLEMENT, clarification UI and documentation fixes.
+- Request — [Fix actionable issues from the repository analysis](prompts/038-repository-fixes.md).
+- Changes — Limited the sample disclosure to the action that inserts local samples and added regression assertions for saved generated questions. Aligned the scope, provider documentation and release status with the implemented Gemini adapter and the temporary personal connections approval in S035.
+- Verification — `npm run check` passed type checking, lint, 32 unit tests and the production build. Six database tests were skipped. `npm run test:db` and `npm run test:browser` both encountered Docker socket permission denied. A Chromium download to a writable temporary directory failed DNS resolution, leaving browser checks for layout, overflow, responsive widths and loading, empty and error states pending. Browser script syntax, 75 Markdown cross-references and fragments in the changed product docs, and `git diff --check` passed.
+- Remaining gates — Hosted Gemini, authenticated release verification, pilot outcomes and submission logistics remain pending. The pilot already specifies administrative password resets and verified data removal.
+- Model and effort — See [selection record](MODEL_SELECTION.md#s038).
+
+## S039
+
+- Date and stage — 2026-12-31 · IMPLEMENT, self-service account access.
+- Authorization — [User requested sign-up, forgotten-password and reset-password pages](prompts/039-account-access.md). Scope recorded in [D033](../docs/DECISIONS.md#d033--self-service-account-pages-approved).
+- Changes — Wired account pages from Sign in using existing Supabase Auth. Added confirmation resend, password validation, scoped recovery cookies and account-bound password updates. Documented Supabase registration, email and template settings.
+- Verification — `npm run check` passed type checking, lint, 32 unit tests and the production build. Six database tests were skipped. Chromium at 1280px and 375px passed signup, resend, email confirmation, sign-out, password reset and sign-in with the changed password against a local Supabase Auth fixture. Checks covered closed registration, matching generic reset responses, expired and replayed links, origin rejection, account mismatch, recovery session isolation and access with the old password. The checked forms fit both widths and exposed progress, validation and result states.
+- Deployment gate — Live signup and reset email delivery remain pending verification. No hosted settings changed.
+- Model and effort — See [selection record](MODEL_SELECTION.md#s039).
+
+## S041
+
+- Date and stage — 2026-12-31 · IMPLEMENT, documentation reconciliation.
+- Request — [Reconcile scope, registration, account access and Gemini permission documentation](prompts/041-documentation-reconciliation.md).
+- Changes — Linked the current schedule to D029 and D030, aligned public registration with D033, recorded sign-out and confirmation-link acceptance, and distinguished the user's Gemini confirmation from the official written permission gate.
+- Verification — A Markdown AST scan checked 133 relative links, including 49 heading anchors, across `docs/` and `AGENTS.md`. All resolved. The five new evidence links also resolved. `git diff --check` passed. Before-and-after checksums matched for tracked and untracked app and test changes and the staged diff.
+- Remaining decisions and gates — Owner-facing deletion or archiving needs human approval. Official written Gemini permission, participant eligibility, free-tier project access, active quotas and live generation remain pending. The new account access criteria await verification.
+- Model and effort — See [selection record](MODEL_SELECTION.md#s041).
+
+## S042
+
+- Date and stage — 2026-12-31 · IMPLEMENT, T13 preflight and local release verification.
+- Request — [Continue with the next task](prompts/042-next-task.md). T13 is the next incomplete P0 task. The T15 live checks still depend on T13.
+- T13 blocker — Rechecked the public organizer FAQ and activation guide. Neither establishes explicit runtime Gemini permission or the exact submission cutoff. The current shell had no Gemini key or hosted database or Auth configuration in its environment. Written permission, participant eligibility, free-tier project access and active quotas remain open. No live provider requests or hosted configuration changes.
+- Local checks — `npm run check` passed type checking, lint, 32 unit tests and the production build. `npm run test:db` passed all six tests against disposable PostgreSQL 17, including quota concurrency and the mocked Gemini persistence path.
+- Browser correction — The existing sample-button text locator matched both the action and the new explanatory copy. Switched it to the button role and name. Playwright with simulated project responses verified loading, empty, saved questions and API error states with no horizontal page overflow at 320, 375, 768 and 1280 CSS pixels.
+- Browser rerun — `npm run test:browser` passed all five fictional scenarios, including the generated-question regression, export receipts and the four-stage stub-to-ZIP workflow. It used disposable PostgreSQL 17, Chromium and simulated Supabase Auth. Script syntax and Git whitespace checks passed.
+- Model and effort — See [selection record](MODEL_SELECTION.md#s042).
+
+## S043
+
+- Date and stage — 2026-12-31 · IMPLEMENT, first-time user and judge audit.
+- Request — [Production-style route, account and lifecycle audit](prompts/043-first-time-user-audit.md). Application edits, commits and pushes were excluded.
+- Verification — `npm run check` passed type checking, lint, 32 unit tests and the production build. `npm run test:db` passed six tests. `npm run test:browser` passed all five scenarios. Supplemental account, route, connector and Retry checks passed in fresh Chromium contexts. Both 1280px and 375px fit the checked layouts.
+- Findings — Missing project index, anonymous optional settings shell, and lack of inline Retry on project editor read errors. Public home text understates the available workflow. The current fragment-based email landing pages passed with a simulated mailbox. The standalone callback and sign-out paths both return 404.
+- Evidence and limits — [Audit report](FIRST_TIME_AUDIT.md) lists all generated and authored routes, per-route readiness, commands, local results and hosted verification gaps. No live email, provider calls, configuration changes or publication. Owner-facing archive and delete remain subject to approval.
+- Model and effort — See [selection record](MODEL_SELECTION.md#s043).
+
+## S044
+
+- Date and stage — 2026-12-31 · IMPLEMENT, judge demo navigation and retry fixes.
+- Request — [Apply suitable changes from the first-time user audit](prompts/044-judge-demo-fixes.md).
+- Changes — The home page explains the current workflow and links to the existing fictional reading-list ZIP, served by a public static endpoint. A valid bare project URL redirects to the brief. Sign-in accepts only known workspace screens as return destinations. Connections verifies the current sign-in session before revealing setup controls. The six project screens now share the project list's inline read retry.
+- Verification — `npm run check` passed type checking, lint, 32 unit tests and the production build. `npm run test:db` passed all six integration tests. `npm run test:browser` passed all five scenarios and regression checks for sample ZIP bytes, private return navigation, unsafe destination fallback and sign-out. Supplemental Playwright runs with a disposable Auth fixture checked Connections with both flag states, simulated pairing and disconnect. At 1280px and 375px, 76 route measurements fit, all 12 injected read errors recovered through Retry, and navigation preserved the unsaved-edit warning at both widths. `git diff --check` and browser script syntax passed.
+- Remaining gates — Live Gemini, hosted Supabase email and session refresh, and real browser-to-connector pairing require deployment-level verification. Archive or delete requires a scope decision. No hosted configuration, phase advancement or publication.
+- Model and effort — See [selection record](MODEL_SELECTION.md#s044).
+
+## S045
+
+- Date and stage — 2026-12-31 · IMPLEMENT, commit review.
+- Authorization — [User requested local commits for all pending work](prompts/045-commit-current-work.md).
+- Review — Inspected changed and untracked paths. Checked 406 local Markdown link targets and scanned 47 pending files for common credential formats. The scan found no matches. No local dependencies, database dumps or browser traces were staged.
+- Verification — `npm run check` passed type checking, lint, 32 unit tests and the production build. Six PostgreSQL tests skipped by that command had passed separately in S044, along with the five browser scenarios. Staged and working-tree whitespace checks passed.
+- Scope — Account access and judge demo improvements, plus the documentation, audit, evidence and AGENTS.md updates. Hosted verification and approval gates remain open.
+- Application commit — `601ab30` records all pending application and test changes.
+- Model and effort — See [selection record](MODEL_SELECTION.md#s045).
